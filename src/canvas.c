@@ -16,7 +16,7 @@
 #define MIN_ZOOM      (1.0 / 64)
 #define MAX_ZOOM      64.0
 
-static GdkCursor *cur_handle[8], *cur_move, *cur_cross, *cur_pan;
+static GdkCursor *cur_handle[8], *cur_move, *cur_cross, *cur_pan, *cur_pick;
 
 /* ---------- geometría ---------- */
 
@@ -583,6 +583,20 @@ canvas_nudge_selection(Viewer *v, int dx, int dy)
     viewer_update_selection(v);
 }
 
+/* punto de la imagen que está en el centro de la ventana */
+void
+canvas_view_center(Viewer *v, int *x, int *y)
+{
+    int    aw, ah, iw, ih;
+    double ix, iy;
+    area_size(v, &aw, &ah);
+    img_size(v, &iw, &ih);
+    compute_origin(v);
+    screen_to_image(v, aw / 2.0, ah / 2.0, &ix, &iy);
+    *x = CLAMP((int)ix, 0, iw - 1);
+    *y = CLAMP((int)iy, 0, ih - 1);
+}
+
 static int
 hit_handle(Viewer *v, double mx, double my)
 {
@@ -645,6 +659,7 @@ init_cursors(void)
     cur_move = gdk_cursor_new(GDK_FLEUR);
     cur_cross = gdk_cursor_new(GDK_CROSSHAIR);
     cur_pan = gdk_cursor_new(GDK_HAND1);
+    cur_pick = gdk_cursor_new(GDK_TARGET);
 }
 
 static void
@@ -662,6 +677,8 @@ update_cursor(Viewer *v, double mx, double my)
         c = cur_move;
     else if (v->drag == DRAG_RESIZE)
         c = cur_handle[v->handle];
+    else if (v->pick_wb)
+        c = cur_pick;
     else if (v->pix) {
         h = hit_handle(v, mx, my);
         if (h < 0)
@@ -716,6 +733,13 @@ on_press(GtkWidget *w, GdkEventButton *ev, Viewer *v)
     if (ev->type != GDK_BUTTON_PRESS)
         return TRUE;
     compute_origin(v);
+    if (v->pick_wb && ev->button == 1) {      /* clic para el balance de blancos */
+        screen_to_image(v, ev->x, ev->y, &ix, &iy);
+        img_size(v, &iw, &ih);
+        if (ix >= 0 && iy >= 0 && ix < iw && iy < ih)
+            viewer_wb_at(v, (int)ix, (int)iy);
+        return TRUE;
+    }
     v->press_x = ev->x;
     v->press_y = ev->y;
     v->moved = FALSE;

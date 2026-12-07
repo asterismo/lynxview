@@ -80,6 +80,24 @@ Es de la misma familia que **PelicanMail** (correo) y **RhinoChat** (XMPP).
   separado con un 0,5 % de recorte, saca dominantes de color.
 - **Niveles automáticos** (`Mayús+L`): la misma curva en los tres canales;
   mejora el contraste sin cambiar los colores.
+- **Balance de blancos automático** (`Mayús+W`): supone que el promedio de
+  la escena es gris ("mundo gris") y corrige solo el color, sin tocar el
+  contraste.
+- **Balance de blancos con un clic** (`W`): hacés clic en algo que
+  debería ser blanco o gris (una pared, un papel) y toda la imagen se
+  ajusta a partir de eso. Toma el promedio de 7×7 píxeles para no
+  depender del ruido. Si hay una selección, usa el promedio de la
+  selección.
+- **Brillo, contraste, gamma y saturación** (`Mayús+G`): un diálogo con
+  deslizadores y vista previa de la imagen entera.
+- **Enfocar** (`Mayús+S`, valores suaves) y **enfocar con ajustes**
+  (`Ctrl+Alt+S`): máscara de enfoque con cantidad, radio y umbral; la
+  vista previa es un recorte al 100 % del centro de la selección o de lo
+  que estás viendo.
+- **Suavizar** (`Mayús+B`) y **suavizar con ajustes** (`Ctrl+Alt+B`):
+  desenfoque gaussiano. Con radios grandes usa tres pasadas de caja, que
+  tardan lo mismo para cualquier radio.
+- En los diálogos, *Ver el original* compara el antes y el después.
 - Escala de grises (`Ctrl+G`) y negativo (`Ctrl+Mayús+I`).
 - **Deshacer y rehacer** sin límite de pasos (hasta 320 MB de memoria;
   siempre queda al menos uno).
@@ -115,6 +133,9 @@ Es de la misma familia que **PelicanMail** (correo) y **RhinoChat** (XMPP).
 | `I` | Información | `P` / `Mayús+P` | Proporción fija / cambiarla |
 | `Supr` | A la papelera | `Ctrl+C` / `Ctrl+V` | Copiar / pegar |
 | `F5` | Recargar del disco | `Ctrl+N` | Nueva ventana |
+| `Mayús+W` | Balance de blancos automático | `W` | Balance de blancos con un clic |
+| `Mayús+G` | Brillo, contraste, gamma, saturación | `Mayús+S` / `Ctrl+Alt+S` | Enfocar / con ajustes |
+| `Mayús+B` / `Ctrl+Alt+B` | Suavizar / con ajustes | `Ctrl+Mayús+I` | Negativo |
 | `F9` | Barra lateral | `T` | Miniaturas en la barra |
 | `Mayús+O` | Orden: recientes / nombre | `Ctrl+P` | Preferencias |
 | `Esc` | Quitar selección, salir de pantalla completa o cerrar | `Ctrl+Q` | Salir |
@@ -180,7 +201,8 @@ lee pero no escribe se guardan con *Guardar como*.
 3. ~~Rotar, voltear, tamaño, niveles automáticos, deshacer~~ ✔
 4. ~~Barra lateral con la carpeta y miniaturas opcionales~~ ✔
 5. Rotación JPEG sin pérdida (con libjpeg) y conservar el EXIF al guardar
-6. Brillo, contraste y gamma con vista previa; enfocar
+6. ~~Balance de blancos, brillo, contraste, gamma, saturación, enfocar y
+   suavizar con vista previa~~ ✔
 7. GIF animados
 
 ## Estructura
@@ -193,12 +215,15 @@ src/main.c      arranque, argumentos: una ventana por imagen
 src/viewer.c    ventana, menús, barra de herramientas, atajos, abrir,
                 guardar, deshacer, navegación por la carpeta
 src/canvas.c    dibujo con zoom y caché, desplazamiento, selección
-src/imgops.c    rotar, voltear, recortar, tamaño, niveles, grises, negativo
+src/imgops.c    rotar, voltear, recortar, tamaño, niveles, balance de
+                blancos, brillo/contraste/gamma/saturación, enfocar,
+                suavizar, grises, negativo
 src/fileio.c    cargar y guardar (con temporal), lista de la carpeta,
                 precarga en un hilo
 src/sidebar.c   barra lateral: lista de la carpeta, orden, selección
 src/thumbs.c    miniaturas en un hilo, con el caché de freedesktop
 src/icons.c     íconos de la barra de herramientas dibujados con cairo
-src/dialogs.c   cambiar tamaño, información, preferencias, atajos
+src/dialogs.c   cambiar tamaño, efectos con vista previa, información,
+                preferencias, atajos
 src/prefs.c     preferencias
 ```
