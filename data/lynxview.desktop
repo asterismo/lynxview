@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=LynxView
+GenericName=Image Viewer
+GenericName[es]=Visor de imágenes
+Comment=Fast, lightweight GTK2 image viewer
+Comment[es]=Visor de imágenes rápido y liviano en GTK2
+Exec=lynxview %F
+Icon=lynxview
+Terminal=false
+Categories=Graphics;Viewer;RasterGraphics;GTK;
+MimeType=image/jpeg;image/png;image/gif;image/bmp;image/x-bmp;image/tiff;image/webp;image/x-icon;image/vnd.microsoft.icon;image/x-portable-pixmap;image/x-portable-graymap;image/x-portable-bitmap;image/x-portable-anymap;image/x-tga;image/x-xpixmap;image/svg+xml;
+Keywords=image;picture;photo;viewer;imagen;foto;visor;

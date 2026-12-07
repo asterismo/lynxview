@@ -1,2 +1,204 @@
-# lynxview
-A fast, lightweight IrfanView-style image viewer in C/GTK2: one image per window, aspect-locked cropping and a keyboard shortcut for everything
+<p align="center"><img src="data/icons/hicolor/128x128/apps/lynxview.png" alt="LynxView" width="128"></p>
+
+# LynxView
+
+*Ojos de lince para tus imágenes.*
+
+Visor de imágenes liviano, escrito en C con GTK+ 2, en la línea de
+IrfanView: abre rápido, muestra **una sola imagen por ventana** y tiene a
+mano lo que se usa todos los días (rotar, recortar, cambiar el tamaño,
+corregir niveles) con íconos y **un atajo de teclado para cada función**.
+
+No indexa nada ni arma miniaturas si no se las pedís: para pasar a la
+imagen siguiente solo lee los nombres de los archivos. Si querés ver varias
+imágenes a la vez, abrís varias ventanas. Y si querés ver la carpeta, hay
+una barra lateral opcional (F9).
+
+Licencia: GNU GPL v3 o posterior (ver `COPYING`).
+
+Es de la misma familia que **PelicanMail** (correo) y **RhinoChat** (XMPP).
+
+<p align="center"><img src="data/screenshots/lynxview.png" alt="LynxView con la barra lateral y una selección" width="720"></p>
+
+## Qué hace (versión 0.2.0)
+
+**Ver**
+- Abre JPEG, PNG, GIF (primer cuadro), BMP, TIFF, ICO, PNM, TGA, XPM y lo
+  que tenga instalado gdk-pixbuf (WebP, SVG, AVIF… con sus cargadores).
+- Respeta la **orientación EXIF** de las fotos de cámara y celular.
+- Al abrir, la ventana toma el tamaño de la imagen (hasta el 92 % de la
+  pantalla) y las imágenes grandes se ajustan sin ampliar las chicas.
+- **Zoom** con la rueda (centrado en el puntero), con `+`/`-`, `1` para
+  100 % y `F` para ajustar. Desde 200 % se ven los píxeles tal cual, sin
+  suavizar: sirve para revisar el enfoque.
+- La barra de estado muestra nombre y posición en la carpeta (3/120),
+  tamaño, formato, peso, zoom, la selección, y **coordenadas y valor RGB
+  del píxel bajo el puntero**.
+- **Pantalla completa** con Enter, F11 o doble clic.
+- Transparencias sobre damero.
+- Imagen anterior y siguiente de la carpeta con Espacio y Retroceso
+  (también con las flechas y Re Pág/Av Pág). La siguiente se **precarga en
+  un hilo**, así el salto es instantáneo.
+
+**Barra lateral (F9, apagada por defecto)**
+- Lista compacta con todas las imágenes de la carpeta: nombre y fecha en
+  una línea (hoy muestra la hora, este año el día y el mes). Clic en una
+  fila para abrirla; con la barra a la vista, ↑ y ↓ recorren la lista.
+- Ordenada por **las más recientes arriba**, o por nombre (`Mayús+O` o el
+  desplegable de arriba). Anterior y siguiente siguen el mismo orden.
+- **Miniaturas opcionales** (`T`): cada fila pasa a mostrar la miniatura
+  con fecha y tamaño debajo. Se piden solo las de las filas que están a la
+  vista, en un hilo aparte, así una carpeta de miles de fotos no traba nada.
+  Usa el caché estándar de freedesktop (`~/.cache/thumbnails/normal`), el
+  mismo de Thunar: las que ya generó Thunar aparecen al instante, y las
+  que genera LynxView le sirven a él. Los JPEG se decodifican directamente
+  a escala reducida, sin abrir la foto entera.
+- Sin la barra, LynxView no lee más que los nombres, fechas y tamaños de
+  los archivos.
+
+**Selección y recorte**
+- Arrastrar con el botón izquierdo dibuja un rectángulo. Se mueve
+  arrastrándolo desde adentro y se estira desde las 8 manijas o los bordes.
+  Mientras se arrastra aparecen las líneas de tercios.
+- Casilla **Proporción** en la barra: deja la selección libre o la fuerza
+  a la proporción de la propia imagen, 1:1, 4:3, 3:4, 3:2, 2:3, 16:9, 9:16,
+  5:4 o 4:5. `P` la activa o desactiva y `Mayús+P` pasa a la siguiente.
+  Al cambiarla, la selección se ajusta sola.
+- `Ctrl+A` selecciona todo (con proporción fija, el rectángulo más grande
+  que entra, centrado). `Mayús+flechas` mueve la selección de a un píxel.
+- **Recortar** (`Ctrl+Y`) y después **Guardar** (`Ctrl+S`) **sobrescribe el
+  original** con un solo botón. Se escribe primero en un temporal y se
+  renombra encima, así un corte de luz no deja el archivo a medias. Se
+  conservan los permisos y el perfil ICC. Si preferís que pregunte antes,
+  está en *Editar → Preferencias*.
+
+**Editar**
+- Rotar a la izquierda y a la derecha (`L`, `R`), voltear (`H`, `V`).
+- Cambiar tamaño (`Ctrl+R`) en píxeles o porcentaje, con o sin mantener la
+  proporción, y método rápido, bilineal o de alta calidad.
+- **Corrección automática de color** (`Mayús+U`): estira cada canal por
+  separado con un 0,5 % de recorte, saca dominantes de color.
+- **Niveles automáticos** (`Mayús+L`): la misma curva en los tres canales;
+  mejora el contraste sin cambiar los colores.
+- Escala de grises (`Ctrl+G`) y negativo (`Ctrl+Mayús+I`).
+- **Deshacer y rehacer** sin límite de pasos (hasta 320 MB de memoria;
+  siempre queda al menos uno).
+- Copiar la imagen o la selección al portapapeles (`Ctrl+C`) y pegar una
+  imagen copiada desde otro programa (`Ctrl+V`), por ejemplo una captura.
+- Enviar a la papelera (`Supr`) y pasar a la siguiente.
+- Guardar como (`Ctrl+Mayús+S`) en JPEG, PNG, BMP, TIFF o ICO, según la
+  extensión que pongas.
+
+**Varias ventanas**
+- `lynxview a.jpg b.png c.tif` abre una ventana por imagen.
+- `Ctrl+N` abre otra ventana vacía. En el diálogo *Abrir* podés marcar
+  varias imágenes: la primera va a la ventana actual y el resto a ventanas
+  nuevas. Lo mismo al arrastrar varios archivos.
+- Si una imagen tiene cambios sin guardar, pregunta antes de cerrarla o de
+  pasar a otra.
+
+## Atajos de teclado
+
+`F1` dentro del programa muestra la lista completa. Los principales:
+
+| Tecla | Función | Tecla | Función |
+|---|---|---|---|
+| `O`, `Ctrl+O` | Abrir | `L` / `R` | Rotar izquierda / derecha |
+| `Ctrl+S` | Guardar (sobrescribe) | `H` / `V` | Voltear horizontal / vertical |
+| `Ctrl+Mayús+S`, `S` | Guardar como | `Ctrl+Y` | Recortar a la selección |
+| `Espacio` / `Retroceso` | Siguiente / anterior | `Ctrl+R` | Cambiar tamaño |
+| `Inicio` / `Fin` | Primera / última | `Mayús+U` | Corrección automática de color |
+| `+` / `-` | Acercar / alejar | `Mayús+L` | Niveles automáticos |
+| `1` | Tamaño real | `Ctrl+G` | Escala de grises |
+| `F` | Ajustar a la ventana | `Ctrl+Z` / `Ctrl+Mayús+Z` | Deshacer / rehacer |
+| `Enter`, `F11` | Pantalla completa | `Ctrl+A` / `Ctrl+D` | Seleccionar todo / nada |
+| `I` | Información | `P` / `Mayús+P` | Proporción fija / cambiarla |
+| `Supr` | A la papelera | `Ctrl+C` / `Ctrl+V` | Copiar / pegar |
+| `F5` | Recargar del disco | `Ctrl+N` | Nueva ventana |
+| `F9` | Barra lateral | `T` | Miniaturas en la barra |
+| `Mayús+O` | Orden: recientes / nombre | `Ctrl+P` | Preferencias |
+| `Esc` | Quitar selección, salir de pantalla completa o cerrar | `Ctrl+Q` | Salir |
+
+Con el mouse: arrastrar con el botón del medio o el derecho mueve la
+imagen ampliada; clic derecho sin mover abre un menú con lo más usado.
+
+## Dependencias
+
+| Paquete | Versión mínima | Slackware 15 |
+|---|---|---|
+| GTK+ 2 | 2.24 | `gtk+2` (serie l) |
+| GLib/GIO | 2.58 | `glib2` (serie l) |
+| gdk-pixbuf | 2.36 | `gdk-pixbuf2` (serie l) |
+
+Todo viene en la instalación completa de Slackware 15.0, de 32 o 64 bits.
+Para comprobarlas:
+
+```sh
+pkg-config --modversion gtk+-2.0 gio-2.0
+```
+
+## Compilar y probar
+
+```sh
+make
+./lynxview foto.jpg
+```
+
+Instalar: `make install` (prefijo `/usr/local`; se cambia con `PREFIX=/usr`).
+Instala también el lanzador `.desktop`, con LynxView en *Abrir con* para
+todos los tipos de imagen, y el ícono en todos los tamaños.
+Para desinstalar: `make uninstall`.
+
+Para hacer un paquete de Slackware: `make dist`, copiar el `.tar.gz` a
+`slackbuild/` y correr `./lynxview.SlackBuild` como root.
+
+Las preferencias quedan en `~/.config/lynxview/lynxview.conf`: calidad JPEG
+(92 por defecto), color de fondo, qué hace la rueda del mouse (zoom o
+anterior/siguiente), si se amplían las imágenes chicas, si se pregunta
+antes de sobrescribir, la última proporción elegida, y la barra lateral
+(si está a la vista, su ancho, miniaturas y orden).
+
+### Ícono
+
+Es pixel art de 16×16, como el de RhinoChat, agrandado sin suavizar para
+los demás tamaños. El dibujo está como texto en `data/icons/make_icons.py`
+(cada letra es un color); para retocarlo, se edita ahí y se corre
+`make icons`. Solo usa la biblioteca estándar de Python.
+
+### Formato al guardar
+
+Guardar en JPEG vuelve a comprimir la imagen. Si no hiciste cambios,
+`Ctrl+S` no hace nada, para no perder calidad de gusto. Los datos EXIF
+(cámara, fecha) no se conservan al guardar; la orientación ya queda
+aplicada en los píxeles. GIF, WebP, SVG y otros formatos que gdk-pixbuf
+lee pero no escribe se guardan con *Guardar como*.
+
+## Plan
+
+1. ~~Visor rápido, zoom, navegación por carpeta con precarga~~ ✔
+2. ~~Selección con proporción fija, recorte, sobrescribir con un botón~~ ✔
+3. ~~Rotar, voltear, tamaño, niveles automáticos, deshacer~~ ✔
+4. ~~Barra lateral con la carpeta y miniaturas opcionales~~ ✔
+5. Rotación JPEG sin pérdida (con libjpeg) y conservar el EXIF al guardar
+6. Brillo, contraste y gamma con vista previa; enfocar
+7. GIF animados
+
+## Estructura
+
+```
+data/           ícono pixel art (PNG de 16 a 256 px, SVG y el script que
+                los genera), lanzador .desktop, captura de pantalla
+slackbuild/     SlackBuild para hacer el paquete .tgz
+src/main.c      arranque, argumentos: una ventana por imagen
+src/viewer.c    ventana, menús, barra de herramientas, atajos, abrir,
+                guardar, deshacer, navegación por la carpeta
+src/canvas.c    dibujo con zoom y caché, desplazamiento, selección
+src/imgops.c    rotar, voltear, recortar, tamaño, niveles, grises, negativo
+src/fileio.c    cargar y guardar (con temporal), lista de la carpeta,
+                precarga en un hilo
+src/sidebar.c   barra lateral: lista de la carpeta, orden, selección
+src/thumbs.c    miniaturas en un hilo, con el caché de freedesktop
+src/icons.c     íconos de la barra de herramientas dibujados con cairo
+src/dialogs.c   cambiar tamaño, información, preferencias, atajos
+src/prefs.c     preferencias
+```

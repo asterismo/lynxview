@@ -1,0 +1,389 @@
+/* dialogs.c - cambiar tamaño, información, preferencias, atajos,
+ * acerca de, y las preguntas de siempre
+ *
+ * Copyright (C) 2026 Sculptor Astro Soft
+ * Licencia: GNU GPL v3 o posterior. Ver COPYING.
+ */
+#include <math.h>
+#include <glib/gstdio.h>
+#include "lynxview.h"
+
+void
+dialog_error(GtkWidget *parent, const char *title, const char *detail)
+{
+    GtkWidget *d = gtk_message_dialog_new(parent ? GTK_WINDOW(gtk_widget_get_toplevel(parent)) : NULL,
+                                          GTK_DIALOG_MODAL, GTK_MESSAGE_ERROR,
+                                          GTK_BUTTONS_CLOSE, "%s", title);
+    if (detail)
+        gtk_message_dialog_format_secondary_text(GTK_MESSAGE_DIALOG(d), "%s", detail);
+    gtk_dialog_run(GTK_DIALOG(d));
+    gtk_widget_destroy(d);
+}
+
+gboolean
+dialog_confirm(GtkWidget *parent, const char *title, const char *detail, const char *ok_stock)
+{
+    GtkWidget *d = gtk_message_dialog_new(GTK_WINDOW(parent), GTK_DIALOG_MODAL,
+                                          GTK_MESSAGE_QUESTION, GTK_BUTTONS_NONE, "%s", title);
+    int        r;
+    if (detail)
+        gtk_message_dialog_format_secondary_text(GTK_MESSAGE_DIALOG(d), "%s", detail);
+    gtk_dialog_add_buttons(GTK_DIALOG(d), GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
+                           ok_stock, GTK_RESPONSE_OK, NULL);
+    gtk_dialog_set_default_response(GTK_DIALOG(d), GTK_RESPONSE_OK);
+    r = gtk_dialog_run(GTK_DIALOG(d));
+    gtk_widget_destroy(d);
+    return r == GTK_RESPONSE_OK;
+}
+
+int
+dialog_ask_save(Viewer *v)
+{
+    GtkWidget *d;
+    char      *name;
+    int        r;
+
+    if (!viewer_is_modified(v))
+        return 1;
+    name = v->path ? g_filename_display_basename(v->path) : g_strdup("la imagen pegada");
+    d = gtk_message_dialog_new(GTK_WINDOW(v->win), GTK_DIALOG_MODAL, GTK_MESSAGE_WARNING,
+                               GTK_BUTTONS_NONE, "¿Guardar los cambios en «%s»?", name);
+    gtk_message_dialog_format_secondary_text(GTK_MESSAGE_DIALOG(d),
+        "Si no los guardás, se pierden.");
+    gtk_dialog_add_buttons(GTK_DIALOG(d), "_Descartar", GTK_RESPONSE_REJECT,
+                           GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
+                           GTK_STOCK_SAVE, GTK_RESPONSE_ACCEPT, NULL);
+    gtk_dialog_set_default_response(GTK_DIALOG(d), GTK_RESPONSE_ACCEPT);
+    r = gtk_dialog_run(GTK_DIALOG(d));
+    gtk_widget_destroy(d);
+    g_free(name);
+    if (r == GTK_RESPONSE_REJECT)
+        return 1;
+    if (r == GTK_RESPONSE_ACCEPT)
+        return viewer_save(v) ? 1 : 0;
+    return 0;
+}
+
+/* ---------- cambiar tamaño ---------- */
+
+typedef struct {
+    GtkWidget *w, *h, *pct, *keep;
+    int        iw, ih;
+    gboolean   busy;
+} ResizeDlg;
+
+static void
+rz_from(ResizeDlg *r, GtkWidget *src)
+{
+    double w, h, p;
+    if (r->busy)
+        return;
+    r->busy = TRUE;
+    w = gtk_spin_button_get_value(GTK_SPIN_BUTTON(r->w));
+    h = gtk_spin_button_get_value(GTK_SPIN_BUTTON(r->h));
+    p = gtk_spin_button_get_value(GTK_SPIN_BUTTON(r->pct));
+    if (src == r->pct) {
+        gtk_spin_button_set_value(GTK_SPIN_BUTTON(r->w), floor(r->iw * p / 100 + 0.5));
+        gtk_spin_button_set_value(GTK_SPIN_BUTTON(r->h), floor(r->ih * p / 100 + 0.5));
+    } else if (gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(r->keep))) {
+        if (src == r->w) {
+            gtk_spin_button_set_value(GTK_SPIN_BUTTON(r->h), floor(w * r->ih / r->iw + 0.5));
+            gtk_spin_button_set_value(GTK_SPIN_BUTTON(r->pct), w * 100.0 / r->iw);
+        } else if (src == r->h) {
+            gtk_spin_button_set_value(GTK_SPIN_BUTTON(r->w), floor(h * r->iw / r->ih + 0.5));
+            gtk_spin_button_set_value(GTK_SPIN_BUTTON(r->pct), h * 100.0 / r->ih);
+        }
+    }
+    r->busy = FALSE;
+}
+
+static void rz_changed(GtkSpinButton *s, ResizeDlg *r) { rz_from(r, GTK_WIDGET(s)); }
+static void rz_keep(GtkToggleButton *b, ResizeDlg *r)  { rz_from(r, r->w); }
+
+static GtkWidget *
+row_label(GtkWidget *table, const char *text, int row)
+{
+    GtkWidget *l = gtk_label_new_with_mnemonic(text);
+    gtk_misc_set_alignment(GTK_MISC(l), 0, 0.5);
+    gtk_table_attach(GTK_TABLE(table), l, 0, 1, row, row + 1, GTK_FILL, 0, 0, 0);
+    return l;
+}
+
+gboolean
+dialog_resize(Viewer *v, int *ow, int *oh, GdkInterpType *interp)
+{
+    static int last_method = 2;
+    ResizeDlg  r = { 0 };
+    GtkWidget *d, *t, *method, *l;
+    gboolean   ok = FALSE;
+
+    r.iw = gdk_pixbuf_get_width(v->pix);
+    r.ih = gdk_pixbuf_get_height(v->pix);
+    d = gtk_dialog_new_with_buttons("Cambiar tamaño", GTK_WINDOW(v->win), GTK_DIALOG_MODAL,
+                                    GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
+                                    GTK_STOCK_OK, GTK_RESPONSE_OK, NULL);
+    gtk_dialog_set_default_response(GTK_DIALOG(d), GTK_RESPONSE_OK);
+    t = gtk_table_new(6, 2, FALSE);
+    gtk_table_set_row_spacings(GTK_TABLE(t), 6);
+    gtk_table_set_col_spacings(GTK_TABLE(t), 12);
+    gtk_container_set_border_width(GTK_CONTAINER(t), 12);
+
+    {
+        char *s = g_strdup_printf("Tamaño actual: <b>%d × %d</b> px", r.iw, r.ih);
+        l = gtk_label_new(NULL);
+        gtk_label_set_markup(GTK_LABEL(l), s);
+        gtk_misc_set_alignment(GTK_MISC(l), 0, 0.5);
+        gtk_table_attach(GTK_TABLE(t), l, 0, 2, 0, 1, GTK_FILL, 0, 0, 0);
+        g_free(s);
+    }
+    r.w = gtk_spin_button_new_with_range(1, 65535, 1);
+    r.h = gtk_spin_button_new_with_range(1, 65535, 1);
+    r.pct = gtk_spin_button_new_with_range(0.1, 1000, 1);
+    gtk_spin_button_set_digits(GTK_SPIN_BUTTON(r.pct), 1);
+    gtk_spin_button_set_value(GTK_SPIN_BUTTON(r.w), r.iw);
+    gtk_spin_button_set_value(GTK_SPIN_BUTTON(r.h), r.ih);
+    gtk_spin_button_set_value(GTK_SPIN_BUTTON(r.pct), 100);
+    gtk_entry_set_activates_default(GTK_ENTRY(r.w), TRUE);
+    gtk_entry_set_activates_default(GTK_ENTRY(r.h), TRUE);
+    gtk_entry_set_activates_default(GTK_ENTRY(r.pct), TRUE);
+    gtk_label_set_mnemonic_widget(GTK_LABEL(row_label(t, "_Ancho (px):", 1)), r.w);
+    gtk_label_set_mnemonic_widget(GTK_LABEL(row_label(t, "A_lto (px):", 2)), r.h);
+    gtk_label_set_mnemonic_widget(GTK_LABEL(row_label(t, "_Porcentaje:", 3)), r.pct);
+    gtk_table_attach(GTK_TABLE(t), r.w, 1, 2, 1, 2, GTK_FILL | GTK_EXPAND, 0, 0, 0);
+    gtk_table_attach(GTK_TABLE(t), r.h, 1, 2, 2, 3, GTK_FILL | GTK_EXPAND, 0, 0, 0);
+    gtk_table_attach(GTK_TABLE(t), r.pct, 1, 2, 3, 4, GTK_FILL | GTK_EXPAND, 0, 0, 0);
+    r.keep = gtk_check_button_new_with_mnemonic("_Mantener la proporción");
+    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(r.keep), TRUE);
+    gtk_table_attach(GTK_TABLE(t), r.keep, 0, 2, 4, 5, GTK_FILL, 0, 0, 0);
+    method = gtk_combo_box_new_text();
+    gtk_combo_box_append_text(GTK_COMBO_BOX(method), "Rápido (vecino más cercano)");
+    gtk_combo_box_append_text(GTK_COMBO_BOX(method), "Bilineal");
+    gtk_combo_box_append_text(GTK_COMBO_BOX(method), "Alta calidad");
+    gtk_combo_box_set_active(GTK_COMBO_BOX(method), last_method);
+    gtk_label_set_mnemonic_widget(GTK_LABEL(row_label(t, "_Método:", 5)), method);
+    gtk_table_attach(GTK_TABLE(t), method, 1, 2, 5, 6, GTK_FILL | GTK_EXPAND, 0, 0, 0);
+    gtk_box_pack_start(GTK_BOX(gtk_dialog_get_content_area(GTK_DIALOG(d))), t, TRUE, TRUE, 0);
+
+    g_signal_connect(r.w, "value-changed", G_CALLBACK(rz_changed), &r);
+    g_signal_connect(r.h, "value-changed", G_CALLBACK(rz_changed), &r);
+    g_signal_connect(r.pct, "value-changed", G_CALLBACK(rz_changed), &r);
+    g_signal_connect(r.keep, "toggled", G_CALLBACK(rz_keep), &r);
+    gtk_widget_show_all(d);
+    gtk_widget_grab_focus(r.pct);
+
+    if (gtk_dialog_run(GTK_DIALOG(d)) == GTK_RESPONSE_OK) {
+        gtk_spin_button_update(GTK_SPIN_BUTTON(r.w));
+        gtk_spin_button_update(GTK_SPIN_BUTTON(r.h));
+        *ow = gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(r.w));
+        *oh = gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(r.h));
+        last_method = gtk_combo_box_get_active(GTK_COMBO_BOX(method));
+        *interp = last_method == 0 ? GDK_INTERP_NEAREST
+                : last_method == 1 ? GDK_INTERP_BILINEAR : GDK_INTERP_HYPER;
+        ok = (*ow != r.iw || *oh != r.ih);
+    }
+    gtk_widget_destroy(d);
+    return ok;
+}
+
+/* ---------- información ---------- */
+
+static void
+info_row(GtkWidget *t, int row, const char *key, const char *val)
+{
+    GtkWidget *k = gtk_label_new(NULL), *l = gtk_label_new(val);
+    char      *m = g_markup_printf_escaped("<b>%s</b>", key);
+    gtk_label_set_markup(GTK_LABEL(k), m);
+    g_free(m);
+    gtk_misc_set_alignment(GTK_MISC(k), 1, 0);
+    gtk_misc_set_alignment(GTK_MISC(l), 0, 0);
+    gtk_label_set_selectable(GTK_LABEL(l), TRUE);
+    gtk_label_set_line_wrap(GTK_LABEL(l), TRUE);
+    gtk_table_attach(GTK_TABLE(t), k, 0, 1, row, row + 1, GTK_FILL, GTK_FILL, 0, 0);
+    gtk_table_attach(GTK_TABLE(t), l, 1, 2, row, row + 1, GTK_FILL | GTK_EXPAND, GTK_FILL, 0, 0);
+}
+
+void
+dialog_info(Viewer *v)
+{
+    GtkWidget *d, *t;
+    int        w = gdk_pixbuf_get_width(v->pix), h = gdk_pixbuf_get_height(v->pix), row = 0;
+    char      *s;
+    GStatBuf   st;
+
+    d = gtk_dialog_new_with_buttons("Información de la imagen", GTK_WINDOW(v->win),
+                                    GTK_DIALOG_DESTROY_WITH_PARENT,
+                                    GTK_STOCK_CLOSE, GTK_RESPONSE_CLOSE, NULL);
+    t = gtk_table_new(10, 2, FALSE);
+    gtk_table_set_row_spacings(GTK_TABLE(t), 4);
+    gtk_table_set_col_spacings(GTK_TABLE(t), 12);
+    gtk_container_set_border_width(GTK_CONTAINER(t), 12);
+
+    if (v->path) {
+        char *b = g_filename_display_basename(v->path);
+        char *dn = g_path_get_dirname(v->path);
+        char *du = g_filename_display_name(dn);
+        info_row(t, row++, "Archivo", b);
+        info_row(t, row++, "Carpeta", du);
+        g_free(b);
+        g_free(dn);
+        g_free(du);
+    } else {
+        info_row(t, row++, "Origen", "Portapapeles (sin guardar)");
+    }
+    s = format_display_name(v->format);
+    info_row(t, row++, "Formato", s);
+    g_free(s);
+    s = g_strdup_printf("%d × %d píxeles  (%.2f megapíxeles)", w, h, w * (double)h / 1e6);
+    info_row(t, row++, "Dimensiones", s);
+    g_free(s);
+    s = g_strdup_printf("%d bits por canal, %s", gdk_pixbuf_get_bits_per_sample(v->pix),
+                        gdk_pixbuf_get_has_alpha(v->pix) ? "RGB con transparencia" : "RGB");
+    info_row(t, row++, "Color", s);
+    g_free(s);
+    info_row(t, row++, "Perfil ICC", v->icc ? "Sí (se conserva al guardar en JPEG, PNG o TIFF)" : "No");
+    if (v->path && g_stat(v->path, &st) == 0) {
+        GDateTime *dt = g_date_time_new_from_unix_local(st.st_mtime);
+        char      *sz = g_format_size_full(st.st_size, G_FORMAT_SIZE_LONG_FORMAT);
+        char      *ds = g_date_time_format(dt, "%d/%m/%Y %H:%M:%S");
+        info_row(t, row++, "Tamaño en disco", sz);
+        info_row(t, row++, "Modificado", ds);
+        g_free(sz);
+        g_free(ds);
+        g_date_time_unref(dt);
+    }
+    s = g_strdup_printf("%.4g %%", v->zoom * 100);
+    info_row(t, row++, "Zoom", s);
+    g_free(s);
+    info_row(t, row++, "Cambios sin guardar", viewer_is_modified(v) ? "Sí" : "No");
+    if (v->has_sel) {
+        s = g_strdup_printf("%d × %d en (%d, %d)", v->sw, v->sh, v->sx, v->sy);
+        info_row(t, row++, "Selección", s);
+        g_free(s);
+    }
+    gtk_box_pack_start(GTK_BOX(gtk_dialog_get_content_area(GTK_DIALOG(d))), t, TRUE, TRUE, 0);
+    gtk_widget_set_size_request(d, 420, -1);
+    gtk_widget_show_all(d);
+    gtk_dialog_run(GTK_DIALOG(d));
+    gtk_widget_destroy(d);
+}
+
+/* ---------- preferencias ---------- */
+
+void
+dialog_prefs(Viewer *v)
+{
+    GtkWidget *d, *t, *q, *conf, *enl, *wheel, *bg, *l;
+
+    d = gtk_dialog_new_with_buttons("Preferencias de LynxView", GTK_WINDOW(v->win),
+                                    GTK_DIALOG_MODAL, GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
+                                    GTK_STOCK_OK, GTK_RESPONSE_OK, NULL);
+    gtk_dialog_set_default_response(GTK_DIALOG(d), GTK_RESPONSE_OK);
+    t = gtk_table_new(5, 2, FALSE);
+    gtk_table_set_row_spacings(GTK_TABLE(t), 8);
+    gtk_table_set_col_spacings(GTK_TABLE(t), 12);
+    gtk_container_set_border_width(GTK_CONTAINER(t), 12);
+
+    q = gtk_spin_button_new_with_range(1, 100, 1);
+    gtk_spin_button_set_value(GTK_SPIN_BUTTON(q), prefs.jpeg_quality);
+    l = row_label(t, "Calidad al guardar _JPEG:", 0);
+    gtk_label_set_mnemonic_widget(GTK_LABEL(l), q);
+    gtk_table_attach(GTK_TABLE(t), q, 1, 2, 0, 1, GTK_FILL, 0, 0, 0);
+
+    wheel = gtk_combo_box_new_text();
+    gtk_combo_box_append_text(GTK_COMBO_BOX(wheel), "Acercar y alejar");
+    gtk_combo_box_append_text(GTK_COMBO_BOX(wheel), "Imagen anterior y siguiente");
+    gtk_combo_box_set_active(GTK_COMBO_BOX(wheel), prefs.wheel);
+    l = row_label(t, "_Rueda del mouse:", 1);
+    gtk_label_set_mnemonic_widget(GTK_LABEL(l), wheel);
+    gtk_table_attach(GTK_TABLE(t), wheel, 1, 2, 1, 2, GTK_FILL, 0, 0, 0);
+
+    bg = gtk_color_button_new_with_color(&prefs.bg);
+    l = row_label(t, "Color de _fondo:", 2);
+    gtk_label_set_mnemonic_widget(GTK_LABEL(l), bg);
+    gtk_table_attach(GTK_TABLE(t), bg, 1, 2, 2, 3, GTK_FILL, 0, 0, 0);
+
+    enl = gtk_check_button_new_with_mnemonic("_Ampliar las imágenes chicas para llenar la ventana");
+    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(enl), prefs.enlarge);
+    gtk_table_attach(GTK_TABLE(t), enl, 0, 2, 3, 4, GTK_FILL, 0, 0, 0);
+    conf = gtk_check_button_new_with_mnemonic("_Preguntar antes de sobrescribir con Guardar (Ctrl+S)");
+    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(conf), prefs.confirm_overwrite);
+    gtk_table_attach(GTK_TABLE(t), conf, 0, 2, 4, 5, GTK_FILL, 0, 0, 0);
+
+    gtk_box_pack_start(GTK_BOX(gtk_dialog_get_content_area(GTK_DIALOG(d))), t, TRUE, TRUE, 0);
+    gtk_widget_show_all(d);
+    if (gtk_dialog_run(GTK_DIALOG(d)) == GTK_RESPONSE_OK) {
+        prefs.jpeg_quality = gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(q));
+        prefs.wheel = gtk_combo_box_get_active(GTK_COMBO_BOX(wheel)) == 1 ? WHEEL_NAV : WHEEL_ZOOM;
+        gtk_color_button_get_color(GTK_COLOR_BUTTON(bg), &prefs.bg);
+        prefs.enlarge = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(enl));
+        prefs.confirm_overwrite = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(conf));
+        prefs_save();
+        viewer_redraw_all();
+    }
+    gtk_widget_destroy(d);
+}
+
+/* ---------- atajos (F1) ---------- */
+
+void
+dialog_shortcuts(Viewer *v, GArray *rows)
+{
+    GtkWidget         *d, *sw, *tv;
+    GtkListStore      *ls = gtk_list_store_new(2, G_TYPE_STRING, G_TYPE_STRING);
+    GtkCellRenderer   *r;
+    GtkTreeIter        it;
+    guint              i;
+
+    for (i = 0; i < rows->len; i++) {
+        ShortcutRow *row = &g_array_index(rows, ShortcutRow, i);
+        GString     *lab = g_string_new(NULL);
+        const char  *p;
+        for (p = row->label; *p; p++)
+            if (*p != '_')
+                g_string_append_c(lab, *p);
+        gtk_list_store_append(ls, &it);
+        gtk_list_store_set(ls, &it, 0, lab->str, 1, row->keys, -1);
+        g_string_free(lab, TRUE);
+    }
+    d = gtk_dialog_new_with_buttons("Atajos de teclado — LynxView", GTK_WINDOW(v->win),
+                                    GTK_DIALOG_DESTROY_WITH_PARENT,
+                                    GTK_STOCK_CLOSE, GTK_RESPONSE_CLOSE, NULL);
+    tv = gtk_tree_view_new_with_model(GTK_TREE_MODEL(ls));
+    g_object_unref(ls);
+    gtk_tree_view_set_rules_hint(GTK_TREE_VIEW(tv), TRUE);
+    gtk_tree_view_set_search_column(GTK_TREE_VIEW(tv), 0);
+    r = gtk_cell_renderer_text_new();
+    gtk_tree_view_insert_column_with_attributes(GTK_TREE_VIEW(tv), -1, "Función", r, "text", 0, NULL);
+    r = gtk_cell_renderer_text_new();
+    g_object_set(r, "weight", PANGO_WEIGHT_BOLD, NULL);
+    gtk_tree_view_insert_column_with_attributes(GTK_TREE_VIEW(tv), -1, "Atajo", r, "text", 1, NULL);
+    sw = gtk_scrolled_window_new(NULL, NULL);
+    gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(sw), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
+    gtk_scrolled_window_set_shadow_type(GTK_SCROLLED_WINDOW(sw), GTK_SHADOW_IN);
+    gtk_container_add(GTK_CONTAINER(sw), tv);
+    gtk_container_set_border_width(GTK_CONTAINER(sw), 8);
+    gtk_box_pack_start(GTK_BOX(gtk_dialog_get_content_area(GTK_DIALOG(d))), sw, TRUE, TRUE, 0);
+    gtk_window_set_default_size(GTK_WINDOW(d), 640, 560);
+    gtk_widget_show_all(d);
+    gtk_dialog_run(GTK_DIALOG(d));
+    gtk_widget_destroy(d);
+}
+
+/* ---------- acerca de ---------- */
+
+void
+dialog_about(Viewer *v)
+{
+    const char *authors[] = { "Sculptor Astro Soft", NULL };
+    gtk_show_about_dialog(GTK_WINDOW(v->win),
+        "program-name", LYNX_NAME,
+        "version", LYNX_VERSION,
+        "logo-icon-name", "lynxview",
+        "comments", "Visor de imágenes liviano en GTK2.\n"
+                    "Una imagen por ventana, rápido y con todo a mano desde el teclado.",
+        "copyright", "© 2026 Sculptor Astro Soft",
+        "license", "GNU GPL versión 3 o posterior",
+        "website", LYNX_URL,
+        "authors", authors,
+        NULL);
+}
