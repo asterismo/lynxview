@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+        |-----handy-ruler------------------------------------------------------|
+lynxview: lynxview (visor de imagenes liviano y rapido)
+lynxview:
+lynxview: LynxView es un visor de imagenes en C y GTK2, al estilo IrfanView:
+lynxview: una imagen por ventana, rotar, voltear, recortar con proporcion
+lynxview: fija, cambiar tamano, niveles automaticos y guardar sobrescribiendo
+lynxview: con un boton. Barra lateral opcional con la carpeta y miniaturas.
+lynxview: Todo tiene atajo de teclado. Funciona en 32 y 64 bits.
+lynxview:
+lynxview: Homepage: https://github.com/asterismo/lynxview
+lynxview:
+lynxview:
