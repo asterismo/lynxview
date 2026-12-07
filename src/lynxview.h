@@ -80,6 +80,7 @@ typedef struct {
     cairo_surface_t *cache; /* imagen ya escalada al zoom actual */
     int              ox, oy;
     gboolean         fullscreen, sized;
+    gboolean         pick_wb;   /* esperando el clic del balance de blancos */
 
     /* selección (coordenadas de imagen) */
     gboolean has_sel;
@@ -136,6 +137,11 @@ void icons_register(void);
 #define LYNX_STOCK_GRAY         "lynx-gray"
 #define LYNX_STOCK_NEGATIVE     "lynx-negative"
 #define LYNX_STOCK_SELECT_ALL   "lynx-select-all"
+#define LYNX_STOCK_WB_AUTO      "lynx-wb-auto"
+#define LYNX_STOCK_WB_PICK      "lynx-wb-pick"
+#define LYNX_STOCK_SHARPEN      "lynx-sharpen"
+#define LYNX_STOCK_BLUR         "lynx-blur"
+#define LYNX_STOCK_ADJUST       "lynx-adjust"
 
 /* imgops.c: cada operación devuelve una imagen nueva, nunca toca la original */
 GdkPixbuf *op_rotate(GdkPixbuf *p, gboolean clockwise);
@@ -146,6 +152,13 @@ GdkPixbuf *op_auto_color(GdkPixbuf *p);
 GdkPixbuf *op_auto_levels(GdkPixbuf *p);
 GdkPixbuf *op_grayscale(GdkPixbuf *p);
 GdkPixbuf *op_negative(GdkPixbuf *p);
+GdkPixbuf *op_auto_white_balance(GdkPixbuf *p);
+GdkPixbuf *op_white_balance(GdkPixbuf *p, double r, double g, double b);
+void       op_mean_rgb(GdkPixbuf *p, int x, int y, int w, int h,
+                       double *r, double *g, double *b);
+GdkPixbuf *op_adjust(GdkPixbuf *p, int bright, int contrast, double gamma, int sat);
+GdkPixbuf *op_blur(GdkPixbuf *p, double sigma);
+GdkPixbuf *op_unsharp(GdkPixbuf *p, double amount, double sigma, int threshold);
 
 /* fileio.c */
 gboolean    image_load(const char *path, LoadedImage *li, GError **err);
@@ -198,6 +211,7 @@ double     canvas_ratio(Viewer *v);
 void       canvas_fit_selection_to_ratio(Viewer *v);
 void       canvas_select_all(Viewer *v);
 void       canvas_nudge_selection(Viewer *v, int dx, int dy);
+void       canvas_view_center(Viewer *v, int *x, int *y);
 
 /* viewer.c */
 Viewer  *viewer_new(void);
@@ -214,6 +228,7 @@ void     viewer_nav_wheel(Viewer *v, int dir);
 void     viewer_redraw_all(void);
 gboolean viewer_is_modified(Viewer *v);
 gboolean viewer_save(Viewer *v);   /* TRUE si quedó guardada */
+void     viewer_wb_at(Viewer *v, int x, int y);
 
 /* dialogs.c */
 int      dialog_ask_save(Viewer *v);          /* 1 seguir, 0 cancelar */
@@ -221,6 +236,17 @@ gboolean dialog_resize(Viewer *v, int *w, int *h, GdkInterpType *interp);
 void     dialog_info(Viewer *v);
 void     dialog_prefs(Viewer *v);
 void     dialog_about(Viewer *v);
+
+/* diálogo genérico de efecto con parámetros y vista previa */
+typedef GdkPixbuf *(*FxFn)(GdkPixbuf *src, const double *vals);
+typedef struct {
+    const char *label;
+    double      min, max, step;
+    int         digits;
+} FxParam;
+gboolean dialog_effect(Viewer *v, const char *title, const char *hint,
+                       const FxParam *params, int np, double *vals, FxFn fn,
+                       gboolean crop_preview);
 void     dialog_error(GtkWidget *parent, const char *title, const char *detail);
 gboolean dialog_confirm(GtkWidget *parent, const char *title, const char *detail,
                         const char *ok_stock);

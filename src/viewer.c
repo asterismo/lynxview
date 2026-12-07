@@ -72,6 +72,13 @@ static void act_last(Viewer *v);
 static void act_shortcuts(Viewer *v);
 static void act_about(Viewer *v);
 static void act_sidebar(Viewer *v);
+static void act_wb_auto(Viewer *v);
+static void act_wb_pick(Viewer *v);
+static void act_sharpen(Viewer *v);
+static void act_sharpen_dlg(Viewer *v);
+static void act_blur(Viewer *v);
+static void act_blur_dlg(Viewer *v);
+static void act_adjust(Viewer *v);
 static void sync_ratio(Viewer *v);
 static void act_thumbs(Viewer *v);
 static void act_sort(Viewer *v);
@@ -110,6 +117,13 @@ static const Action actions[] = {
     { "resize",     "_Cambiar tamaño…",         LYNX_STOCK_RESIZE,   GDK_KEY_r, C, 0, 0, 0, 0, N_IMG, act_resize },
     { "autocolor",  "Corrección automática de c_olor", LYNX_STOCK_AUTOCOLOR, GDK_KEY_u, S, 0, 0, 0, 0, N_IMG, act_autocolor },
     { "autolevels", "_Niveles automáticos (conserva el color)", LYNX_STOCK_AUTOLEVELS, GDK_KEY_l, S, 0, 0, 0, 0, N_IMG, act_autolevels },
+    { "wb_auto",    "_Balance de blancos automático", LYNX_STOCK_WB_AUTO, GDK_KEY_w, S, 0, 0, 0, 0, N_IMG, act_wb_auto },
+    { "wb_pick",    "Balance de blancos con un c_lic", LYNX_STOCK_WB_PICK, GDK_KEY_w, 0, 0, 0, 0, 0, N_IMG, act_wb_pick },
+    { "adjust",     "_Brillo, contraste, gamma y saturación…", LYNX_STOCK_ADJUST, GDK_KEY_g, S, 0, 0, 0, 0, N_IMG, act_adjust },
+    { "sharpen",    "En_focar", LYNX_STOCK_SHARPEN, GDK_KEY_s, S, 0, 0, 0, 0, N_IMG, act_sharpen },
+    { "sharpen_dlg","Enfocar con a_justes…", NULL, GDK_KEY_s, C | GDK_MOD1_MASK, 0, 0, 0, 0, N_IMG, act_sharpen_dlg },
+    { "blur",       "_Suavizar", LYNX_STOCK_BLUR, GDK_KEY_b, S, 0, 0, 0, 0, N_IMG, act_blur },
+    { "blur_dlg",   "Suavizar con aj_ustes…", NULL, GDK_KEY_b, C | GDK_MOD1_MASK, 0, 0, 0, 0, N_IMG, act_blur_dlg },
     { "gray",       "_Escala de grises",        LYNX_STOCK_GRAY,     GDK_KEY_g, C, 0, 0, 0, 0, N_IMG, act_gray },
     { "negative",   "Ne_gativo",                LYNX_STOCK_NEGATIVE, GDK_KEY_i, C | S, 0, 0, 0, 0, N_IMG, act_negative },
 
@@ -136,7 +150,9 @@ static const char *menu_file[]  = { "open", "new_window", "-", "save", "save_as"
 static const char *menu_edit[]  = { "undo", "redo", "-", "copy", "paste", "-", "select_all",
                                     "deselect", "ratio", "ratio_next", "crop", "-", "prefs", NULL };
 static const char *menu_image[] = { "rot_l", "rot_r", "flip_h", "flip_v", "-", "resize", "-",
-                                    "autocolor", "autolevels", "gray", "negative", NULL };
+                                    "autocolor", "autolevels", "wb_auto", "wb_pick", "adjust", "-",
+                                    "sharpen", "sharpen_dlg", "blur", "blur_dlg", "-",
+                                    "gray", "negative", NULL };
 static const char *menu_view[]  = { "zoom_in", "zoom_out", "zoom_100", "zoom_fit", "-",
                                     "fullscreen", "-", "sidebar", "thumbs", "sort_name", "-",
                                     "prev", "next", "first", "last", NULL };
@@ -147,7 +163,8 @@ static const char *menu_popup[] = { "crop", "copy", "deselect", "-", "rot_l", "r
 static const char *toolbar_items[] = { "open", "save", "save_as", "-", "sidebar", "prev", "next", "-",
                                        "zoom_in", "zoom_out", "zoom_100", "zoom_fit", "fullscreen", "-",
                                        "rot_l", "rot_r", "flip_h", "flip_v", "-",
-                                       "RATIO", "crop", "-", "resize", "autocolor", "autolevels", "-",
+                                       "RATIO", "crop", "-", "resize", "autocolor", "autolevels", "wb_auto",
+                                       "adjust", "sharpen", "-",
                                        "undo", "redo", "-", "info", NULL };
 
 static int
@@ -507,6 +524,7 @@ clear_image(Viewer *v)
     v->file_size = 0;
     v->has_sel = FALSE;
     v->drag = DRAG_NONE;
+    v->pick_wb = FALSE;
     canvas_drop_cache(v);
 }
 
@@ -1222,6 +1240,114 @@ heavy(Viewer *v, GdkPixbuf *(*fn)(GdkPixbuf *), const char *msg)
     busy(v, FALSE);
 }
 
+static void act_wb_auto(Viewer *v) { heavy(v, op_auto_white_balance, "Balance de blancos automático"); }
+
+static void
+wb_from_rect(Viewer *v, int x, int y, int w, int h)
+{
+    double r, g, b;
+    char   msg[96];
+    op_mean_rgb(v->pix, x, y, w, h, &r, &g, &b);
+    g_snprintf(msg, sizeof msg, "Balance de blancos desde RGB %.0f, %.0f, %.0f", r, g, b);
+    busy(v, TRUE);
+    apply(v, op_white_balance(v->pix, r, g, b), FALSE, msg);
+    busy(v, FALSE);
+}
+
+/* con selección usa su promedio; si no, espera un clic en algo neutro */
+static void
+act_wb_pick(Viewer *v)
+{
+    if (v->has_sel) {
+        wb_from_rect(v, v->sx, v->sy, v->sw, v->sh);
+        return;
+    }
+    v->pick_wb = TRUE;
+    viewer_message(v, "Hacé clic en algo que debería ser blanco o gris  (Esc cancela)");
+}
+
+void
+viewer_wb_at(Viewer *v, int x, int y)
+{
+    v->pick_wb = FALSE;
+    gdk_window_set_cursor(gtk_widget_get_window(v->area), NULL);
+    wb_from_rect(v, x - 3, y - 3, 7, 7);      /* promedio de 7×7: no toma un píxel con ruido */
+}
+
+static GdkPixbuf *fx_unsharp(GdkPixbuf *p, const double *a) { return op_unsharp(p, a[0] / 100, a[1], (int)a[2]); }
+static GdkPixbuf *fx_blur(GdkPixbuf *p, const double *a)    { return op_blur(p, a[0]); }
+static GdkPixbuf *fx_adjust(GdkPixbuf *p, const double *a)
+{
+    return op_adjust(p, (int)a[0], (int)a[1], a[2], (int)a[3]);
+}
+
+static double sharpen_vals[3] = { 60, 1.0, 2 };   /* cantidad %, radio, umbral */
+static double blur_vals[1]    = { 1.5 };
+static double adjust_vals[4]  = { 0, 0, 1.0, 0 };
+
+static void
+act_sharpen(Viewer *v)
+{
+    busy(v, TRUE);
+    apply(v, op_unsharp(v->pix, 0.6, 1.0, 2), FALSE, "Enfocada  (Ctrl+Alt+S para ajustar)");
+    busy(v, FALSE);
+}
+
+static void
+act_sharpen_dlg(Viewer *v)
+{
+    static const FxParam ps[] = {
+        { "_Cantidad (%):", 0, 500, 5, 0 },
+        { "_Radio (px):", 0.3, 10, 0.1, 1 },
+        { "_Umbral:", 0, 50, 1, 0 },
+    };
+    if (!dialog_effect(v, "Enfocar", "Máscara de enfoque. La vista previa es un recorte al 100 %.",
+                       ps, 3, sharpen_vals, fx_unsharp, TRUE))
+        return;
+    busy(v, TRUE);
+    apply(v, fx_unsharp(v->pix, sharpen_vals), FALSE, "Enfocada");
+    busy(v, FALSE);
+}
+
+static void
+act_blur(Viewer *v)
+{
+    busy(v, TRUE);
+    apply(v, op_blur(v->pix, 1.0), FALSE, "Suavizada  (Ctrl+Alt+B para ajustar)");
+    busy(v, FALSE);
+}
+
+static void
+act_blur_dlg(Viewer *v)
+{
+    static const FxParam ps[] = { { "_Radio (px):", 0.3, 30, 0.1, 1 } };
+    if (!dialog_effect(v, "Suavizar", "Desenfoque gaussiano. La vista previa es un recorte al 100 %.",
+                       ps, 1, blur_vals, fx_blur, TRUE))
+        return;
+    busy(v, TRUE);
+    apply(v, fx_blur(v->pix, blur_vals), FALSE, "Suavizada");
+    busy(v, FALSE);
+}
+
+static void
+act_adjust(Viewer *v)
+{
+    static const FxParam ps[] = {
+        { "_Brillo:", -100, 100, 1, 0 },
+        { "_Contraste:", -100, 100, 1, 0 },
+        { "_Gamma:", 0.1, 5, 0.01, 2 },
+        { "_Saturación:", -100, 100, 1, 0 },
+    };
+    adjust_vals[0] = adjust_vals[1] = adjust_vals[3] = 0;   /* siempre arranca neutro */
+    adjust_vals[2] = 1.0;
+    if (!dialog_effect(v, "Brillo, contraste, gamma y saturación", NULL,
+                       ps, 4, adjust_vals, fx_adjust, FALSE))
+        return;
+    busy(v, TRUE);
+    apply(v, fx_adjust(v->pix, adjust_vals), FALSE, "Ajustes de color aplicados");
+    busy(v, FALSE);
+}
+
 static void act_autocolor(Viewer *v)  { heavy(v, op_auto_color, "Corrección automática de color"); }
 static void act_autolevels(Viewer *v) { heavy(v, op_auto_levels, "Niveles automáticos"); }
 static void act_gray(Viewer *v)       { heavy(v, op_grayscale, "Escala de grises"); }
@@ -1402,7 +1528,11 @@ on_key(GtkWidget *w, GdkEventKey *ev, Viewer *v)
     int             i, dx = 0, dy = 0;
 
     if (kv == GDK_KEY_Escape && st == 0) {
-        if (v->drag != DRAG_NONE) {
+        if (v->pick_wb) {
+            v->pick_wb = FALSE;
+            gdk_window_set_cursor(gtk_widget_get_window(v->area), NULL);
+            viewer_message(v, "Balance de blancos cancelado");
+        } else if (v->drag != DRAG_NONE) {
             v->sx = v->m_sx;
             v->sy = v->m_sy;
             v->sw = v->m_sw;
@@ -1679,7 +1809,7 @@ build_statusbar(Viewer *v)
     GtkWidget *f;
 
     status_cell(bar, &v->st_file, 22, 0);
-    status_cell(bar, &v->st_info, 28, 1);
+    status_cell(bar, &v->st_info, 36, 1);
     status_cell(bar, &v->st_zoom, 17, 2);
     gtk_label_set_ellipsize(GTK_LABEL(v->st_zoom), PANGO_ELLIPSIZE_NONE);
     f = status_cell(bar, &v->st_sel, 0, 3);

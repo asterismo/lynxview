@@ -387,3 +387,153 @@ dialog_about(Viewer *v)
         "authors", authors,
         NULL);
 }
+
+/* ---------- efecto con vista previa ---------- */
+
+typedef struct {
+    Viewer        *v;
+    GtkWidget     *img, *compare;
+    GtkAdjustment *adj[8];
+    int            np;
+    double        *vals;
+    FxFn           fn;
+    GdkPixbuf     *sample;      /* el pedazo de imagen que se previsualiza */
+    guint          idle;
+} FxDlg;
+
+static gboolean
+fx_preview_idle(gpointer data)
+{
+    FxDlg *f = data;
+    double tmp[8];
+    int    i;
+
+    f->idle = 0;
+    if (gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(f->compare))) {
+        gtk_image_set_from_pixbuf(GTK_IMAGE(f->img), f->sample);
+    } else {
+        GdkPixbuf *out;
+        for (i = 0; i < f->np; i++)
+            tmp[i] = gtk_adjustment_get_value(f->adj[i]);
+        out = f->fn(f->sample, tmp);
+        gtk_image_set_from_pixbuf(GTK_IMAGE(f->img), out);
+        g_object_unref(out);
+    }
+    return FALSE;
+}
+
+static void
+fx_changed(GtkWidget *w, FxDlg *f)
+{
+    if (!f->idle)
+        f->idle = g_idle_add(fx_preview_idle, f);
+}
+
+/* El pedazo a previsualizar: para enfocar y suavizar, un recorte al 100 %
+ * del centro de la selección o de lo que se ve; para el color, la imagen
+ * entera achicada. */
+static GdkPixbuf *
+fx_sample(Viewer *v, gboolean crop, int pw, int ph)
+{
+    int iw = gdk_pixbuf_get_width(v->pix), ih = gdk_pixbuf_get_height(v->pix);
+    if (crop) {
+        int cx, cy, w = MIN(pw, iw), h = MIN(ph, ih), x, y;
+        GdkPixbuf *sub, *out;
+        if (v->has_sel) {
+            cx = v->sx + v->sw / 2;
+            cy = v->sy + v->sh / 2;
+        } else {
+            canvas_view_center(v, &cx, &cy);
+        }
+        x = CLAMP(cx - w / 2, 0, iw - w);
+        y = CLAMP(cy - h / 2, 0, ih - h);
+        sub = gdk_pixbuf_new_subpixbuf(v->pix, x, y, w, h);
+        out = gdk_pixbuf_copy(sub);
+        g_object_unref(sub);
+        return out;
+    } else {
+        double s = MIN(1.0, MIN((double)pw / iw, (double)ph / ih));
+        return gdk_pixbuf_scale_simple(v->pix, MAX(1, (int)(iw * s)), MAX(1, (int)(ih * s)),
+                                       GDK_INTERP_BILINEAR);
+    }
+}
+
+gboolean
+dialog_effect(Viewer *v, const char *title, const char *hint, const FxParam *params, int np,
+              double *vals, FxFn fn, gboolean crop_preview)
+{
+    FxDlg      f = { 0 };
+    GtkWidget *d, *box, *t, *frame, *reset;
+    gboolean   ok = FALSE;
+    int        i, r;
+
+    f.v = v;
+    f.np = np;
+    f.vals = vals;
+    f.fn = fn;
+    f.sample = fx_sample(v, crop_preview, 420, 300);
+
+    d = gtk_dialog_new_with_buttons(title, GTK_WINDOW(v->win), GTK_DIALOG_MODAL, NULL, NULL);
+    reset = gtk_dialog_add_button(GTK_DIALOG(d), "_Valores neutros", 1);
+    gtk_dialog_add_buttons(GTK_DIALOG(d), GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
+                           GTK_STOCK_APPLY, GTK_RESPONSE_OK, NULL);
+    gtk_dialog_set_default_response(GTK_DIALOG(d), GTK_RESPONSE_OK);
+    gtk_widget_set_visible(reset, !crop_preview);
+    box = gtk_vbox_new(FALSE, 8);
+    gtk_container_set_border_width(GTK_CONTAINER(box), 10);
+
+    frame = gtk_frame_new(NULL);
+    gtk_frame_set_shadow_type(GTK_FRAME(frame), GTK_SHADOW_IN);
+    f.img = gtk_image_new();
+    gtk_widget_set_size_request(f.img, 420, 300);
+    gtk_container_add(GTK_CONTAINER(frame), f.img);
+    gtk_box_pack_start(GTK_BOX(box), frame, TRUE, TRUE, 0);
+    f.compare = gtk_check_button_new_with_mnemonic("Ver el _original");
+    gtk_box_pack_start(GTK_BOX(box), f.compare, FALSE, FALSE, 0);
+    if (hint) {
+        GtkWidget *l = gtk_label_new(hint);
+        gtk_misc_set_alignment(GTK_MISC(l), 0, 0.5);
+        gtk_box_pack_start(GTK_BOX(box), l, FALSE, FALSE, 0);
+    }
+
+    t = gtk_table_new(np, 2, FALSE);
+    gtk_table_set_row_spacings(GTK_TABLE(t), 4);
+    gtk_table_set_col_spacings(GTK_TABLE(t), 10);
+    for (i = 0; i < np && i < 8; i++) {
+        GtkWidget *l = gtk_label_new_with_mnemonic(params[i].label), *sc;
+        f.adj[i] = GTK_ADJUSTMENT(gtk_adjustment_new(vals[i], params[i].min, params[i].max,
+                                                     params[i].step, params[i].step * 10, 0));
+        sc = gtk_hscale_new(f.adj[i]);
+        gtk_scale_set_digits(GTK_SCALE(sc), params[i].digits);
+        gtk_scale_set_value_pos(GTK_SCALE(sc), GTK_POS_RIGHT);
+        gtk_widget_set_size_request(sc, 300, -1);
+        gtk_misc_set_alignment(GTK_MISC(l), 0, 0.5);
+        gtk_label_set_mnemonic_widget(GTK_LABEL(l), sc);
+        gtk_table_attach(GTK_TABLE(t), l, 0, 1, i, i + 1, GTK_FILL, GTK_FILL, 0, 0);
+        gtk_table_attach(GTK_TABLE(t), sc, 1, 2, i, i + 1, GTK_FILL | GTK_EXPAND, GTK_FILL, 0, 0);
+        g_signal_connect(f.adj[i], "value-changed", G_CALLBACK(fx_changed), &f);
+    }
+    gtk_box_pack_start(GTK_BOX(box), t, FALSE, FALSE, 0);
+    g_signal_connect(f.compare, "toggled", G_CALLBACK(fx_changed), &f);
+    gtk_box_pack_start(GTK_BOX(gtk_dialog_get_content_area(GTK_DIALOG(d))), box, TRUE, TRUE, 0);
+    gtk_widget_show_all(box);
+    fx_preview_idle(&f);
+
+    while ((r = gtk_dialog_run(GTK_DIALOG(d))) == 1) {   /* valores neutros */
+        for (i = 0; i < np; i++) {
+            double neutral = (params[i].min < 0 && params[i].max > 0) ? 0
+                           : CLAMP(1.0, params[i].min, params[i].max);
+            gtk_adjustment_set_value(f.adj[i], neutral);
+        }
+    }
+    if (r == GTK_RESPONSE_OK) {
+        for (i = 0; i < np; i++)
+            vals[i] = gtk_adjustment_get_value(f.adj[i]);
+        ok = TRUE;
+    }
+    if (f.idle)
+        g_source_remove(f.idle);
+    gtk_widget_destroy(d);
+    g_object_unref(f.sample);
+    return ok;
+}

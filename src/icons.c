@@ -234,6 +234,123 @@ draw_select_all(cairo_t *cr)
     cairo_fill(cr);
 }
 
+/* mitad azul y mitad naranja, con el gris neutro al medio */
+static void
+draw_wb_base(cairo_t *cr)
+{
+    cairo_rectangle(cr, 3, 6, 8, 13);
+    rgb(cr, LYNX_BLUE);
+    cairo_fill(cr);
+    cairo_rectangle(cr, 13, 6, 8, 13);
+    rgb(cr, LYNX_ORANGE);
+    cairo_fill(cr);
+    cairo_rectangle(cr, 10, 4, 4, 17);
+    cairo_set_source_rgb(cr, 0.86, 0.87, 0.9);
+    cairo_fill_preserve(cr);
+    rgb(cr, INK);
+    cairo_set_line_width(cr, 1.2);
+    cairo_stroke(cr);
+}
+
+static void
+draw_wb_auto(cairo_t *cr)
+{
+    draw_wb_base(cr);
+    cairo_set_source_rgb(cr, 1, 1, 1);
+    sparkle(cr, 19.5, 5.5, 4.5);
+    rgb(cr, INK);
+    sparkle(cr, 19.5, 5.5, 2.2);
+}
+
+/* gotero */
+static void
+draw_wb_pick(cairo_t *cr)
+{
+    cairo_set_line_cap(cr, CAIRO_LINE_CAP_ROUND);
+    rgb(cr, INK);
+    cairo_set_line_width(cr, 5);
+    cairo_move_to(cr, 15, 9);
+    cairo_line_to(cr, 19.5, 4.5);
+    cairo_stroke(cr);
+    cairo_set_line_width(cr, 2.6);
+    cairo_move_to(cr, 12, 7);
+    cairo_line_to(cr, 17, 12);
+    cairo_stroke(cr);
+    cairo_set_line_width(cr, 3);
+    rgb(cr, LYNX_ORANGE);
+    cairo_move_to(cr, 14, 10);
+    cairo_line_to(cr, 5, 19);
+    cairo_stroke(cr);
+    cairo_arc(cr, 4.5, 19.5, 2, 0, 2 * M_PI);
+    cairo_set_source_rgb(cr, 0.86, 0.87, 0.9);
+    cairo_fill_preserve(cr);
+    rgb(cr, INK);
+    cairo_set_line_width(cr, 1);
+    cairo_stroke(cr);
+}
+
+/* triángulo con un borde nítido y otro difuso */
+static void
+draw_sharpen(cairo_t *cr)
+{
+    cairo_move_to(cr, 12, 3);
+    cairo_line_to(cr, 21.5, 20.5);
+    cairo_line_to(cr, 2.5, 20.5);
+    cairo_close_path(cr);
+    rgb(cr, INK);
+    cairo_fill(cr);
+    cairo_move_to(cr, 12, 3);
+    cairo_line_to(cr, 21.5, 20.5);
+    cairo_line_to(cr, 12, 20.5);
+    cairo_close_path(cr);
+    rgb(cr, LYNX_ORANGE);
+    cairo_fill(cr);
+}
+
+/* gota con aureolas */
+static void
+draw_blur(cairo_t *cr)
+{
+    int i;
+    for (i = 3; i >= 1; i--) {
+        cairo_arc(cr, 12, 14, 3.2 + i * 2.2, 0, 2 * M_PI);
+        cairo_set_source_rgba(cr, 0x45 / 255.0, 0x7B / 255.0, 0x9D / 255.0, 0.18 + 0.08 * (3 - i));
+        cairo_fill(cr);
+    }
+    cairo_move_to(cr, 12, 6);
+    cairo_curve_to(cr, 12, 6, 7.5, 12, 7.5, 15);
+    cairo_curve_to(cr, 7.5, 18, 9.5, 19.5, 12, 19.5);
+    cairo_curve_to(cr, 14.5, 19.5, 16.5, 18, 16.5, 15);
+    cairo_curve_to(cr, 16.5, 12, 12, 6, 12, 6);
+    rgb(cr, LYNX_BLUE);
+    cairo_fill(cr);
+}
+
+/* sol: brillo y contraste */
+static void
+draw_adjust(cairo_t *cr)
+{
+    int i;
+    rgb(cr, LYNX_ORANGE);
+    cairo_set_line_width(cr, 2);
+    cairo_set_line_cap(cr, CAIRO_LINE_CAP_ROUND);
+    for (i = 0; i < 8; i++) {
+        double a = i * M_PI / 4;
+        cairo_move_to(cr, 12 + cos(a) * 8, 12 + sin(a) * 8);
+        cairo_line_to(cr, 12 + cos(a) * 10.5, 12 + sin(a) * 10.5);
+    }
+    cairo_stroke(cr);
+    cairo_arc(cr, 12, 12, 6, 0, 2 * M_PI);
+    cairo_set_source_rgb(cr, 1, 1, 1);
+    cairo_fill_preserve(cr);
+    rgb(cr, INK);
+    cairo_set_line_width(cr, 1.4);
+    cairo_stroke(cr);
+    cairo_arc(cr, 12, 12, 6, M_PI / 2, M_PI * 1.5);
+    cairo_close_path(cr);
+    cairo_fill(cr);
+}
+
 static GdkPixbuf *
 render(DrawFn fn, int size)
 {
@@ -289,6 +406,11 @@ icons_register(void)
         { LYNX_STOCK_GRAY,         draw_gray },
         { LYNX_STOCK_NEGATIVE,     draw_negative },
         { LYNX_STOCK_SELECT_ALL,   draw_select_all },
+        { LYNX_STOCK_WB_AUTO,      draw_wb_auto },
+        { LYNX_STOCK_WB_PICK,      draw_wb_pick },
+        { LYNX_STOCK_SHARPEN,      draw_sharpen },
+        { LYNX_STOCK_BLUR,         draw_blur },
+        { LYNX_STOCK_ADJUST,       draw_adjust },
     };
     static const GtkIconSize sizes[] = {
         GTK_ICON_SIZE_MENU, GTK_ICON_SIZE_SMALL_TOOLBAR, GTK_ICON_SIZE_LARGE_TOOLBAR,
