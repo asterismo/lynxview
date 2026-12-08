@@ -370,16 +370,21 @@ dialog_about(Viewer *v)
      * programas: sin botones de créditos ni de licencia */
     char *info = g_strdup_printf("%s\n%s", "Copyright © 2026 Santiago Roland Alvarez (@asterismo)",
                                  _("License: GNU GPL version 3 or later"));
+    /* el logo grande (el animal con su objeto), no el ícono de la ventana */
+    GdkPixbuf *logo = gtk_icon_theme_load_icon(gtk_icon_theme_get_default(), "lynxview-logo",
+                                               128, 0, NULL);
     gtk_show_about_dialog(GTK_WINDOW(v->win),
         "program-name", LYNX_NAME,
         "version", LYNX_VERSION,
-        "logo-icon-name", "lynxview",
+        "logo", logo,
         "comments", _("Lightweight GTK2 image viewer.\n"
                       "One image per window, fast, with everything at hand from the keyboard."),
         "copyright", info,
         "website", "https://github.com/asterismo",
         "website-label", "github.com/asterismo",
         NULL);
+    if (logo)
+        g_object_unref(logo);
     g_free(info);
 }
 
