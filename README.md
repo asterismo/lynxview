@@ -72,8 +72,17 @@ igual.
   mismo de Thunar: las que ya generó Thunar aparecen al instante, y las
   que genera LynxView le sirven a él. Los JPEG se decodifican directamente
   a escala reducida, sin abrir la foto entera.
+- **Retocar muchas seguidas**: con la barra a la vista, al pasar a otra
+  imagen no se pregunta si guardar. La que tiene cambios queda en la lista
+  **en cursiva, arriba de todo** y con un disquete a la derecha: un clic en
+  el disquete la guarda sin abrirla. Si se vuelve a abrir, sigue como
+  estaba, con su deshacer. **Guardar todas las modificadas**
+  (`Mayús+Ctrl+A`, o el botón de los dos disquetes) las guarda de una.
+  Solo al cerrar la ventana o al cambiar de carpeta se pregunta qué hacer
+  con todas: guardar, descartar o cancelar. Los cambios pendientes están en
+  memoria, así que conviene guardar de a tandas si son muchas fotos grandes.
 - Sin la barra, LynxView no lee más que los nombres, fechas y tamaños de
-  los archivos.
+  los archivos, y al cambiar de imagen pregunta si guardar, como siempre.
 
 **Selección y recorte**
 - Arrastrar con el botón izquierdo dibuja un rectángulo. Se mueve
@@ -252,6 +261,7 @@ y los `.po`.
 |---|---|---|---|
 | `O`, `Ctrl+O` | Abrir | `L` / `R` | Rotar izquierda / derecha |
 | `Ctrl+S` | Guardar (sobrescribe) | `H` / `V` | Voltear horizontal / vertical |
+| `Mayús+Ctrl+A` | Guardar todas las modificadas | | |
 | `Ctrl+Mayús+S`, `S` | Guardar como | `Ctrl+Y` | Recortar a la selección |
 | `↓` / `↑`, `Espacio` / `Retroceso` | Siguiente / anterior | `Ctrl+R` | Cambiar tamaño |
 | `Av Pág` / `Re Pág` | 10 adelante / 10 atrás | `Ctrl+flechas` | Desplazar la imagen ampliada |

@@ -391,6 +391,36 @@ render(DrawFn fn, int size)
     return pb;
 }
 
+/* disquete: cuerpo con la esquina cortada, etiqueta y obturador */
+static void
+floppy(cairo_t *cr, double x, double y, double s, guint32 body)
+{
+    rgb(cr, body);
+    cairo_move_to(cr, x, y);
+    cairo_line_to(cr, x + s * 0.78, y);
+    cairo_line_to(cr, x + s, y + s * 0.22);
+    cairo_line_to(cr, x + s, y + s);
+    cairo_line_to(cr, x, y + s);
+    cairo_close_path(cr);
+    cairo_fill_preserve(cr);
+    cairo_set_source_rgb(cr, 1, 1, 1);
+    cairo_set_line_width(cr, 1.2);
+    cairo_stroke(cr);
+    cairo_rectangle(cr, x + s * 0.2, y + s * 0.56, s * 0.6, s * 0.36);
+    cairo_fill(cr);
+    rgb(cr, 0xC8CCD6);
+    cairo_rectangle(cr, x + s * 0.24, y + s * 0.06, s * 0.42, s * 0.28);
+    cairo_fill(cr);
+}
+
+/* guardar todo: dos disquetes, uno delante del otro */
+static void
+draw_save_all(cairo_t *cr)
+{
+    floppy(cr, 1.5, 1.5, 14, INK);
+    floppy(cr, 8.5, 8.5, 14, LYNX_BLUE);
+}
+
 void
 icons_register(void)
 {
@@ -411,6 +441,7 @@ icons_register(void)
         { LYNX_STOCK_SHARPEN,      draw_sharpen },
         { LYNX_STOCK_BLUR,         draw_blur },
         { LYNX_STOCK_ADJUST,       draw_adjust },
+        { LYNX_STOCK_SAVE_ALL,     draw_save_all },
     };
     static const GtkIconSize sizes[] = {
         GTK_ICON_SIZE_MENU, GTK_ICON_SIZE_SMALL_TOOLBAR, GTK_ICON_SIZE_LARGE_TOOLBAR,

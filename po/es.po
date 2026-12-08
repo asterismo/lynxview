@@ -667,3 +667,64 @@ msgstr "Ctrl+flechas"
 #: src/viewer.c
 msgid "Fit to the window"
 msgstr "Ajustar a la ventana"
+
+#: src/viewer.c
+msgid "Save A_ll Modified"
+msgstr "Guardar _todas las modificadas"
+
+#: src/viewer.c
+#, c-format
+msgid "%s: that format cannot be written (open it and use Save As)\n"
+msgstr "%s: ese formato no se puede escribir (abrila y usá «Guardar como»)\n"
+
+#: src/viewer.c
+msgid "Some images could not be saved"
+msgstr "Algunas imágenes no se pudieron guardar"
+
+#: src/viewer.c
+#, c-format
+msgid "%u image saved"
+msgid_plural "%u images saved"
+msgstr[0] "%u imagen guardada"
+msgstr[1] "%u imágenes guardadas"
+
+#: src/viewer.c
+#, c-format
+msgid "Overwrite %u modified image?"
+msgid_plural "Overwrite %u modified images?"
+msgstr[0] "¿Sobrescribir %u imagen modificada?"
+msgstr[1] "¿Sobrescribir %u imágenes modificadas?"
+
+#: src/viewer.c
+msgid "The original files are replaced by the modified images."
+msgstr "Los archivos originales se reemplazan por las imágenes modificadas."
+
+#: src/viewer.c
+#, c-format
+msgid "…and %u more\n"
+msgid_plural "…and %u more\n"
+msgstr[0] "…y %u más\n"
+msgstr[1] "…y %u más\n"
+
+#: src/viewer.c
+msgid "If you don't save them, the changes will be lost."
+msgstr "Si no las guardás, los cambios se pierden."
+
+#: src/viewer.c
+#, c-format
+msgid "Save the changes to %u image?"
+msgid_plural "Save the changes to %u images?"
+msgstr[0] "¿Guardar los cambios de %u imagen?"
+msgstr[1] "¿Guardar los cambios de %u imágenes?"
+
+#: src/viewer.c
+msgid "_Discard All"
+msgstr "_Descartar todo"
+
+#: src/viewer.c
+msgid "Save A_ll"
+msgstr "Guardar _todo"
+
+#: src/viewer.c
+msgid "Save the changes to this image"
+msgstr "Guardar los cambios de esta imagen"

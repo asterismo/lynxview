@@ -13,7 +13,7 @@
 
 #define UNDO_MAX_BYTES ((gsize)320 * 1024 * 1024)
 
-enum { N_NONE = 0, N_IMG = 1, N_SEL = 2, N_UNDO = 4, N_REDO = 8, N_FILE = 16 };
+enum { N_NONE = 0, N_IMG = 1, N_SEL = 2, N_UNDO = 4, N_REDO = 8, N_FILE = 16, N_MOD = 32 };
 
 typedef struct {
     const char     *id, *label, *stock;
@@ -67,6 +67,10 @@ static void act_zoom_fit(Viewer *v);
 static void act_fullscreen(Viewer *v);
 static void act_prev(Viewer *v);
 static void act_next(Viewer *v);
+static void act_save_all(Viewer *v);
+static int  ask_save_all(Viewer *v, gboolean include_current);
+static int  viewer_leave(Viewer *v);
+static int  viewer_leave_to(Viewer *v, const char *path);
 static void act_prev10(Viewer *v);
 static void act_next10(Viewer *v);
 static void act_first(Viewer *v);
@@ -95,6 +99,7 @@ static const Action actions[] = {
     { "new_window", N_("_New Window"),           GTK_STOCK_NEW,      GDK_KEY_n, C, 0, 0, 0, 0, N_NONE, act_new_window },
     { "save",       N_("_Save (overwrites)"),   GTK_STOCK_SAVE,     GDK_KEY_s, C, 0, 0, 0, 0, N_IMG, act_save },
     { "save_as",    N_("Save _As…"),           GTK_STOCK_SAVE_AS,  GDK_KEY_s, C | S, GDK_KEY_s, 0, 0, 0, N_IMG, act_save_as },
+    { "save_all",   N_("Save A_ll Modified"),  LYNX_STOCK_SAVE_ALL, GDK_KEY_a, C | S, 0, 0, 0, 0, N_MOD, act_save_all },
     { "reload",     N_("_Reload from Disk"),      GTK_STOCK_REVERT_TO_SAVED, GDK_KEY_F5, 0, 0, 0, 0, 0, N_FILE, act_reload },
     { "info",       N_("_Information"),             GTK_STOCK_INFO,     GDK_KEY_i, 0, 0, 0, 0, 0, N_IMG, act_info },
     { "trash",      N_("Move to _Trash"),    GTK_STOCK_DELETE,   GDK_KEY_Delete, 0, GDK_KEY_KP_Delete, 0, 0, 0, N_FILE, act_trash },
@@ -149,7 +154,7 @@ static const Action actions[] = {
 };
 #define N_ACTIONS ((int)G_N_ELEMENTS(actions))
 
-static const char *menu_file[]  = { "open", "new_window", "-", "save", "save_as", "reload", "-",
+static const char *menu_file[]  = { "open", "new_window", "-", "save", "save_as", "save_all", "reload", "-",
                                     "info", "trash", "-", "close", "quit", NULL };
 static const char *menu_edit[]  = { "undo", "redo", "-", "copy", "paste", "-", "select_all",
                                     "deselect", "ratio", "ratio_next", "crop", "-", "prefs", NULL };
@@ -164,7 +169,7 @@ static const char *menu_help[]  = { "shortcuts", "about", NULL };
 static const char *menu_popup[] = { "crop", "copy", "deselect", "-", "rot_l", "rot_r", "-",
                                     "save", "save_as", "-", "zoom_fit", "zoom_100",
                                     "fullscreen", "-", "info", "open", NULL };
-static const char *toolbar_items[] = { "open", "save", "save_as", "-", "sidebar", "prev", "next", "-",
+static const char *toolbar_items[] = { "open", "save", "save_as", "save_all", "-", "sidebar", "prev", "next", "-",
                                        "zoom_in", "zoom_out", "zoom_100", "zoom_fit", "fullscreen", "-",
                                        "rot_l", "rot_r", "flip_h", "flip_v", "-",
                                        "RATIO", "crop", "-", "resize", "autocolor", "autolevels", "wb_auto",
@@ -195,6 +200,9 @@ action_enabled(Viewer *v, int i)
     if ((n & N_REDO) && !v->redo)
         return FALSE;
     if ((n & N_FILE) && !v->path)
+        return FALSE;
+    if ((n & N_MOD) && !(g_hash_table_size(v->pending) ||
+                         (v->pix && v->pix != v->saved_pix && v->path)))
         return FALSE;
     return TRUE;
 }
@@ -445,9 +453,15 @@ update_actions(Viewer *v)
 void
 viewer_refresh(Viewer *v)
 {
+    gboolean mod = v->path && is_modified(v);
     update_title(v);
     update_status(v);
     update_actions(v);
+    /* la actual pasó a modificada (o se guardó): sube o baja en la lista */
+    if (mod != v->side_cur_mod) {
+        v->side_cur_mod = mod;
+        sidebar_fill(v);
+    }
 }
 
 static gboolean
@@ -584,11 +598,11 @@ start_preload(Viewer *v)
     g_free(p);
 }
 
+static void finish_install(Viewer *v, const char *path);
+
 static void
 install_image(Viewer *v, LoadedImage *li, const char *path)
 {
-    char *dir;
-
     clear_image(v);
     v->pix = li->pix;
     v->saved_pix = g_object_ref(li->pix);
@@ -596,6 +610,94 @@ install_image(Viewer *v, LoadedImage *li, const char *path)
     v->icc = li->icc;
     v->file_size = li->size;
     memset(li, 0, sizeof *li);
+    finish_install(v, path);
+}
+
+/* ---------- cambios pendientes de otras imágenes ---------- */
+
+typedef struct {
+    GdkPixbuf *pix, *saved;
+    GSList    *undo, *redo;
+    char      *format, *icc;
+    gint64     file_size;
+} Pending;
+
+static void
+pending_free(gpointer data)
+{
+    Pending *p = data;
+    if (p->pix)
+        g_object_unref(p->pix);
+    if (p->saved)
+        g_object_unref(p->saved);
+    free_stack(&p->undo);
+    free_stack(&p->redo);
+    g_free(p->format);
+    g_free(p->icc);
+    g_free(p);
+}
+
+/* la imagen actual, con sus cambios y su deshacer, pasa a la lista de
+ * pendientes; el visor queda vacío, listo para abrir otra */
+static void
+stash_current(Viewer *v)
+{
+    Pending *p = g_new0(Pending, 1);
+    p->pix = v->pix;
+    p->saved = v->saved_pix;
+    p->undo = v->undo;
+    p->redo = v->redo;
+    p->format = v->format;
+    p->icc = v->icc;
+    p->file_size = v->file_size;
+    v->pix = v->saved_pix = NULL;
+    v->undo = v->redo = NULL;
+    v->format = v->icc = NULL;
+    g_hash_table_replace(v->pending, g_strdup(v->path), p);
+}
+
+/* vuelve a abrir una imagen pendiente tal como se dejó */
+static void
+install_pending(Viewer *v, Pending *p, const char *path)
+{
+    clear_image(v);
+    v->pix = p->pix;
+    v->saved_pix = p->saved;
+    v->undo = p->undo;
+    v->redo = p->redo;
+    v->format = p->format;
+    v->icc = p->icc;
+    v->file_size = p->file_size;
+    g_free(p);
+    finish_install(v, path);
+    viewer_refresh(v);
+}
+
+static gboolean
+side_visible(Viewer *v)
+{
+    return v->side && gtk_widget_get_visible(v->side) && !v->fullscreen;
+}
+
+gboolean
+viewer_entry_modified(Viewer *v, const char *name)
+{
+    char    *p;
+    gboolean r;
+    if (!v->dir)
+        return FALSE;
+    p = g_build_filename(v->dir, name, NULL);
+    r = g_hash_table_contains(v->pending, p) ||
+        (v->path && is_modified(v) && g_str_equal(p, v->path));
+    g_free(p);
+    return r;
+}
+
+static void
+finish_install(Viewer *v, const char *path)
+{
+    char *dir;
+
     v->path = path ? g_strdup(path) : NULL;
     v->zmode = ZM_AUTO;
     gtk_adjustment_set_value(v->hadj, 0);
@@ -624,6 +726,16 @@ open_file(Viewer *v, const char *path, gboolean quiet)
     LoadedImage li;
     GError     *err = NULL;
 
+    {
+        gpointer key, val;
+        if (g_hash_table_lookup_extended(v->pending, abs, &key, &val)) {
+            g_hash_table_steal(v->pending, abs);
+            g_free(key);
+            install_pending(v, val, abs);
+            g_free(abs);
+            return TRUE;
+        }
+    }
     busy(v, TRUE);
     if (!preload_take(v->pre, abs, &li) && !image_load(abs, &li, &err)) {
         char *name = g_filename_display_basename(abs);
@@ -740,7 +852,7 @@ nav(Viewer *v, int which)
     }
     if (found && target == pos)
         return;
-    if (!dialog_ask_save(v))
+    if (!viewer_leave(v))
         return;
     v->nav_dir = step;
     for (tries = 0; tries < v->nfiles; tries++) {
@@ -777,7 +889,7 @@ nav_jump(Viewer *v, int n)
                                       : _("This is the first one in the folder"));
         return;
     }
-    if (!dialog_ask_save(v))
+    if (!viewer_leave(v))
         return;
     step = n > 0 ? 1 : -1;
     v->nav_dir = step;
@@ -850,7 +962,7 @@ act_open(Viewer *v)
         files = gtk_file_chooser_get_filenames(GTK_FILE_CHOOSER(d));
         gtk_widget_destroy(d);
         for (l = files; l; l = l->next) {
-            if (l == files && dialog_ask_save(v)) {
+            if (l == files && viewer_leave_to(v, l->data)) {
                 open_file(v, l->data, FALSE);
             } else if (l != files) {
                 Viewer *n = viewer_new();
@@ -954,6 +1066,15 @@ act_save_as(Viewer *v)
             continue;
         }
         {
+            char    *nd = g_path_get_dirname(fn);
+            gboolean other = !v->dir || !g_str_equal(nd, v->dir);
+            g_free(nd);
+            if (other && g_hash_table_size(v->pending) && !ask_save_all(v, FALSE)) {
+                g_free(fn);
+                continue;
+            }
+        }
+        {
             char *f = g_strdup(fmt);
             gboolean ok = save_to(v, fn, f);
             g_free(f);
@@ -993,6 +1114,251 @@ act_save(Viewer *v)
         g_free(name);
     }
     save_to(v, v->path, v->format);
+}
+
+/* guarda una imagen pendiente sin abrirla; los errores se juntan en errors */
+static gboolean
+save_pending(Viewer *v, const char *path, Pending *p, GString *errors)
+{
+    GError *err = NULL;
+    char   *name = g_filename_display_basename(path);
+
+    if (!p->format || !format_is_writable(p->format)) {
+        g_string_append_printf(errors, _("%s: that format cannot be written "
+                                         "(open it and use Save As)\n"), name);
+        g_free(name);
+        return FALSE;
+    }
+    if (!image_save(p->pix, path, p->format, p->icc, prefs.jpeg_quality, &err)) {
+        g_string_append_printf(errors, "%s: %s\n", name, err ? err->message : "");
+        if (err)
+            g_error_free(err);
+        g_free(name);
+        return FALSE;
+    }
+    preload_forget(v->pre, path);
+    g_free(name);
+    return TRUE;
+}
+
+/* guarda todas las modificadas: las pendientes y la actual */
+static gboolean
+save_all_modified(Viewer *v, gboolean include_current)
+{
+    GString *errors = g_string_new(NULL);
+    GList   *keys, *l;
+    guint    saved = 0;
+    gboolean ok;
+
+    busy(v, TRUE);
+    keys = g_hash_table_get_keys(v->pending);
+    for (l = keys; l; l = l->next) {
+        char *k = g_strdup(l->data);
+        if (save_pending(v, k, g_hash_table_lookup(v->pending, k), errors)) {
+            g_hash_table_remove(v->pending, k);
+            saved++;
+        }
+        g_free(k);
+    }
+    g_list_free(keys);
+    busy(v, FALSE);
+    if (include_current && v->path && is_modified(v)) {
+        if (v->format && format_is_writable(v->format)) {
+            if (save_to(v, v->path, v->format))
+                saved++;
+            else
+                g_string_append_printf(errors, "%s\n", v->path);
+        } else {
+            char *name = g_filename_display_basename(v->path);
+            g_string_append_printf(errors, _("%s: that format cannot be written "
+                                             "(open it and use Save As)\n"), name);
+            g_free(name);
+        }
+    }
+    dir_ensure(v);
+    sidebar_fill(v);
+    viewer_refresh(v);
+    ok = errors->len == 0;
+    if (!ok)
+        dialog_error(v->win, _("Some images could not be saved"), errors->str);
+    else if (saved)
+        viewer_message(v, ngettext("%u image saved", "%u images saved", saved), saved);
+    g_string_free(errors, TRUE);
+    return ok;
+}
+
+static guint
+count_modified(Viewer *v, gboolean include_current)
+{
+    return g_hash_table_size(v->pending) +
+           (include_current && v->path && is_modified(v) ? 1 : 0);
+}
+
+static void
+act_save_all(Viewer *v)
+{
+    guint n = count_modified(v, TRUE);
+    if (!n) {
+        viewer_message(v, _("There are no changes to save"));
+        return;
+    }
+    if (prefs.confirm_overwrite) {
+        char *t = g_strdup_printf(ngettext("Overwrite %u modified image?",
+                                           "Overwrite %u modified images?", n), n);
+        gboolean go = dialog_confirm(v->win, t,
+                                     _("The original files are replaced by the modified images."),
+                                     GTK_STOCK_SAVE);
+        g_free(t);
+        if (!go)
+            return;
+    }
+    save_all_modified(v, TRUE);
+}
+
+/* el botón de guardar de una fila de la barra lateral */
+void
+viewer_save_entry(Viewer *v, const char *name)
+{
+    char    *path, *dn, *t;
+    Pending *p;
+    GString *errors;
+
+    if (!v->dir)
+        return;
+    path = g_build_filename(v->dir, name, NULL);
+    if (v->path && g_str_equal(path, v->path)) {
+        g_free(path);
+        act_save(v);
+        return;
+    }
+    p = g_hash_table_lookup(v->pending, path);
+    if (!p) {
+        g_free(path);
+        return;
+    }
+    dn = g_filename_display_basename(path);
+    if (prefs.confirm_overwrite) {
+        t = g_strdup_printf(_("Overwrite “%s”?"), dn);
+        if (!dialog_confirm(v->win, t, _("The original file is replaced by the modified image."),
+                            GTK_STOCK_SAVE)) {
+            g_free(t);
+            g_free(dn);
+            g_free(path);
+            return;
+        }
+        g_free(t);
+    }
+    errors = g_string_new(NULL);
+    if (save_pending(v, path, p, errors)) {
+        g_hash_table_remove(v->pending, path);
+        dir_ensure(v);
+        sidebar_fill(v);
+        viewer_refresh(v);
+        viewer_message(v, _("Saved: %s"), dn);
+    } else {
+        dialog_error(v->win, _("Could not save the image"), errors->str);
+    }
+    g_string_free(errors, TRUE);
+    g_free(dn);
+    g_free(path);
+}
+
+/* Pregunta qué hacer con todas las modificadas (al cerrar o al cambiar de
+ * carpeta). 1 seguir, 0 cancelar */
+static int
+ask_save_all(Viewer *v, gboolean include_current)
+{
+    GtkWidget *d;
+    GString   *names = g_string_new(NULL);
+    GList     *keys, *l;
+    guint      n, shown = 0;
+    int        r;
+
+    if (include_current && !v->path && !dialog_ask_save(v)) {   /* algo pegado */
+        g_string_free(names, TRUE);
+        return 0;
+    }
+    n = count_modified(v, include_current);
+    if (!n) {
+        g_string_free(names, TRUE);
+        return 1;
+    }
+    if (include_current && v->path && is_modified(v)) {
+        char *b = g_filename_display_basename(v->path);
+        g_string_append_printf(names, "• %s\n", b);
+        g_free(b);
+        shown++;
+    }
+    keys = g_hash_table_get_keys(v->pending);
+    for (l = keys; l && shown < 10; l = l->next, shown++) {
+        char *b = g_filename_display_basename(l->data);
+        g_string_append_printf(names, "• %s\n", b);
+        g_free(b);
+    }
+    g_list_free(keys);
+    if (n > shown)
+        g_string_append_printf(names, ngettext("…and %u more\n", "…and %u more\n", n - shown),
+                               n - shown);
+    g_string_append(names, "\n");
+    g_string_append(names, _("If you don't save them, the changes will be lost."));
+
+    gtk_window_present(GTK_WINDOW(v->win));
+    d = gtk_message_dialog_new(GTK_WINDOW(v->win), GTK_DIALOG_MODAL, GTK_MESSAGE_WARNING,
+                               GTK_BUTTONS_NONE,
+                               ngettext("Save the changes to %u image?",
+                                        "Save the changes to %u images?", n), n);
+    gtk_message_dialog_format_secondary_text(GTK_MESSAGE_DIALOG(d), "%s", names->str);
+    gtk_dialog_add_buttons(GTK_DIALOG(d), _("_Discard All"), GTK_RESPONSE_REJECT,
+                           GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
+                           _("Save A_ll"), GTK_RESPONSE_ACCEPT, NULL);
+    gtk_dialog_set_default_response(GTK_DIALOG(d), GTK_RESPONSE_ACCEPT);
+    r = gtk_dialog_run(GTK_DIALOG(d));
+    gtk_widget_destroy(d);
+    g_string_free(names, TRUE);
+    if (r == GTK_RESPONSE_REJECT) {
+        g_hash_table_remove_all(v->pending);
+        sidebar_fill(v);
+        viewer_refresh(v);
+        return 1;
+    }
+    if (r == GTK_RESPONSE_ACCEPT)
+        return save_all_modified(v, include_current) ? 1 : 0;
+    return 0;
+}
+
+/* Antes de pasar a otra imagen de la misma carpeta: con la barra lateral a
+ * la vista, los cambios quedan pendientes en la lista; si no, se pregunta */
+static int
+viewer_leave(Viewer *v)
+{
+    if (v->path && v->pix && is_modified(v) && side_visible(v)) {
+        stash_current(v);
+        return 1;
+    }
+    return dialog_ask_save(v);
+}
+
+/* Antes de abrir path, que puede estar en otra carpeta */
+static int
+viewer_leave_to(Viewer *v, const char *path)
+{
+    char    *d = path ? g_path_get_dirname(path) : NULL;
+    gboolean same = d && v->dir && g_str_equal(d, v->dir);
+    g_free(d);
+    if (same)
+        return viewer_leave(v);
+    if (g_hash_table_size(v->pending))
+        return ask_save_all(v, TRUE);
+    return dialog_ask_save(v);
+}
+
+/* Antes de cerrar la ventana */
+static int
+viewer_close_ok(Viewer *v)
+{
+    if (g_hash_table_size(v->pending))
+        return ask_save_all(v, TRUE);
+    return dialog_ask_save(v);
 }
 
 static void
@@ -1068,7 +1434,7 @@ static void act_info(Viewer *v) { dialog_info(v); }
 static void
 act_close(Viewer *v)
 {
-    if (dialog_ask_save(v))
+    if (viewer_close_ok(v))
         gtk_widget_destroy(v->win);
 }
 
@@ -1078,9 +1444,9 @@ act_quit(Viewer *v)
     GList *l, *copy = g_list_copy(viewers);
     for (l = copy; l; l = l->next) {
         Viewer *w = l->data;
-        if (is_modified(w)) {
+        if (is_modified(w) || g_hash_table_size(w->pending)) {
             gtk_window_present(GTK_WINDOW(w->win));
-            if (!dialog_ask_save(w)) {
+            if (!viewer_close_ok(w)) {
                 g_list_free(copy);
                 return;
             }
@@ -1144,7 +1510,7 @@ act_paste(Viewer *v)
         viewer_message(v, _("The clipboard has no image"));
         return;
     }
-    if (v->pix)
+    if (v->pix || g_hash_table_size(v->pending))   /* no perder la carpeta */
         t = viewer_new();
     viewer_set_image(t, p, _("Pasted from the clipboard: Ctrl+S to save it"));
     if (t != v)
@@ -1489,7 +1855,7 @@ viewer_open_entry(Viewer *v, const char *name)
 {
     char    *p;
     gboolean ok;
-    if (!v->dir || !dialog_ask_save(v)) {
+    if (!v->dir || !viewer_leave(v)) {
         sidebar_sync(v);          /* vuelve a marcar la imagen actual */
         return FALSE;
     }
@@ -1881,7 +2247,7 @@ on_drop(GtkWidget *w, GdkDragContext *ctx, gint x, gint y, GtkSelectionData *sd,
         if (!fn)
             continue;
         if (opened == 0) {
-            if (dialog_ask_save(v) && open_file(v, fn, FALSE))
+            if (viewer_leave_to(v, fn) && open_file(v, fn, FALSE))
                 opened++;
         } else {
             Viewer *n = viewer_new();
@@ -1901,7 +2267,7 @@ on_drop(GtkWidget *w, GdkDragContext *ctx, gint x, gint y, GtkSelectionData *sd,
 static gboolean
 on_delete(GtkWidget *w, GdkEvent *ev, Viewer *v)
 {
-    return !dialog_ask_save(v);
+    return !viewer_close_ok(v);
 }
 
 static void
@@ -1917,6 +2283,7 @@ on_destroy(GtkWidget *w, Viewer *v)
     if (v->msg_timeout)
         g_source_remove(v->msg_timeout);
     clear_image(v);
+    g_hash_table_destroy(v->pending);
     preload_free(v->pre);
     sidebar_destroy(v);
     free_entries(v->files, v->nfiles);
@@ -1945,6 +2312,7 @@ viewer_new(void)
     v->zmode = ZM_AUTO;
     v->nav_dir = 1;
     v->pre = preload_new();
+    v->pending = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, pending_free);
 
     v->win = gtk_window_new(GTK_WINDOW_TOPLEVEL);
     gtk_window_set_title(GTK_WINDOW(v->win), LYNX_NAME);

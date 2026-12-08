@@ -105,6 +105,13 @@ typedef struct {
     gint64   dir_mtime;
     int      nav_dir;
     Preload *pre;
+
+    /* cambios sin guardar de otras imágenes de la carpeta (con la barra
+     * lateral a la vista no se pregunta al pasar de una a otra):
+     * ruta absoluta -> Pending */
+    GHashTable        *pending;
+    gboolean           side_cur_mod;   /* la actual figura como modificada */
+    GtkTreeViewColumn *side_save_col;
 } Viewer;
 
 typedef struct {
@@ -148,6 +155,7 @@ void icons_register(void);
 #define LYNX_STOCK_SHARPEN      "lynx-sharpen"
 #define LYNX_STOCK_BLUR         "lynx-blur"
 #define LYNX_STOCK_ADJUST       "lynx-adjust"
+#define LYNX_STOCK_SAVE_ALL     "lynx-save-all"
 
 /* imgops.c: cada operación devuelve una imagen nueva, nunca toca la original */
 GdkPixbuf *op_rotate(GdkPixbuf *p, gboolean clockwise);
@@ -234,6 +242,8 @@ void     viewer_zoom_fit(Viewer *v);
 void     viewer_redraw_all(void);
 gboolean viewer_is_modified(Viewer *v);
 gboolean viewer_save(Viewer *v);   /* TRUE si quedó guardada */
+gboolean viewer_entry_modified(Viewer *v, const char *name);
+void     viewer_save_entry(Viewer *v, const char *name);
 void     viewer_wb_at(Viewer *v, int x, int y);
 
 /* dialogs.c */

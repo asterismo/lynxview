@@ -881,3 +881,64 @@ msgstr ""
 #: src/viewer.c
 msgid "Fit to the window"
 msgstr ""
+
+#: src/viewer.c
+msgid "Save A_ll Modified"
+msgstr ""
+
+#: src/viewer.c
+#, c-format
+msgid "%s: that format cannot be written (open it and use Save As)\n"
+msgstr ""
+
+#: src/viewer.c
+msgid "Some images could not be saved"
+msgstr ""
+
+#: src/viewer.c
+#, c-format
+msgid "%u image saved"
+msgid_plural "%u images saved"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/viewer.c
+#, c-format
+msgid "Overwrite %u modified image?"
+msgid_plural "Overwrite %u modified images?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/viewer.c
+msgid "The original files are replaced by the modified images."
+msgstr ""
+
+#: src/viewer.c
+#, c-format
+msgid "…and %u more\n"
+msgid_plural "…and %u more\n"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/viewer.c
+msgid "If you don't save them, the changes will be lost."
+msgstr ""
+
+#: src/viewer.c
+#, c-format
+msgid "Save the changes to %u image?"
+msgid_plural "Save the changes to %u images?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/viewer.c
+msgid "_Discard All"
+msgstr ""
+
+#: src/viewer.c
+msgid "Save A_ll"
+msgstr ""
+
+#: src/viewer.c
+msgid "Save the changes to this image"
+msgstr ""

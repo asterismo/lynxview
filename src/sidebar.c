@@ -10,7 +10,8 @@
 #include <string.h>
 #include "lynxview.h"
 
-enum { C_PIX, C_TEXT, C_DATE, C_NAME, C_N };
+/* C_STYLE: cursiva si tiene cambios sin guardar; C_SAVE: su botón de guardar */
+enum { C_PIX, C_TEXT, C_DATE, C_NAME, C_STYLE, C_SAVE, C_N };
 
 typedef struct {
     GtkTreeIter iter;
@@ -89,15 +90,21 @@ update_thumbs_idle(gpointer data)
     b = MIN(n - 1, b + 8);
 
     thumbs_clear(v->thumbs);      /* lo que se dejó de ver ya no se pide */
-    for (i = a; i <= b && i < v->nfiles; i++) {
-        FileEntry *e = &v->files[i];
-        Row       *row = g_hash_table_lookup(v->side_rows, e->name);
+    for (i = a; i <= b; i++) {
+        GtkTreeIter it;
+        char       *name;
+        Row        *row;
+        if (!gtk_tree_model_iter_nth_child(GTK_TREE_MODEL(v->side_store), &it, NULL, i))
+            break;
+        gtk_tree_model_get(GTK_TREE_MODEL(v->side_store), &it, C_NAME, &name, -1);
+        row = g_hash_table_lookup(v->side_rows, name);
         if (row && row->state != 2) {
-            char *p = g_build_filename(v->dir, e->name, NULL);
+            char *p = g_build_filename(v->dir, name, NULL);
             row->state = 1;
-            thumbs_request(v->thumbs, p, e->mtime);
+            thumbs_request(v->thumbs, p, row->mtime);
             g_free(p);
         }
+        g_free(name);
     }
     return FALSE;
 }
@@ -132,7 +139,8 @@ void
 sidebar_fill(Viewer *v)
 {
     GtkTreeModel *m;
-    int           i;
+    int           i, pass;
+    gboolean      any_mod;
 
     g_hash_table_remove_all(v->side_rows);
     if (!v->side || !gtk_widget_get_visible(v->side)) {
@@ -143,12 +151,21 @@ sidebar_fill(Viewer *v)
     g_object_ref(m);
     gtk_tree_view_set_model(GTK_TREE_VIEW(v->side_tree), NULL);   /* llenar sin redibujar */
     gtk_list_store_clear(v->side_store);
+    /* las que tienen cambios sin guardar van primero */
+    any_mod = g_hash_table_size(v->pending) > 0 || v->side_cur_mod;
+    for (pass = any_mod ? 0 : 1; pass < 2; pass++)
     for (i = 0; i < v->nfiles; i++) {
         FileEntry *e = &v->files[i];
-        Row       *row = g_new0(Row, 1);
-        char      *name = g_filename_display_name(e->name);
-        char      *date = short_date(e->mtime), *text, *key;
+        gboolean   mod = any_mod && viewer_entry_modified(v, e->name);
+        Row       *row;
+        char      *name, *date, *text, *key;
         GdkPixbuf *pix = NULL;
+
+        if (any_mod && mod != (pass == 0))
+            continue;
+        row = g_new0(Row, 1);
+        name = g_filename_display_name(e->name);
+        date = short_date(e->mtime);
 
         if (prefs.thumbs) {
             char *size = g_format_size(e->size);
@@ -163,7 +180,9 @@ sidebar_fill(Viewer *v)
         }
         gtk_list_store_insert_with_values(v->side_store, &row->iter, -1,
                                           C_PIX, pix, C_TEXT, text, C_DATE, date,
-                                          C_NAME, e->name, -1);
+                                          C_NAME, e->name,
+                                          C_STYLE, mod ? PANGO_STYLE_ITALIC : PANGO_STYLE_NORMAL,
+                                          C_SAVE, mod ? GTK_STOCK_SAVE : NULL, -1);
         row->mtime = e->mtime;
         row->state = pix ? 2 : 0;
         g_hash_table_replace(v->side_rows, g_strdup(e->name), row);
@@ -251,6 +270,64 @@ on_select(GtkTreeSelection *sel, Viewer *v)
     g_free(name);
 }
 
+/* clic en el disquete de una fila: guarda esa imagen sin abrirla */
+static gboolean
+on_tree_press(GtkWidget *w, GdkEventButton *ev, Viewer *v)
+{
+    GtkTreePath       *p;
+    GtkTreeViewColumn *col;
+    GtkTreeIter        it;
+    char              *name = NULL, *save = NULL;
+
+    if (ev->button != 1 || ev->type != GDK_BUTTON_PRESS)
+        return FALSE;
+    if (!gtk_tree_view_get_path_at_pos(GTK_TREE_VIEW(w), (int) ev->x, (int) ev->y, &p, &col,
+                                       NULL, NULL))
+        return FALSE;
+    if (col == v->side_save_col &&
+        gtk_tree_model_get_iter(GTK_TREE_MODEL(v->side_store), &it, p)) {
+        gtk_tree_model_get(GTK_TREE_MODEL(v->side_store), &it, C_NAME, &name, C_SAVE, &save, -1);
+        if (save) {
+            gtk_tree_path_free(p);
+            viewer_save_entry(v, name);
+            g_free(name);
+            g_free(save);
+            return TRUE;
+        }
+        g_free(name);
+    }
+    gtk_tree_path_free(p);
+    return FALSE;
+}
+
+/* tooltip en el disquete */
+static gboolean
+on_tree_tooltip(GtkWidget *w, gint x, gint y, gboolean kbd, GtkTooltip *tip, Viewer *v)
+{
+    GtkTreePath       *p;
+    GtkTreeViewColumn *col;
+    int                bx, by;
+    gboolean           r = FALSE;
+
+    gtk_tree_view_convert_widget_to_bin_window_coords(GTK_TREE_VIEW(w), x, y, &bx, &by);
+    if (!gtk_tree_view_get_path_at_pos(GTK_TREE_VIEW(w), bx, by, &p, &col, NULL, NULL))
+        return FALSE;
+    if (col == v->side_save_col) {
+        GtkTreeIter it;
+        char       *save = NULL;
+        if (gtk_tree_model_get_iter(GTK_TREE_MODEL(v->side_store), &it, p))
+            gtk_tree_model_get(GTK_TREE_MODEL(v->side_store), &it, C_SAVE, &save, -1);
+        if (save) {
+            gtk_tooltip_set_text(tip, _("Save the changes to this image"));
+            gtk_tree_view_set_tooltip_cell(GTK_TREE_VIEW(w), tip, p, col, NULL);
+            r = TRUE;
+        }
+        g_free(save);
+    }
+    gtk_tree_path_free(p);
+    return r;
+}
+
 static void
 on_scroll(GtkAdjustment *a, Viewer *v)
 {
@@ -297,6 +374,7 @@ setup_columns(Viewer *v)
     g_object_set(r, "ellipsize", PANGO_ELLIPSIZE_MIDDLE, "ypad", prefs.thumbs ? 0 : 1, NULL);
     gtk_tree_view_column_pack_start(col, r, TRUE);
     gtk_tree_view_column_add_attribute(col, r, "markup", C_TEXT);
+    gtk_tree_view_column_add_attribute(col, r, "style", C_STYLE);
     gtk_tree_view_append_column(tv, col);
 
     if (!prefs.thumbs) {
@@ -310,6 +388,16 @@ setup_columns(Viewer *v)
         gtk_tree_view_column_add_attribute(col, r, "text", C_DATE);
         gtk_tree_view_append_column(tv, col);
     }
+    /* botón de guardar, solo en las filas con cambios */
+    col = gtk_tree_view_column_new();
+    gtk_tree_view_column_set_sizing(col, GTK_TREE_VIEW_COLUMN_FIXED);
+    gtk_tree_view_column_set_fixed_width(col, 24);
+    r = gtk_cell_renderer_pixbuf_new();
+    g_object_set(r, "stock-size", GTK_ICON_SIZE_MENU, NULL);
+    gtk_tree_view_column_pack_start(col, r, TRUE);
+    gtk_tree_view_column_add_attribute(col, r, "stock-id", C_SAVE);
+    gtk_tree_view_append_column(tv, col);
+    v->side_save_col = col;
     /* altura fija: miles de filas sin medir cada una */
     gtk_tree_view_set_fixed_height_mode(tv, FALSE);
     gtk_tree_view_set_fixed_height_mode(tv, TRUE);
@@ -374,7 +462,7 @@ sidebar_new(Viewer *v)
     gtk_box_pack_start(GTK_BOX(head), v->side_sort, FALSE, FALSE, 0);
 
     v->side_store = gtk_list_store_new(C_N, GDK_TYPE_PIXBUF, G_TYPE_STRING, G_TYPE_STRING,
-                                       G_TYPE_STRING);
+                                       G_TYPE_STRING, G_TYPE_INT, G_TYPE_STRING);
     v->side_tree = gtk_tree_view_new_with_model(GTK_TREE_MODEL(v->side_store));
     g_object_unref(v->side_store);
     gtk_tree_view_set_headers_visible(GTK_TREE_VIEW(v->side_tree), FALSE);
@@ -384,6 +472,9 @@ sidebar_new(Viewer *v)
     g_signal_connect(gtk_tree_view_get_selection(GTK_TREE_VIEW(v->side_tree)), "changed",
                      G_CALLBACK(on_select), v);
     g_signal_connect(v->side_tree, "size-allocate", G_CALLBACK(on_alloc), v);
+    g_signal_connect(v->side_tree, "button-press-event", G_CALLBACK(on_tree_press), v);
+    gtk_widget_set_has_tooltip(v->side_tree, TRUE);
+    g_signal_connect(v->side_tree, "query-tooltip", G_CALLBACK(on_tree_tooltip), v);
 
     sw = gtk_scrolled_window_new(NULL, NULL);
     gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(sw), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
