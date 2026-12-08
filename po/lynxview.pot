@@ -875,9 +875,5 @@ msgid "Aspect ratio of the selection: the image's own, square, 4:3, 3:2, 16:9…
 msgstr ""
 
 #: src/dialogs.c
-msgid "Developed by Santiago Roland Alvarez (@asterismo)"
-msgstr ""
-
-#: src/dialogs.c
 msgid "License: GNU GPL version 3 or later"
 msgstr ""
