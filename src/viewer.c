@@ -189,15 +189,18 @@ static const char *toolbar_items[] = { "open", "save", "save_as", "save_all", "-
                                        "undo", "redo", "-", "info", NULL };
 
 /* La barra normal lleva solo los botones principales, con un nombre corto
- * abajo; la compacta (Ctrl+Alt+H) lleva todos, solo con el ícono. Con más
- * de treinta botones con nombre, la barra no entraría en la ventana. */
+ * abajo, y de un solo clic: los que abren un diálogo con ajustes (tamaño,
+ * brillo y contraste, información...) quedan en los menús. La compacta (Ctrl+Alt+H)
+ * lleva todos, solo con el ícono. Con más de treinta botones con nombre,
+ * la barra no entraría en la ventana. */
 static const struct { const char *id, *label; } toolbar_named[] = {
     { "open", N_("Open") }, { "save", N_("Save") },
     { "prev", N_("Previous") }, { "next", N_("Next") },
     { "zoom_fit", N_("Fit") }, { "zoom_100", N_("100 %") }, { "fullscreen", N_("Full Screen") },
     { "rot_l", N_("Rotate Left") }, { "rot_r", N_("Rotate Right") },
-    { "crop", N_("Crop") }, { "resize", N_("Resize") }, { "adjust", N_("Brightness") },
-    { "undo", N_("Undo") }, { "info", N_("Info") },
+    { "crop", N_("Crop") }, { "autocolor", N_("Auto Color") }, { "autolevels", N_("Levels") },
+    { "sharpen", N_("Sharpen") },
+    { "undo", N_("Undo") },
 };
 
 static int
@@ -2263,7 +2266,8 @@ build_toolbar(Viewer *v)
     GtkWidget *tb = gtk_toolbar_new();
     int        k;
 
-    gboolean   named_in_group = FALSE;   /* el grupo desde el último separador */
+    GtkToolItem *sep = NULL;      /* separador que espera un botón con nombre después */
+    gboolean     named = FALSE;   /* ya hubo un botón con nombre */
 
     for (k = 0; toolbar_items[k]; k++) {
         GtkToolItem  *it;
@@ -2273,10 +2277,13 @@ build_toolbar(Viewer *v)
         guint         n;
 
         if (g_str_equal(toolbar_items[k], "-")) {
+            /* en la normal, un separador queda solo si hay botones con
+             * nombre antes y después, y sin otro separador en el medio */
             it = gtk_separator_tool_item_new();
-            if (!named_in_group)   /* separa botones que la normal no muestra */
+            if (named && !sep)
+                sep = it;
+            else
                 tbstyle_compact_only(it);
-            named_in_group = FALSE;
             gtk_toolbar_insert(GTK_TOOLBAR(tb), it, -1);
             continue;
         }
@@ -2299,7 +2306,8 @@ build_toolbar(Viewer *v)
                 break;
         if (n < G_N_ELEMENTS(toolbar_named)) {
             gtk_tool_button_set_label(GTK_TOOL_BUTTON(it), _(toolbar_named[n].label));
-            named_in_group = TRUE;
+            named = TRUE;
+            sep = NULL;   /* el separador de antes queda */
         } else {
             tbstyle_compact_only(it);
         }
@@ -2312,6 +2320,8 @@ build_toolbar(Viewer *v)
         g_free(keys);
         g_free(lab);
     }
+    if (sep)   /* el último, sin nada con nombre después */
+        tbstyle_compact_only(sep);
     tbstyle_add(tb);   /* normal o compacta (Ctrl+Alt+H) */
     return tb;
 }
