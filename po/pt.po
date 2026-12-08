@@ -652,3 +652,6 @@ msgstr "Forçar a proporção da seleção (P). Shift+P passa para a próxima"
 
 msgid "Aspect ratio of the selection: the image's own, square, 4:3, 3:2, 16:9…"
 msgstr "Proporção da seleção: a da própria imagem, quadrada, 4:3, 3:2, 16:9…"
+
+msgid "The Sculptor Astro Soft _Family…"
+msgstr "A _família Sculptor Astro Soft…"

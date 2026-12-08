@@ -652,3 +652,6 @@ msgstr "Seitenverhältnis der Auswahl erzwingen (P). Umschalt+P wechselt zum nä
 
 msgid "Aspect ratio of the selection: the image's own, square, 4:3, 3:2, 16:9…"
 msgstr "Seitenverhältnis der Auswahl: das des Bildes, quadratisch, 4:3, 3:2, 16:9…"
+
+msgid "The Sculptor Astro Soft _Family…"
+msgstr "Die Sculptor-Astro-Soft-_Familie…"
