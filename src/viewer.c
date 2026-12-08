@@ -89,59 +89,59 @@ static void act_sort(Viewer *v);
 /* Todas las funciones tienen atajo. Teclas al estilo IrfanView donde
  * se puede (R, L, Ctrl+Y, Ctrl+R, Mayús+U, Espacio, Retroceso…). */
 static const Action actions[] = {
-    { "open",       "_Abrir…",                  GTK_STOCK_OPEN,     GDK_KEY_o, 0, GDK_KEY_o, C, 0, 0, N_NONE, act_open },
-    { "new_window", "_Nueva ventana",           GTK_STOCK_NEW,      GDK_KEY_n, C, 0, 0, 0, 0, N_NONE, act_new_window },
-    { "save",       "_Guardar (sobrescribe)",   GTK_STOCK_SAVE,     GDK_KEY_s, C, 0, 0, 0, 0, N_IMG, act_save },
-    { "save_as",    "Guardar _como…",           GTK_STOCK_SAVE_AS,  GDK_KEY_s, C | S, GDK_KEY_s, 0, 0, 0, N_IMG, act_save_as },
-    { "reload",     "_Recargar del disco",      GTK_STOCK_REVERT_TO_SAVED, GDK_KEY_F5, 0, 0, 0, 0, 0, N_FILE, act_reload },
-    { "info",       "_Información",             GTK_STOCK_INFO,     GDK_KEY_i, 0, 0, 0, 0, 0, N_IMG, act_info },
-    { "trash",      "Enviar a la _papelera",    GTK_STOCK_DELETE,   GDK_KEY_Delete, 0, GDK_KEY_KP_Delete, 0, 0, 0, N_FILE, act_trash },
-    { "close",      "_Cerrar ventana",          GTK_STOCK_CLOSE,    GDK_KEY_w, C, 0, 0, 0, 0, N_NONE, act_close },
-    { "quit",       "_Salir (todas las ventanas)", GTK_STOCK_QUIT,  GDK_KEY_q, C, GDK_KEY_q, 0, 0, 0, N_NONE, act_quit },
+    { "open",       N_("_Open…"),                  GTK_STOCK_OPEN,     GDK_KEY_o, 0, GDK_KEY_o, C, 0, 0, N_NONE, act_open },
+    { "new_window", N_("_New Window"),           GTK_STOCK_NEW,      GDK_KEY_n, C, 0, 0, 0, 0, N_NONE, act_new_window },
+    { "save",       N_("_Save (overwrites)"),   GTK_STOCK_SAVE,     GDK_KEY_s, C, 0, 0, 0, 0, N_IMG, act_save },
+    { "save_as",    N_("Save _As…"),           GTK_STOCK_SAVE_AS,  GDK_KEY_s, C | S, GDK_KEY_s, 0, 0, 0, N_IMG, act_save_as },
+    { "reload",     N_("_Reload from Disk"),      GTK_STOCK_REVERT_TO_SAVED, GDK_KEY_F5, 0, 0, 0, 0, 0, N_FILE, act_reload },
+    { "info",       N_("_Information"),             GTK_STOCK_INFO,     GDK_KEY_i, 0, 0, 0, 0, 0, N_IMG, act_info },
+    { "trash",      N_("Move to _Trash"),    GTK_STOCK_DELETE,   GDK_KEY_Delete, 0, GDK_KEY_KP_Delete, 0, 0, 0, N_FILE, act_trash },
+    { "close",      N_("_Close Window"),          GTK_STOCK_CLOSE,    GDK_KEY_w, C, 0, 0, 0, 0, N_NONE, act_close },
+    { "quit",       N_("_Quit (all windows)"), GTK_STOCK_QUIT,  GDK_KEY_q, C, GDK_KEY_q, 0, 0, 0, N_NONE, act_quit },
 
-    { "undo",       "_Deshacer",                GTK_STOCK_UNDO,     GDK_KEY_z, C, 0, 0, 0, 0, N_UNDO, act_undo },
-    { "redo",       "_Rehacer",                 GTK_STOCK_REDO,     GDK_KEY_z, C | S, 0, 0, 0, 0, N_REDO, act_redo },
-    { "copy",       "_Copiar",                  GTK_STOCK_COPY,     GDK_KEY_c, C, 0, 0, 0, 0, N_IMG, act_copy },
-    { "paste",      "_Pegar",                   GTK_STOCK_PASTE,    GDK_KEY_v, C, 0, 0, 0, 0, N_NONE, act_paste },
-    { "select_all", "Seleccionar _todo",        LYNX_STOCK_SELECT_ALL, GDK_KEY_a, C, 0, 0, 0, 0, N_IMG, act_select_all },
-    { "deselect",   "_Quitar la selección",     GTK_STOCK_CLEAR,    GDK_KEY_d, C, 0, 0, 0, 0, N_SEL, act_deselect },
-    { "ratio",      "Proporción _fija",         NULL,               GDK_KEY_p, 0, 0, 0, 0, 0, N_NONE, act_ratio },
-    { "ratio_next", "Cambiar de pr_oporción",   NULL,               GDK_KEY_p, S, 0, 0, 0, 0, N_NONE, act_ratio_next },
-    { "crop",       "_Recortar a la selección", LYNX_STOCK_CROP,     GDK_KEY_y, C, GDK_KEY_x, C, 0, 0, N_SEL, act_crop },
-    { "prefs",      "Pr_eferencias…",           GTK_STOCK_PREFERENCES, GDK_KEY_p, C, 0, 0, 0, 0, N_NONE, act_prefs },
+    { "undo",       N_("_Undo"),                GTK_STOCK_UNDO,     GDK_KEY_z, C, 0, 0, 0, 0, N_UNDO, act_undo },
+    { "redo",       N_("_Redo"),                 GTK_STOCK_REDO,     GDK_KEY_z, C | S, 0, 0, 0, 0, N_REDO, act_redo },
+    { "copy",       N_("_Copy"),                  GTK_STOCK_COPY,     GDK_KEY_c, C, 0, 0, 0, 0, N_IMG, act_copy },
+    { "paste",      N_("_Paste"),                   GTK_STOCK_PASTE,    GDK_KEY_v, C, 0, 0, 0, 0, N_NONE, act_paste },
+    { "select_all", N_("Select _All"),        LYNX_STOCK_SELECT_ALL, GDK_KEY_a, C, 0, 0, 0, 0, N_IMG, act_select_all },
+    { "deselect",   N_("_Deselect"),     GTK_STOCK_CLEAR,    GDK_KEY_d, C, 0, 0, 0, 0, N_SEL, act_deselect },
+    { "ratio",      N_("_Fixed Aspect Ratio"),         NULL,               GDK_KEY_p, 0, 0, 0, 0, 0, N_NONE, act_ratio },
+    { "ratio_next", N_("Next Aspect _Ratio"),   NULL,               GDK_KEY_p, S, 0, 0, 0, 0, N_NONE, act_ratio_next },
+    { "crop",       N_("Cro_p to Selection"), LYNX_STOCK_CROP,     GDK_KEY_y, C, GDK_KEY_x, C, 0, 0, N_SEL, act_crop },
+    { "prefs",      N_("Pr_eferences…"),           GTK_STOCK_PREFERENCES, GDK_KEY_p, C, 0, 0, 0, 0, N_NONE, act_prefs },
 
-    { "rot_l",      "Rotar a la _izquierda",    LYNX_STOCK_ROTATE_LEFT,  GDK_KEY_l, 0, 0, 0, 0, 0, N_IMG, act_rot_l },
-    { "rot_r",      "Rotar a la _derecha",      LYNX_STOCK_ROTATE_RIGHT, GDK_KEY_r, 0, 0, 0, 0, 0, N_IMG, act_rot_r },
-    { "flip_h",     "Voltear _horizontal",      LYNX_STOCK_FLIP_H,   GDK_KEY_h, 0, 0, 0, 0, 0, N_IMG, act_flip_h },
-    { "flip_v",     "Voltear _vertical",        LYNX_STOCK_FLIP_V,   GDK_KEY_v, 0, 0, 0, 0, 0, N_IMG, act_flip_v },
-    { "resize",     "_Cambiar tamaño…",         LYNX_STOCK_RESIZE,   GDK_KEY_r, C, 0, 0, 0, 0, N_IMG, act_resize },
-    { "autocolor",  "Corrección automática de c_olor", LYNX_STOCK_AUTOCOLOR, GDK_KEY_u, S, 0, 0, 0, 0, N_IMG, act_autocolor },
-    { "autolevels", "_Niveles automáticos (conserva el color)", LYNX_STOCK_AUTOLEVELS, GDK_KEY_l, S, 0, 0, 0, 0, N_IMG, act_autolevels },
-    { "wb_auto",    "_Balance de blancos automático", LYNX_STOCK_WB_AUTO, GDK_KEY_w, S, 0, 0, 0, 0, N_IMG, act_wb_auto },
-    { "wb_pick",    "Balance de blancos con un c_lic", LYNX_STOCK_WB_PICK, GDK_KEY_w, 0, 0, 0, 0, 0, N_IMG, act_wb_pick },
-    { "adjust",     "_Brillo, contraste, gamma y saturación…", LYNX_STOCK_ADJUST, GDK_KEY_g, S, 0, 0, 0, 0, N_IMG, act_adjust },
-    { "sharpen",    "En_focar", LYNX_STOCK_SHARPEN, GDK_KEY_s, S, 0, 0, 0, 0, N_IMG, act_sharpen },
-    { "sharpen_dlg","Enfocar con a_justes…", NULL, GDK_KEY_s, C | GDK_MOD1_MASK, 0, 0, 0, 0, N_IMG, act_sharpen_dlg },
-    { "blur",       "_Suavizar", LYNX_STOCK_BLUR, GDK_KEY_b, S, 0, 0, 0, 0, N_IMG, act_blur },
-    { "blur_dlg",   "Suavizar con aj_ustes…", NULL, GDK_KEY_b, C | GDK_MOD1_MASK, 0, 0, 0, 0, N_IMG, act_blur_dlg },
-    { "gray",       "_Escala de grises",        LYNX_STOCK_GRAY,     GDK_KEY_g, C, 0, 0, 0, 0, N_IMG, act_gray },
-    { "negative",   "Ne_gativo",                LYNX_STOCK_NEGATIVE, GDK_KEY_i, C | S, 0, 0, 0, 0, N_IMG, act_negative },
+    { "rot_l",      N_("Rotate _Left"),    LYNX_STOCK_ROTATE_LEFT,  GDK_KEY_l, 0, 0, 0, 0, 0, N_IMG, act_rot_l },
+    { "rot_r",      N_("Rotate _Right"),      LYNX_STOCK_ROTATE_RIGHT, GDK_KEY_r, 0, 0, 0, 0, 0, N_IMG, act_rot_r },
+    { "flip_h",     N_("Flip _Horizontally"),      LYNX_STOCK_FLIP_H,   GDK_KEY_h, 0, 0, 0, 0, 0, N_IMG, act_flip_h },
+    { "flip_v",     N_("Flip _Vertically"),        LYNX_STOCK_FLIP_V,   GDK_KEY_v, 0, 0, 0, 0, 0, N_IMG, act_flip_v },
+    { "resize",     N_("Re_size…"),         LYNX_STOCK_RESIZE,   GDK_KEY_r, C, 0, 0, 0, 0, N_IMG, act_resize },
+    { "autocolor",  N_("Auto _Color Correction"), LYNX_STOCK_AUTOCOLOR, GDK_KEY_u, S, 0, 0, 0, 0, N_IMG, act_autocolor },
+    { "autolevels", N_("Auto _Levels (keeps the colors)"), LYNX_STOCK_AUTOLEVELS, GDK_KEY_l, S, 0, 0, 0, 0, N_IMG, act_autolevels },
+    { "wb_auto",    N_("Auto _White Balance"), LYNX_STOCK_WB_AUTO, GDK_KEY_w, S, 0, 0, 0, 0, N_IMG, act_wb_auto },
+    { "wb_pick",    N_("White Balance with a Cl_ick"), LYNX_STOCK_WB_PICK, GDK_KEY_w, 0, 0, 0, 0, 0, N_IMG, act_wb_pick },
+    { "adjust",     N_("_Brightness, Contrast, Gamma and Saturation…"), LYNX_STOCK_ADJUST, GDK_KEY_g, S, 0, 0, 0, 0, N_IMG, act_adjust },
+    { "sharpen",    N_("S_harpen"), LYNX_STOCK_SHARPEN, GDK_KEY_s, S, 0, 0, 0, 0, N_IMG, act_sharpen },
+    { "sharpen_dlg",N_("Sharpen with Se_ttings…"), NULL, GDK_KEY_s, C | GDK_MOD1_MASK, 0, 0, 0, 0, N_IMG, act_sharpen_dlg },
+    { "blur",       N_("Bl_ur"), LYNX_STOCK_BLUR, GDK_KEY_b, S, 0, 0, 0, 0, N_IMG, act_blur },
+    { "blur_dlg",   N_("Blur with Setti_ngs…"), NULL, GDK_KEY_b, C | GDK_MOD1_MASK, 0, 0, 0, 0, N_IMG, act_blur_dlg },
+    { "gray",       N_("_Grayscale"),        LYNX_STOCK_GRAY,     GDK_KEY_g, C, 0, 0, 0, 0, N_IMG, act_gray },
+    { "negative",   N_("Ne_gative"),                LYNX_STOCK_NEGATIVE, GDK_KEY_i, C | S, 0, 0, 0, 0, N_IMG, act_negative },
 
-    { "zoom_in",    "_Acercar",                 GTK_STOCK_ZOOM_IN,  GDK_KEY_plus, 0, GDK_KEY_KP_Add, 0, GDK_KEY_equal, 0, N_IMG, act_zoom_in },
-    { "zoom_out",   "A_lejar",                  GTK_STOCK_ZOOM_OUT, GDK_KEY_minus, 0, GDK_KEY_KP_Subtract, 0, 0, 0, N_IMG, act_zoom_out },
-    { "zoom_100",   "Tamaño _real (100 %)",     GTK_STOCK_ZOOM_100, GDK_KEY_1, 0, GDK_KEY_KP_Divide, 0, GDK_KEY_h, C, N_IMG, act_zoom_100 },
-    { "zoom_fit",   "Ajustar a la _ventana",    GTK_STOCK_ZOOM_FIT, GDK_KEY_f, 0, GDK_KEY_KP_Multiply, 0, GDK_KEY_0, 0, N_IMG, act_zoom_fit },
-    { "sidebar",    "_Barra lateral con la carpeta", GTK_STOCK_INDEX, GDK_KEY_F9, 0, 0, 0, 0, 0, N_NONE, act_sidebar },
-    { "thumbs",     "_Miniaturas en la barra lateral", NULL, GDK_KEY_t, 0, 0, 0, 0, 0, N_NONE, act_thumbs },
-    { "sort_name",  "Ordenar por _nombre (si no, recientes primero)", NULL, GDK_KEY_o, S, 0, 0, 0, 0, N_NONE, act_sort },
-    { "fullscreen", "_Pantalla completa",       GTK_STOCK_FULLSCREEN, GDK_KEY_Return, 0, GDK_KEY_F11, 0, GDK_KEY_KP_Enter, 0, N_NONE, act_fullscreen },
-    { "prev",       "Imagen a_nterior",         GTK_STOCK_GO_BACK,  GDK_KEY_BackSpace, 0, GDK_KEY_Page_Up, 0, 0, 0, N_FILE, act_prev },
-    { "next",       "Imagen _siguiente",        GTK_STOCK_GO_FORWARD, GDK_KEY_space, 0, GDK_KEY_Page_Down, 0, 0, 0, N_FILE, act_next },
-    { "first",      "Pri_mera de la carpeta",   GTK_STOCK_GOTO_FIRST, GDK_KEY_Home, 0, 0, 0, 0, 0, N_FILE, act_first },
-    { "last",       "Últi_ma de la carpeta",    GTK_STOCK_GOTO_LAST, GDK_KEY_End, 0, 0, 0, 0, 0, N_FILE, act_last },
+    { "zoom_in",    N_("Zoom _In"),                 GTK_STOCK_ZOOM_IN,  GDK_KEY_plus, 0, GDK_KEY_KP_Add, 0, GDK_KEY_equal, 0, N_IMG, act_zoom_in },
+    { "zoom_out",   N_("Zoom _Out"),                  GTK_STOCK_ZOOM_OUT, GDK_KEY_minus, 0, GDK_KEY_KP_Subtract, 0, 0, 0, N_IMG, act_zoom_out },
+    { "zoom_100",   N_("_Actual Size (100 %)"),     GTK_STOCK_ZOOM_100, GDK_KEY_1, 0, GDK_KEY_KP_Divide, 0, GDK_KEY_h, C, N_IMG, act_zoom_100 },
+    { "zoom_fit",   N_("_Fit to Window"),    GTK_STOCK_ZOOM_FIT, GDK_KEY_f, 0, GDK_KEY_KP_Multiply, 0, GDK_KEY_0, 0, N_IMG, act_zoom_fit },
+    { "sidebar",    N_("Folder _Sidebar"), GTK_STOCK_INDEX, GDK_KEY_F9, 0, 0, 0, 0, 0, N_NONE, act_sidebar },
+    { "thumbs",     N_("_Thumbnails in the Sidebar"), NULL, GDK_KEY_t, 0, 0, 0, 0, 0, N_NONE, act_thumbs },
+    { "sort_name",  N_("Sort by _Name (otherwise newest first)"), NULL, GDK_KEY_o, S, 0, 0, 0, 0, N_NONE, act_sort },
+    { "fullscreen", N_("_Fullscreen"),       GTK_STOCK_FULLSCREEN, GDK_KEY_Return, 0, GDK_KEY_F11, 0, GDK_KEY_KP_Enter, 0, N_NONE, act_fullscreen },
+    { "prev",       N_("_Previous Image"),         GTK_STOCK_GO_BACK,  GDK_KEY_BackSpace, 0, GDK_KEY_Page_Up, 0, 0, 0, N_FILE, act_prev },
+    { "next",       N_("_Next Image"),        GTK_STOCK_GO_FORWARD, GDK_KEY_space, 0, GDK_KEY_Page_Down, 0, 0, 0, N_FILE, act_next },
+    { "first",      N_("Fi_rst in Folder"),   GTK_STOCK_GOTO_FIRST, GDK_KEY_Home, 0, 0, 0, 0, 0, N_FILE, act_first },
+    { "last",       N_("La_st in Folder"),    GTK_STOCK_GOTO_LAST, GDK_KEY_End, 0, 0, 0, 0, 0, N_FILE, act_last },
 
-    { "shortcuts",  "_Atajos de teclado",       GTK_STOCK_HELP,     GDK_KEY_F1, 0, 0, 0, 0, 0, N_NONE, act_shortcuts },
-    { "about",      "Acerca _de LynxView",       GTK_STOCK_ABOUT,    GDK_KEY_F1, S, 0, 0, 0, 0, N_NONE, act_about },
+    { "shortcuts",  N_("_Keyboard Shortcuts"),       GTK_STOCK_HELP,     GDK_KEY_F1, 0, 0, 0, 0, 0, N_NONE, act_shortcuts },
+    { "about",      N_("_About LynxView"),       GTK_STOCK_ABOUT,    GDK_KEY_F1, S, 0, 0, 0, 0, N_NONE, act_about },
 };
 #define N_ACTIONS ((int)G_N_ELEMENTS(actions))
 
@@ -245,7 +245,7 @@ static char *
 display_name(Viewer *v)
 {
     if (!v->path)
-        return g_strdup(v->pix ? "Pegada del portapapeles" : "");
+        return g_strdup(v->pix ? _("Pasted from the clipboard") : "");
     return g_filename_display_basename(v->path);
 }
 
@@ -320,7 +320,7 @@ viewer_set_sort(Viewer *v, int sort)
         sync_ratio(w);
         viewer_refresh(w);
     }
-    viewer_message(v, sort == SORT_DATE ? "Orden: más recientes primero" : "Orden: por nombre");
+    viewer_message(v, sort == SORT_DATE ? _("Order: newest first") : _("Order: by name"));
 }
 
 static void
@@ -344,7 +344,7 @@ update_status(Viewer *v)
     int       pos;
 
     if (!v->pix) {
-        gtk_label_set_text(GTK_LABEL(v->st_file), "Sin imagen");
+        gtk_label_set_text(GTK_LABEL(v->st_file), _("No image"));
         gtk_label_set_text(GTK_LABEL(v->st_info), "");
         gtk_label_set_text(GTK_LABEL(v->st_zoom), "");
         gtk_label_set_text(GTK_LABEL(v->st_sel), "");
@@ -365,14 +365,14 @@ update_status(Viewer *v)
     size = v->file_size > 0 ? g_format_size(v->file_size) : g_strdup("—");
     t = g_strdup_printf("%d × %d   %s   %s%s", gdk_pixbuf_get_width(v->pix),
                         gdk_pixbuf_get_height(v->pix), fmt, size,
-                        is_modified(v) ? "   modificada" : "");
+                        is_modified(v) ? _("   modified") : "");
     gtk_label_set_text(GTK_LABEL(v->st_info), t);
     g_free(t);
     g_free(size);
     g_free(fmt);
 
     t = g_strdup_printf("%.4g %%%s", v->zoom * 100,
-                        v->zmode == ZM_MANUAL ? "" : " (ajustada)");
+                        v->zmode == ZM_MANUAL ? "" : _(" (fitted)"));
     gtk_label_set_text(GTK_LABEL(v->st_zoom), t);
     g_free(t);
 }
@@ -398,7 +398,7 @@ viewer_update_selection(Viewer *v)
         int g = gcd(v->sw, v->sh), a = v->sw / MAX(g, 1), b = v->sh / MAX(g, 1);
         char *r = (a <= 32 && b <= 32) ? g_strdup_printf("%d:%d", a, b)
                                        : g_strdup_printf("%.3f", (double)v->sw / v->sh);
-        t = g_strdup_printf("Sel. %d × %d  en %d, %d  (%s)", v->sw, v->sh, v->sx, v->sy, r);
+        t = g_strdup_printf(_("Sel. %d × %d  at %d, %d  (%s)"), v->sw, v->sh, v->sx, v->sy, r);
         gtk_label_set_text(GTK_LABEL(v->st_sel), t);
         g_free(t);
         g_free(r);
@@ -625,9 +625,9 @@ open_file(Viewer *v, const char *path, gboolean quiet)
         char *name = g_filename_display_basename(abs);
         busy(v, FALSE);
         if (quiet) {
-            viewer_message(v, "No se pudo abrir %s", name);
+            viewer_message(v, _("Could not open %s"), name);
         } else {
-            char *t = g_strdup_printf("No se pudo abrir «%s»", name);
+            char *t = g_strdup_printf(_("Could not open “%s”"), name);
             dialog_error(v->win, t, err ? err->message : NULL);
             g_free(t);
         }
@@ -729,10 +729,10 @@ nav(Viewer *v, int which)
     step = (which == 1 || which == -2) ? 1 : -1;
     if (target >= v->nfiles) {
         target = 0;
-        viewer_message(v, "De vuelta a la primera de la carpeta");
+        viewer_message(v, _("Back to the first one in the folder"));
     } else if (target < 0) {
         target = v->nfiles - 1;
-        viewer_message(v, "De vuelta a la última de la carpeta");
+        viewer_message(v, _("Back to the last one in the folder"));
     }
     if (found && target == pos)
         return;
@@ -781,11 +781,11 @@ static void
 add_filters(GtkFileChooser *fc)
 {
     GtkFileFilter *f = gtk_file_filter_new();
-    gtk_file_filter_set_name(f, "Imágenes");
+    gtk_file_filter_set_name(f, _("Images"));
     gtk_file_filter_add_pixbuf_formats(f);
     gtk_file_chooser_add_filter(fc, f);
     f = gtk_file_filter_new();
-    gtk_file_filter_set_name(f, "Todos los archivos");
+    gtk_file_filter_set_name(f, _("All files"));
     gtk_file_filter_add_pattern(f, "*");
     gtk_file_chooser_add_filter(fc, f);
 }
@@ -793,7 +793,7 @@ add_filters(GtkFileChooser *fc)
 static void
 act_open(Viewer *v)
 {
-    GtkWidget *d = gtk_file_chooser_dialog_new("Abrir imagen", GTK_WINDOW(v->win),
+    GtkWidget *d = gtk_file_chooser_dialog_new(_("Open Image"), GTK_WINDOW(v->win),
         GTK_FILE_CHOOSER_ACTION_OPEN, GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
         GTK_STOCK_OPEN, GTK_RESPONSE_ACCEPT, NULL);
     GtkWidget *prev = gtk_image_new();
@@ -844,7 +844,7 @@ save_to(Viewer *v, const char *path, const char *format)
     busy(v, TRUE);
     if (!image_save(v->pix, path, format, v->icc, prefs.jpeg_quality, &err)) {
         busy(v, FALSE);
-        dialog_error(v->win, "No se pudo guardar la imagen", err ? err->message : NULL);
+        dialog_error(v->win, _("Could not save the image"), err ? err->message : NULL);
         if (err)
             g_error_free(err);
         return FALSE;
@@ -868,7 +868,7 @@ save_to(Viewer *v, const char *path, const char *format)
     sidebar_sync(v);
     viewer_refresh(v);
     name = g_filename_display_basename(path);
-    viewer_message(v, "Guardada: %s", name);
+    viewer_message(v, _("Saved: %s"), name);
     g_free(name);
     return TRUE;
 }
@@ -876,7 +876,7 @@ save_to(Viewer *v, const char *path, const char *format)
 static void
 act_save_as(Viewer *v)
 {
-    GtkWidget  *d = gtk_file_chooser_dialog_new("Guardar imagen como", GTK_WINDOW(v->win),
+    GtkWidget  *d = gtk_file_chooser_dialog_new(_("Save Image As"), GTK_WINDOW(v->win),
         GTK_FILE_CHOOSER_ACTION_SAVE, GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
         GTK_STOCK_SAVE, GTK_RESPONSE_ACCEPT, NULL);
     GtkWidget  *hint;
@@ -893,7 +893,7 @@ act_save_as(Viewer *v)
     }
     gtk_file_chooser_set_current_name(GTK_FILE_CHOOSER(d), name);
     g_free(name);
-    hint = gtk_label_new("El formato sale de la extensión: .jpg, .png, .bmp, .tif, .ico…");
+    hint = gtk_label_new(_("The format comes from the extension: .jpg, .png, .bmp, .tif, .ico…"));
     gtk_file_chooser_set_extra_widget(GTK_FILE_CHOOSER(d), hint);
 
     while (gtk_dialog_run(GTK_DIALOG(d)) == GTK_RESPONSE_ACCEPT) {
@@ -910,8 +910,8 @@ act_save_as(Viewer *v)
             fmt = format_for_filename(fn);
         }
         if (!fmt) {
-            dialog_error(d, "No sé guardar con esa extensión",
-                         "Usá .jpg, .png, .bmp, .tif o .ico.");
+            dialog_error(d, _("I can't save with that extension"),
+                         _("Use .jpg, .png, .bmp, .tif or .ico."));
             g_free(fn);
             continue;
         }
@@ -933,19 +933,19 @@ act_save(Viewer *v)
     char *name, *t;
     if (!v->path || !v->format || !format_is_writable(v->format)) {
         if (v->path)
-            viewer_message(v, "%s no se puede escribir: elegí otro formato",
-                           v->format ? v->format : "Ese formato");
+            viewer_message(v, _("%s cannot be written: choose another format"),
+                           v->format ? v->format : _("That format"));
         act_save_as(v);
         return;
     }
     if (!is_modified(v)) {
-        viewer_message(v, "No hay cambios para guardar");
+        viewer_message(v, _("There are no changes to save"));
         return;
     }
     if (prefs.confirm_overwrite) {
         name = g_filename_display_basename(v->path);
-        t = g_strdup_printf("¿Sobrescribir «%s»?", name);
-        if (!dialog_confirm(v->win, t, "El archivo original se reemplaza por la imagen modificada.",
+        t = g_strdup_printf(_("Overwrite “%s”?"), name);
+        if (!dialog_confirm(v->win, t, _("The original file is replaced by the modified image."),
                             GTK_STOCK_SAVE)) {
             g_free(t);
             g_free(name);
@@ -962,8 +962,8 @@ act_reload(Viewer *v)
 {
     char *p;
     if (is_modified(v) &&
-        !dialog_confirm(v->win, "¿Descartar los cambios y recargar?",
-                        "Se vuelve a leer la imagen desde el disco.", GTK_STOCK_REVERT_TO_SAVED))
+        !dialog_confirm(v->win, _("Discard the changes and reload?"),
+                        _("The image is read again from disk."), GTK_STOCK_REVERT_TO_SAVED))
         return;
     p = g_strdup(v->path);
     preload_forget(v->pre, p);
@@ -980,8 +980,8 @@ act_trash(Viewer *v)
     gboolean found;
     int      pos;
 
-    t = g_strdup_printf("¿Enviar «%s» a la papelera?", name);
-    if (!dialog_confirm(v->win, t, "Se puede recuperar desde la papelera del escritorio.",
+    t = g_strdup_printf(_("Move “%s” to the trash?"), name);
+    if (!dialog_confirm(v->win, t, _("It can be restored from the desktop trash."),
                         GTK_STOCK_DELETE)) {
         g_free(t);
         g_free(name);
@@ -990,7 +990,7 @@ act_trash(Viewer *v)
     g_free(t);
     f = g_file_new_for_path(v->path);
     if (!g_file_trash(f, NULL, &err)) {
-        dialog_error(v->win, "No se pudo enviar a la papelera", err->message);
+        dialog_error(v->win, _("Could not move it to the trash"), err->message);
         g_error_free(err);
         g_object_unref(f);
         g_free(name);
@@ -1021,7 +1021,7 @@ act_trash(Viewer *v)
             g_free(p);
         }
     }
-    viewer_message(v, "%s quedó en la papelera", name);
+    viewer_message(v, _("%s was moved to the trash"), name);
     g_free(name);
 }
 
@@ -1066,7 +1066,7 @@ act_undo(Viewer *v)
     canvas_drop_cache(v);
     canvas_layout(v);
     viewer_update_selection(v);
-    viewer_message(v, "Deshecho");
+    viewer_message(v, _("Undone"));
 }
 
 static void
@@ -1080,7 +1080,7 @@ act_redo(Viewer *v)
     canvas_drop_cache(v);
     canvas_layout(v);
     viewer_update_selection(v);
-    viewer_message(v, "Rehecho");
+    viewer_message(v, _("Redone"));
 }
 
 static void
@@ -1090,7 +1090,8 @@ act_copy(Viewer *v)
                               : g_object_ref(v->pix);
     gtk_clipboard_set_image(gtk_clipboard_get(GDK_SELECTION_CLIPBOARD), p);
     clipboard_used = TRUE;
-    viewer_message(v, "%s %d × %d copiada al portapapeles", v->has_sel ? "Selección" : "Imagen",
+    viewer_message(v, v->has_sel ? _("Selection %d × %d copied to the clipboard")
+                                 : _("Image %d × %d copied to the clipboard"),
                    gdk_pixbuf_get_width(p), gdk_pixbuf_get_height(p));
     g_object_unref(p);
 }
@@ -1102,12 +1103,12 @@ act_paste(Viewer *v)
     Viewer    *t = v;
 
     if (!p) {
-        viewer_message(v, "El portapapeles no tiene una imagen");
+        viewer_message(v, _("The clipboard has no image"));
         return;
     }
     if (v->pix)
         t = viewer_new();
-    viewer_set_image(t, p, "Pegada del portapapeles: Ctrl+S para guardarla");
+    viewer_set_image(t, p, _("Pasted from the clipboard: Ctrl+S to save it"));
     if (t != v)
         viewer_show(t);
     g_object_unref(p);
@@ -1148,9 +1149,9 @@ ratio_changed(Viewer *v)
     canvas_fit_selection_to_ratio(v);
     prefs_save();
     if (prefs.ratio_on)
-        viewer_message(v, "Proporción fija: %s", lynx_ratios[prefs.ratio_idx].label);
+        viewer_message(v, _("Fixed aspect ratio: %s"), _(lynx_ratios[prefs.ratio_idx].label));
     else
-        viewer_message(v, "Selección libre");
+        viewer_message(v, _("Free selection"));
 }
 
 static void
@@ -1202,7 +1203,7 @@ act_crop(Viewer *v)
 {
     int  w = v->sw, h = v->sh;
     char msg[96];
-    g_snprintf(msg, sizeof msg, "Recortada a %d × %d  ·  Ctrl+S guarda encima del original", w, h);
+    g_snprintf(msg, sizeof msg, _("Cropped to %d × %d  ·  Ctrl+S saves over the original"), w, h);
     apply(v, op_crop(v->pix, v->sx, v->sy, v->sw, v->sh), TRUE, msg);
     v->zmode = ZM_AUTO;
     canvas_layout(v);
@@ -1227,7 +1228,7 @@ act_resize(Viewer *v)
     if (!dialog_resize(v, &w, &h, &interp))
         return;
     busy(v, TRUE);
-    g_snprintf(msg, sizeof msg, "Nuevo tamaño: %d × %d", w, h);
+    g_snprintf(msg, sizeof msg, _("New size: %d × %d"), w, h);
     apply(v, op_resize(v->pix, w, h, interp), TRUE, msg);
     busy(v, FALSE);
 }
@@ -1240,7 +1241,7 @@ heavy(Viewer *v, GdkPixbuf *(*fn)(GdkPixbuf *), const char *msg)
     busy(v, FALSE);
 }
 
-static void act_wb_auto(Viewer *v) { heavy(v, op_auto_white_balance, "Balance de blancos automático"); }
+static void act_wb_auto(Viewer *v) { heavy(v, op_auto_white_balance, _("Auto white balance")); }
 
 static void
 wb_from_rect(Viewer *v, int x, int y, int w, int h)
@@ -1248,7 +1249,7 @@ wb_from_rect(Viewer *v, int x, int y, int w, int h)
     double r, g, b;
     char   msg[96];
     op_mean_rgb(v->pix, x, y, w, h, &r, &g, &b);
-    g_snprintf(msg, sizeof msg, "Balance de blancos desde RGB %.0f, %.0f, %.0f", r, g, b);
+    g_snprintf(msg, sizeof msg, _("White balance from RGB %.0f, %.0f, %.0f"), r, g, b);
     busy(v, TRUE);
     apply(v, op_white_balance(v->pix, r, g, b), FALSE, msg);
     busy(v, FALSE);
@@ -1263,7 +1264,7 @@ act_wb_pick(Viewer *v)
         return;
     }
     v->pick_wb = TRUE;
-    viewer_message(v, "Hacé clic en algo que debería ser blanco o gris  (Esc cancela)");
+    viewer_message(v, _("Click on something that should be white or gray  (Esc cancels)"));
 }
 
 void
@@ -1289,7 +1290,7 @@ static void
 act_sharpen(Viewer *v)
 {
     busy(v, TRUE);
-    apply(v, op_unsharp(v->pix, 0.6, 1.0, 2), FALSE, "Enfocada  (Ctrl+Alt+S para ajustar)");
+    apply(v, op_unsharp(v->pix, 0.6, 1.0, 2), FALSE, _("Sharpened  (Ctrl+Alt+S to adjust)"));
     busy(v, FALSE);
 }
 
@@ -1297,15 +1298,15 @@ static void
 act_sharpen_dlg(Viewer *v)
 {
     static const FxParam ps[] = {
-        { "_Cantidad (%):", 0, 500, 5, 0 },
-        { "_Radio (px):", 0.3, 10, 0.1, 1 },
-        { "_Umbral:", 0, 50, 1, 0 },
+        { N_("_Amount (%):"), 0, 500, 5, 0 },
+        { N_("_Radius (px):"), 0.3, 10, 0.1, 1 },
+        { N_("_Threshold:"), 0, 50, 1, 0 },
     };
-    if (!dialog_effect(v, "Enfocar", "Máscara de enfoque. La vista previa es un recorte al 100 %.",
+    if (!dialog_effect(v, _("Sharpen"), _("Unsharp mask. The preview is a crop at 100 %."),
                        ps, 3, sharpen_vals, fx_unsharp, TRUE))
         return;
     busy(v, TRUE);
-    apply(v, fx_unsharp(v->pix, sharpen_vals), FALSE, "Enfocada");
+    apply(v, fx_unsharp(v->pix, sharpen_vals), FALSE, _("Sharpened"));
     busy(v, FALSE);
 }
 
@@ -1313,19 +1314,19 @@ static void
 act_blur(Viewer *v)
 {
     busy(v, TRUE);
-    apply(v, op_blur(v->pix, 1.0), FALSE, "Suavizada  (Ctrl+Alt+B para ajustar)");
+    apply(v, op_blur(v->pix, 1.0), FALSE, _("Blurred  (Ctrl+Alt+B to adjust)"));
     busy(v, FALSE);
 }
 
 static void
 act_blur_dlg(Viewer *v)
 {
-    static const FxParam ps[] = { { "_Radio (px):", 0.3, 30, 0.1, 1 } };
-    if (!dialog_effect(v, "Suavizar", "Desenfoque gaussiano. La vista previa es un recorte al 100 %.",
+    static const FxParam ps[] = { { N_("_Radius (px):"), 0.3, 30, 0.1, 1 } };
+    if (!dialog_effect(v, _("Blur"), _("Gaussian blur. The preview is a crop at 100 %."),
                        ps, 1, blur_vals, fx_blur, TRUE))
         return;
     busy(v, TRUE);
-    apply(v, fx_blur(v->pix, blur_vals), FALSE, "Suavizada");
+    apply(v, fx_blur(v->pix, blur_vals), FALSE, _("Blurred"));
     busy(v, FALSE);
 }
 
@@ -1333,25 +1334,25 @@ static void
 act_adjust(Viewer *v)
 {
     static const FxParam ps[] = {
-        { "_Brillo:", -100, 100, 1, 0 },
-        { "_Contraste:", -100, 100, 1, 0 },
-        { "_Gamma:", 0.1, 5, 0.01, 2 },
-        { "_Saturación:", -100, 100, 1, 0 },
+        { N_("_Brightness:"), -100, 100, 1, 0 },
+        { N_("_Contrast:"), -100, 100, 1, 0 },
+        { N_("_Gamma:"), 0.1, 5, 0.01, 2 },
+        { N_("_Saturation:"), -100, 100, 1, 0 },
     };
     adjust_vals[0] = adjust_vals[1] = adjust_vals[3] = 0;   /* siempre arranca neutro */
     adjust_vals[2] = 1.0;
-    if (!dialog_effect(v, "Brillo, contraste, gamma y saturación", NULL,
+    if (!dialog_effect(v, _("Brightness, Contrast, Gamma and Saturation"), NULL,
                        ps, 4, adjust_vals, fx_adjust, FALSE))
         return;
     busy(v, TRUE);
-    apply(v, fx_adjust(v->pix, adjust_vals), FALSE, "Ajustes de color aplicados");
+    apply(v, fx_adjust(v->pix, adjust_vals), FALSE, _("Color adjustments applied"));
     busy(v, FALSE);
 }
 
-static void act_autocolor(Viewer *v)  { heavy(v, op_auto_color, "Corrección automática de color"); }
-static void act_autolevels(Viewer *v) { heavy(v, op_auto_levels, "Niveles automáticos"); }
-static void act_gray(Viewer *v)       { heavy(v, op_grayscale, "Escala de grises"); }
-static void act_negative(Viewer *v)   { heavy(v, op_negative, "Negativo"); }
+static void act_autocolor(Viewer *v)  { heavy(v, op_auto_color, _("Auto color correction")); }
+static void act_autolevels(Viewer *v) { heavy(v, op_auto_levels, _("Auto levels")); }
+static void act_gray(Viewer *v)       { heavy(v, op_grayscale, _("Grayscale")); }
+static void act_negative(Viewer *v)   { heavy(v, op_negative, _("Negative")); }
 
 /* ---------- ver ---------- */
 
@@ -1426,10 +1427,10 @@ act_thumbs(Viewer *v)
         sidebar_toggle_thumbs(l->data);
     }
     if (!prefs.side_shown)
-        viewer_message(v, "Miniaturas %s: se ven en la barra lateral (F9)",
-                       prefs.thumbs ? "activadas" : "desactivadas");
+        viewer_message(v, "%s", prefs.thumbs ? _("Thumbnails on: they show in the sidebar (F9)")
+                                             : _("Thumbnails off"));
     else
-        viewer_message(v, "Miniaturas %s", prefs.thumbs ? "activadas" : "desactivadas");
+        viewer_message(v, "%s", prefs.thumbs ? _("Thumbnails on") : _("Thumbnails off"));
 }
 
 static void
@@ -1462,28 +1463,28 @@ GArray *
 viewer_shortcut_rows(void)
 {
     static const char *extra[][2] = {
-        { "Desplazar la imagen ampliada / anterior y siguiente", "Flechas" },
-        { "Recorrer la lista (con la barra lateral a la vista)", "↑  ↓" },
-        { "Mover la selección de a 1 píxel", "Mayús+flechas" },
-        { "Mover la selección de a 10 píxeles", "Ctrl+Mayús+flechas" },
-        { "Quitar selección · salir de pantalla completa · cerrar", "Esc" },
-        { "Seleccionar un rectángulo", "Arrastrar con el botón izquierdo" },
-        { "Mover o estirar la selección", "Arrastrar adentro, o desde manijas y bordes" },
-        { "Desplazar la imagen", "Arrastrar con el botón del medio o el derecho" },
-        { "Acercar o alejar donde está el puntero", "Rueda del mouse" },
-        { "Desplazar en horizontal", "Mayús+rueda" },
-        { "Pantalla completa", "Doble clic" },
-        { "Menú con las funciones más usadas", "Clic derecho" },
+        { N_("Scroll the zoomed image / previous and next"), N_("Arrows") },
+        { N_("Go through the list (with the sidebar shown)"), "↑  ↓" },
+        { N_("Move the selection 1 pixel at a time"), N_("Shift+arrows") },
+        { N_("Move the selection 10 pixels at a time"), N_("Ctrl+Shift+arrows") },
+        { N_("Deselect · leave fullscreen · close"), "Esc" },
+        { N_("Select a rectangle"), N_("Drag with the left button") },
+        { N_("Move or stretch the selection"), N_("Drag inside, or from the handles and edges") },
+        { N_("Scroll the image"), N_("Drag with the middle or right button") },
+        { N_("Zoom in or out where the pointer is"), N_("Mouse wheel") },
+        { N_("Scroll horizontally"), N_("Shift+wheel") },
+        { N_("Fullscreen"), N_("Double click") },
+        { N_("Menu with the most used actions"), N_("Right click") },
     };
     GArray *rows = g_array_new(FALSE, FALSE, sizeof(ShortcutRow));
     int     i;
 
     for (i = 0; i < N_ACTIONS; i++) {
-        ShortcutRow r = { actions[i].label, keys_text(&actions[i]) };
+        ShortcutRow r = { _(actions[i].label), keys_text(&actions[i]) };
         g_array_append_val(rows, r);
     }
     for (i = 0; i < (int)G_N_ELEMENTS(extra); i++) {
-        ShortcutRow r = { extra[i][0], g_strdup(extra[i][1]) };
+        ShortcutRow r = { _(extra[i][0]), g_strdup(_(extra[i][1])) };
         g_array_append_val(rows, r);
     }
     return rows;
@@ -1531,7 +1532,7 @@ on_key(GtkWidget *w, GdkEventKey *ev, Viewer *v)
         if (v->pick_wb) {
             v->pick_wb = FALSE;
             gdk_window_set_cursor(gtk_widget_get_window(v->area), NULL);
-            viewer_message(v, "Balance de blancos cancelado");
+            viewer_message(v, "%s", _("White balance cancelled"));
         } else if (v->drag != DRAG_NONE) {
             v->sx = v->m_sx;
             v->sy = v->m_sy;
@@ -1649,12 +1650,12 @@ fill_menu(Viewer *v, GtkWidget *menu, const char **ids, gboolean popup)
         i = action_index(ids[k]);
         a = &actions[i];
         if (g_str_equal(a->id, "ratio") && !popup) {
-            item = gtk_check_menu_item_new_with_mnemonic(a->label);
+            item = gtk_check_menu_item_new_with_mnemonic(_(a->label));
             v->mi_ratio = item;
             g_signal_connect(item, "toggled", G_CALLBACK(on_ratio_menu), v);
         } else if (!popup && (g_str_equal(a->id, "sidebar") || g_str_equal(a->id, "thumbs") ||
                               g_str_equal(a->id, "sort_name"))) {
-            item = gtk_check_menu_item_new_with_mnemonic(a->label);
+            item = gtk_check_menu_item_new_with_mnemonic(_(a->label));
             if (g_str_equal(a->id, "sidebar"))
                 v->mi_side = item;
             else if (g_str_equal(a->id, "thumbs"))
@@ -1664,7 +1665,7 @@ fill_menu(Viewer *v, GtkWidget *menu, const char **ids, gboolean popup)
             g_object_set_data(G_OBJECT(item), "lynx-action", GINT_TO_POINTER(i));
             g_signal_connect(item, "toggled", G_CALLBACK(on_check_item), v);
         } else {
-            item = gtk_image_menu_item_new_with_mnemonic(a->label);
+            item = gtk_image_menu_item_new_with_mnemonic(_(a->label));
             if (a->stock)
                 gtk_image_menu_item_set_image(GTK_IMAGE_MENU_ITEM(item),
                     gtk_image_new_from_stock(a->stock, GTK_ICON_SIZE_MENU));
@@ -1686,8 +1687,8 @@ static GtkWidget *
 build_menubar(Viewer *v)
 {
     static const struct { const char *title; const char **ids; } menus[] = {
-        { "_Archivo", menu_file }, { "_Editar", menu_edit }, { "_Imagen", menu_image },
-        { "_Ver", menu_view }, { "Ay_uda", menu_help },
+        { N_("_File"), menu_file }, { N_("_Edit"), menu_edit }, { N_("_Image"), menu_image },
+        { N_("_View"), menu_view }, { N_("_Help"), menu_help },
     };
     GtkWidget *bar = gtk_menu_bar_new();
     guint      k;
@@ -1695,7 +1696,7 @@ build_menubar(Viewer *v)
     for (k = 0; k < G_N_ELEMENTS(menus); k++) {
         GtkWidget *m = gtk_menu_new(), *top;
         fill_menu(v, m, menus[k].ids, FALSE);
-        top = gtk_menu_item_new_with_mnemonic(menus[k].title);
+        top = gtk_menu_item_new_with_mnemonic(_(menus[k].title));
         gtk_menu_item_set_submenu(GTK_MENU_ITEM(top), m);
         gtk_menu_shell_append(GTK_MENU_SHELL(bar), top);
     }
@@ -1719,14 +1720,14 @@ ratio_tool_item(Viewer *v)
     GtkWidget   *box = gtk_hbox_new(FALSE, 2);
     int          i;
 
-    v->ratio_check = gtk_check_button_new_with_label("Proporción");
+    v->ratio_check = gtk_check_button_new_with_label(_("Aspect ratio"));
     gtk_widget_set_tooltip_text(v->ratio_check,
-        "Forzar la proporción de la selección (P). Mayús+P pasa a la siguiente");
+        _("Force the aspect ratio of the selection (P). Shift+P goes to the next one"));
     v->ratio_combo = gtk_combo_box_new_text();
     for (i = 0; i < lynx_n_ratios; i++)
-        gtk_combo_box_append_text(GTK_COMBO_BOX(v->ratio_combo), lynx_ratios[i].label);
+        gtk_combo_box_append_text(GTK_COMBO_BOX(v->ratio_combo), _(lynx_ratios[i].label));
     gtk_widget_set_tooltip_text(v->ratio_combo,
-        "Proporción de la selección: la de la propia imagen, cuadrada, 4:3, 3:2, 16:9…");
+        _("Aspect ratio of the selection: the image's own, square, 4:3, 3:2, 16:9…"));
     /* que no se queden con el foco: las teclas siempre van al visor */
     gtk_widget_set_can_focus(v->ratio_check, FALSE);
     gtk_combo_box_set_focus_on_click(GTK_COMBO_BOX(v->ratio_combo), FALSE);
@@ -1768,7 +1769,7 @@ build_toolbar(Viewer *v)
         i = action_index(toolbar_items[k]);
         a = &actions[i];
         it = gtk_tool_button_new_from_stock(a->stock);
-        lab = plain_label(a->label);
+        lab = plain_label(_(a->label));
         keys = keys_text(a);
         tip = g_strdup_printf("%s  (%s)", lab, keys);
         gtk_tool_button_set_label(GTK_TOOL_BUTTON(it), lab);

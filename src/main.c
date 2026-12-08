@@ -13,14 +13,17 @@
 #ifndef DATADIR
 #define DATADIR "/usr/local/share"
 #endif
+#ifndef LOCALEDIR
+#define LOCALEDIR DATADIR "/locale"
+#endif
 
 static void
 usage(const char *prog)
 {
-    g_print("Uso: %s [IMAGEN ...]\n\n"
-            "Abre cada imagen en su propia ventana.\n"
-            "Sin argumentos abre una ventana vacía (O para abrir, o arrastrar una imagen).\n"
-            "F1 dentro del programa muestra todos los atajos de teclado.\n", prog);
+    g_print(_("Usage: %s [IMAGE ...]\n\n"
+              "Opens each image in its own window.\n"
+              "Without arguments it opens an empty window (O to open, or drag an image).\n"
+              "F1 inside the program shows every keyboard shortcut.\n"), prog);
 }
 
 int
@@ -29,6 +32,14 @@ main(int argc, char **argv)
     int i, shown = 0;
 
     setlocale(LC_ALL, "");
+    /* sin instalar (./lynxview desde el código) usa las traducciones de ./locale */
+    if (g_file_test("locale/es/LC_MESSAGES/lynxview.mo", G_FILE_TEST_EXISTS) &&
+        !g_file_test(LOCALEDIR "/es/LC_MESSAGES/lynxview.mo", G_FILE_TEST_EXISTS))
+        bindtextdomain(GETTEXT_PACKAGE, "locale");
+    else
+        bindtextdomain(GETTEXT_PACKAGE, LOCALEDIR);
+    bind_textdomain_codeset(GETTEXT_PACKAGE, "UTF-8");
+    textdomain(GETTEXT_PACKAGE);
     gtk_init(&argc, &argv);
     g_set_application_name(LYNX_NAME);
     g_set_prgname("lynxview");

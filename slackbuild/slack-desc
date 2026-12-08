@@ -9,10 +9,10 @@
 lynxview: lynxview (visor de imagenes liviano y rapido)
 lynxview:
 lynxview: LynxView es un visor de imagenes en C y GTK2, al estilo IrfanView:
-lynxview: una imagen por ventana, rotar, voltear, recortar con proporcion
-lynxview: fija, cambiar tamano, niveles automaticos y guardar sobrescribiendo
-lynxview: con un boton. Barra lateral opcional con la carpeta y miniaturas.
-lynxview: Todo tiene atajo de teclado. Funciona en 32 y 64 bits.
+lynxview: una imagen por ventana, rotar, recortar con proporcion fija, cambiar
+lynxview: tamano, niveles y balance de blancos automaticos, enfocar y suavizar,
+lynxview: y guardar sobrescribiendo con un boton. Barra lateral opcional.
+lynxview: Todo tiene atajo de teclado. En es, en, pt, fr, it y de.
 lynxview:
 lynxview: Homepage: https://github.com/asterismo/lynxview
 lynxview:

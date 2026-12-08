@@ -9,7 +9,7 @@
 Prefs prefs;
 
 const RatioDef lynx_ratios[] = {
-    { "Imagen", 0, 0 },
+    { N_("Image"), 0, 0 },
     { "1:1",   1, 1 },
     { "4:3",   4, 3 },  { "3:4",  3, 4 },
     { "3:2",   3, 2 },  { "2:3",  2, 3 },

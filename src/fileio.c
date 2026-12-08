@@ -209,7 +209,7 @@ image_save(GdkPixbuf *p, const char *path, const char *format,
     fd = g_mkstemp(tmpl);
     if (fd < 0) {
         g_set_error(err, G_FILE_ERROR, g_file_error_from_errno(errno),
-                    "No se puede escribir en %s: %s", dir, g_strerror(errno));
+                    _("Cannot write to %s: %s"), dir, g_strerror(errno));
         goto out;
     }
     close(fd);
@@ -227,7 +227,7 @@ image_save(GdkPixbuf *p, const char *path, const char *format,
     g_chmod(tmpl, mode);
     if (g_rename(tmpl, path) != 0) {
         g_set_error(err, G_FILE_ERROR, g_file_error_from_errno(errno),
-                    "No se pudo reemplazar %s: %s", path, g_strerror(errno));
+                    _("Could not replace %s: %s"), path, g_strerror(errno));
         g_unlink(tmpl);
         goto out;
     }

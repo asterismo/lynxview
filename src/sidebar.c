@@ -114,7 +114,7 @@ update_header(Viewer *v)
 {
     char *t;
     if (!v->dir) {
-        gtk_label_set_text(GTK_LABEL(v->side_label), "Sin carpeta");
+        gtk_label_set_text(GTK_LABEL(v->side_label), _("No folder"));
         return;
     }
     {
@@ -363,12 +363,12 @@ sidebar_new(Viewer *v)
     gtk_misc_set_alignment(GTK_MISC(v->side_label), 0, 0.5);
     gtk_label_set_ellipsize(GTK_LABEL(v->side_label), PANGO_ELLIPSIZE_MIDDLE);
     v->side_sort = gtk_combo_box_new_text();
-    gtk_combo_box_append_text(GTK_COMBO_BOX(v->side_sort), "Recientes");
-    gtk_combo_box_append_text(GTK_COMBO_BOX(v->side_sort), "Nombre");
+    gtk_combo_box_append_text(GTK_COMBO_BOX(v->side_sort), _("Recent"));
+    gtk_combo_box_append_text(GTK_COMBO_BOX(v->side_sort), _("Name"));
     gtk_combo_box_set_active(GTK_COMBO_BOX(v->side_sort), prefs.sort == SORT_NAME);
     gtk_combo_box_set_focus_on_click(GTK_COMBO_BOX(v->side_sort), FALSE);
     gtk_widget_set_can_focus(v->side_sort, FALSE);
-    gtk_widget_set_tooltip_text(v->side_sort, "Orden de la lista y de anterior/siguiente (Mayús+O)");
+    gtk_widget_set_tooltip_text(v->side_sort, _("Order of the list and of previous/next (Shift+O)"));
     g_signal_connect(v->side_sort, "changed", G_CALLBACK(on_sort), v);
     gtk_box_pack_start(GTK_BOX(head), v->side_label, TRUE, TRUE, 4);
     gtk_box_pack_start(GTK_BOX(head), v->side_sort, FALSE, FALSE, 0);

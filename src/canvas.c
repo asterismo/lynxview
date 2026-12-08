@@ -350,8 +350,8 @@ draw_hint(Viewer *v, cairo_t *cr)
     pango_layout_set_font_description(lay, fd);
     pango_layout_set_alignment(lay, PANGO_ALIGN_CENTER);
     pango_layout_set_markup(lay,
-        "<b>LynxView</b>\n\nAbrí una imagen con <b>O</b> o arrastrala acá\n"
-        "<small>F1: atajos de teclado</small>", -1);
+        _("<b>LynxView</b>\n\nOpen an image with <b>O</b> or drag it here\n"
+          "<small>F1: keyboard shortcuts</small>"), -1);
     pango_layout_get_pixel_size(lay, &tw, &th);
     cairo_set_source_rgba(cr, 1, 1, 1, 0.55);
     cairo_move_to(cr, (aw - tw) / 2, (ah - th) / 2);

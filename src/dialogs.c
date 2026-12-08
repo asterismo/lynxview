@@ -45,12 +45,12 @@ dialog_ask_save(Viewer *v)
 
     if (!viewer_is_modified(v))
         return 1;
-    name = v->path ? g_filename_display_basename(v->path) : g_strdup("la imagen pegada");
+    name = v->path ? g_filename_display_basename(v->path) : g_strdup(_("the pasted image"));
     d = gtk_message_dialog_new(GTK_WINDOW(v->win), GTK_DIALOG_MODAL, GTK_MESSAGE_WARNING,
-                               GTK_BUTTONS_NONE, "¿Guardar los cambios en «%s»?", name);
+                               GTK_BUTTONS_NONE, _("Save the changes to “%s”?"), name);
     gtk_message_dialog_format_secondary_text(GTK_MESSAGE_DIALOG(d),
-        "Si no los guardás, se pierden.");
-    gtk_dialog_add_buttons(GTK_DIALOG(d), "_Descartar", GTK_RESPONSE_REJECT,
+        _("If you don't save them, they will be lost."));
+    gtk_dialog_add_buttons(GTK_DIALOG(d), _("_Discard"), GTK_RESPONSE_REJECT,
                            GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
                            GTK_STOCK_SAVE, GTK_RESPONSE_ACCEPT, NULL);
     gtk_dialog_set_default_response(GTK_DIALOG(d), GTK_RESPONSE_ACCEPT);
@@ -119,7 +119,7 @@ dialog_resize(Viewer *v, int *ow, int *oh, GdkInterpType *interp)
 
     r.iw = gdk_pixbuf_get_width(v->pix);
     r.ih = gdk_pixbuf_get_height(v->pix);
-    d = gtk_dialog_new_with_buttons("Cambiar tamaño", GTK_WINDOW(v->win), GTK_DIALOG_MODAL,
+    d = gtk_dialog_new_with_buttons(_("Resize"), GTK_WINDOW(v->win), GTK_DIALOG_MODAL,
                                     GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
                                     GTK_STOCK_OK, GTK_RESPONSE_OK, NULL);
     gtk_dialog_set_default_response(GTK_DIALOG(d), GTK_RESPONSE_OK);
@@ -129,7 +129,7 @@ dialog_resize(Viewer *v, int *ow, int *oh, GdkInterpType *interp)
     gtk_container_set_border_width(GTK_CONTAINER(t), 12);
 
     {
-        char *s = g_strdup_printf("Tamaño actual: <b>%d × %d</b> px", r.iw, r.ih);
+        char *s = g_strdup_printf(_("Current size: <b>%d × %d</b> px"), r.iw, r.ih);
         l = gtk_label_new(NULL);
         gtk_label_set_markup(GTK_LABEL(l), s);
         gtk_misc_set_alignment(GTK_MISC(l), 0, 0.5);
@@ -146,21 +146,21 @@ dialog_resize(Viewer *v, int *ow, int *oh, GdkInterpType *interp)
     gtk_entry_set_activates_default(GTK_ENTRY(r.w), TRUE);
     gtk_entry_set_activates_default(GTK_ENTRY(r.h), TRUE);
     gtk_entry_set_activates_default(GTK_ENTRY(r.pct), TRUE);
-    gtk_label_set_mnemonic_widget(GTK_LABEL(row_label(t, "_Ancho (px):", 1)), r.w);
-    gtk_label_set_mnemonic_widget(GTK_LABEL(row_label(t, "A_lto (px):", 2)), r.h);
-    gtk_label_set_mnemonic_widget(GTK_LABEL(row_label(t, "_Porcentaje:", 3)), r.pct);
+    gtk_label_set_mnemonic_widget(GTK_LABEL(row_label(t, _("_Width (px):"), 1)), r.w);
+    gtk_label_set_mnemonic_widget(GTK_LABEL(row_label(t, _("_Height (px):"), 2)), r.h);
+    gtk_label_set_mnemonic_widget(GTK_LABEL(row_label(t, _("_Percentage:"), 3)), r.pct);
     gtk_table_attach(GTK_TABLE(t), r.w, 1, 2, 1, 2, GTK_FILL | GTK_EXPAND, 0, 0, 0);
     gtk_table_attach(GTK_TABLE(t), r.h, 1, 2, 2, 3, GTK_FILL | GTK_EXPAND, 0, 0, 0);
     gtk_table_attach(GTK_TABLE(t), r.pct, 1, 2, 3, 4, GTK_FILL | GTK_EXPAND, 0, 0, 0);
-    r.keep = gtk_check_button_new_with_mnemonic("_Mantener la proporción");
+    r.keep = gtk_check_button_new_with_mnemonic(_("_Keep the aspect ratio"));
     gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(r.keep), TRUE);
     gtk_table_attach(GTK_TABLE(t), r.keep, 0, 2, 4, 5, GTK_FILL, 0, 0, 0);
     method = gtk_combo_box_new_text();
-    gtk_combo_box_append_text(GTK_COMBO_BOX(method), "Rápido (vecino más cercano)");
-    gtk_combo_box_append_text(GTK_COMBO_BOX(method), "Bilineal");
-    gtk_combo_box_append_text(GTK_COMBO_BOX(method), "Alta calidad");
+    gtk_combo_box_append_text(GTK_COMBO_BOX(method), _("Fast (nearest neighbor)"));
+    gtk_combo_box_append_text(GTK_COMBO_BOX(method), _("Bilinear"));
+    gtk_combo_box_append_text(GTK_COMBO_BOX(method), _("High quality"));
     gtk_combo_box_set_active(GTK_COMBO_BOX(method), last_method);
-    gtk_label_set_mnemonic_widget(GTK_LABEL(row_label(t, "_Método:", 5)), method);
+    gtk_label_set_mnemonic_widget(GTK_LABEL(row_label(t, _("_Method:"), 5)), method);
     gtk_table_attach(GTK_TABLE(t), method, 1, 2, 5, 6, GTK_FILL | GTK_EXPAND, 0, 0, 0);
     gtk_box_pack_start(GTK_BOX(gtk_dialog_get_content_area(GTK_DIALOG(d))), t, TRUE, TRUE, 0);
 
@@ -210,7 +210,7 @@ dialog_info(Viewer *v)
     char      *s;
     GStatBuf   st;
 
-    d = gtk_dialog_new_with_buttons("Información de la imagen", GTK_WINDOW(v->win),
+    d = gtk_dialog_new_with_buttons(_("Image information"), GTK_WINDOW(v->win),
                                     GTK_DIALOG_DESTROY_WITH_PARENT,
                                     GTK_STOCK_CLOSE, GTK_RESPONSE_CLOSE, NULL);
     t = gtk_table_new(10, 2, FALSE);
@@ -222,42 +222,43 @@ dialog_info(Viewer *v)
         char *b = g_filename_display_basename(v->path);
         char *dn = g_path_get_dirname(v->path);
         char *du = g_filename_display_name(dn);
-        info_row(t, row++, "Archivo", b);
-        info_row(t, row++, "Carpeta", du);
+        info_row(t, row++, _("File"), b);
+        info_row(t, row++, _("Folder"), du);
         g_free(b);
         g_free(dn);
         g_free(du);
     } else {
-        info_row(t, row++, "Origen", "Portapapeles (sin guardar)");
+        info_row(t, row++, _("Source"), _("Clipboard (not saved)"));
     }
     s = format_display_name(v->format);
-    info_row(t, row++, "Formato", s);
+    info_row(t, row++, _("Format"), s);
     g_free(s);
-    s = g_strdup_printf("%d × %d píxeles  (%.2f megapíxeles)", w, h, w * (double)h / 1e6);
-    info_row(t, row++, "Dimensiones", s);
+    s = g_strdup_printf(_("%d × %d pixels  (%.2f megapixels)"), w, h, w * (double)h / 1e6);
+    info_row(t, row++, _("Dimensions"), s);
     g_free(s);
-    s = g_strdup_printf("%d bits por canal, %s", gdk_pixbuf_get_bits_per_sample(v->pix),
-                        gdk_pixbuf_get_has_alpha(v->pix) ? "RGB con transparencia" : "RGB");
-    info_row(t, row++, "Color", s);
+    s = g_strdup_printf(_("%d bits per channel, %s"), gdk_pixbuf_get_bits_per_sample(v->pix),
+                        gdk_pixbuf_get_has_alpha(v->pix) ? _("RGB with transparency") : "RGB");
+    info_row(t, row++, _("Color"), s);
     g_free(s);
-    info_row(t, row++, "Perfil ICC", v->icc ? "Sí (se conserva al guardar en JPEG, PNG o TIFF)" : "No");
+    info_row(t, row++, _("ICC profile"),
+             v->icc ? _("Yes (kept when saving as JPEG, PNG or TIFF)") : _("No"));
     if (v->path && g_stat(v->path, &st) == 0) {
         GDateTime *dt = g_date_time_new_from_unix_local(st.st_mtime);
         char      *sz = g_format_size_full(st.st_size, G_FORMAT_SIZE_LONG_FORMAT);
         char      *ds = g_date_time_format(dt, "%d/%m/%Y %H:%M:%S");
-        info_row(t, row++, "Tamaño en disco", sz);
-        info_row(t, row++, "Modificado", ds);
+        info_row(t, row++, _("Size on disk"), sz);
+        info_row(t, row++, _("Modified"), ds);
         g_free(sz);
         g_free(ds);
         g_date_time_unref(dt);
     }
     s = g_strdup_printf("%.4g %%", v->zoom * 100);
-    info_row(t, row++, "Zoom", s);
+    info_row(t, row++, _("Zoom"), s);
     g_free(s);
-    info_row(t, row++, "Cambios sin guardar", viewer_is_modified(v) ? "Sí" : "No");
+    info_row(t, row++, _("Unsaved changes"), viewer_is_modified(v) ? _("Yes") : _("No"));
     if (v->has_sel) {
         s = g_strdup_printf("%d × %d en (%d, %d)", v->sw, v->sh, v->sx, v->sy);
-        info_row(t, row++, "Selección", s);
+        info_row(t, row++, _("Selection"), s);
         g_free(s);
     }
     gtk_box_pack_start(GTK_BOX(gtk_dialog_get_content_area(GTK_DIALOG(d))), t, TRUE, TRUE, 0);
@@ -274,7 +275,7 @@ dialog_prefs(Viewer *v)
 {
     GtkWidget *d, *t, *q, *conf, *enl, *wheel, *bg, *l;
 
-    d = gtk_dialog_new_with_buttons("Preferencias de LynxView", GTK_WINDOW(v->win),
+    d = gtk_dialog_new_with_buttons(_("LynxView Preferences"), GTK_WINDOW(v->win),
                                     GTK_DIALOG_MODAL, GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
                                     GTK_STOCK_OK, GTK_RESPONSE_OK, NULL);
     gtk_dialog_set_default_response(GTK_DIALOG(d), GTK_RESPONSE_OK);
@@ -285,27 +286,27 @@ dialog_prefs(Viewer *v)
 
     q = gtk_spin_button_new_with_range(1, 100, 1);
     gtk_spin_button_set_value(GTK_SPIN_BUTTON(q), prefs.jpeg_quality);
-    l = row_label(t, "Calidad al guardar _JPEG:", 0);
+    l = row_label(t, _("_JPEG quality when saving:"), 0);
     gtk_label_set_mnemonic_widget(GTK_LABEL(l), q);
     gtk_table_attach(GTK_TABLE(t), q, 1, 2, 0, 1, GTK_FILL, 0, 0, 0);
 
     wheel = gtk_combo_box_new_text();
-    gtk_combo_box_append_text(GTK_COMBO_BOX(wheel), "Acercar y alejar");
-    gtk_combo_box_append_text(GTK_COMBO_BOX(wheel), "Imagen anterior y siguiente");
+    gtk_combo_box_append_text(GTK_COMBO_BOX(wheel), _("Zoom in and out"));
+    gtk_combo_box_append_text(GTK_COMBO_BOX(wheel), _("Previous and next image"));
     gtk_combo_box_set_active(GTK_COMBO_BOX(wheel), prefs.wheel);
-    l = row_label(t, "_Rueda del mouse:", 1);
+    l = row_label(t, _("Mouse _wheel:"), 1);
     gtk_label_set_mnemonic_widget(GTK_LABEL(l), wheel);
     gtk_table_attach(GTK_TABLE(t), wheel, 1, 2, 1, 2, GTK_FILL, 0, 0, 0);
 
     bg = gtk_color_button_new_with_color(&prefs.bg);
-    l = row_label(t, "Color de _fondo:", 2);
+    l = row_label(t, _("_Background color:"), 2);
     gtk_label_set_mnemonic_widget(GTK_LABEL(l), bg);
     gtk_table_attach(GTK_TABLE(t), bg, 1, 2, 2, 3, GTK_FILL, 0, 0, 0);
 
-    enl = gtk_check_button_new_with_mnemonic("_Ampliar las imágenes chicas para llenar la ventana");
+    enl = gtk_check_button_new_with_mnemonic(_("_Enlarge small images to fill the window"));
     gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(enl), prefs.enlarge);
     gtk_table_attach(GTK_TABLE(t), enl, 0, 2, 3, 4, GTK_FILL, 0, 0, 0);
-    conf = gtk_check_button_new_with_mnemonic("_Preguntar antes de sobrescribir con Guardar (Ctrl+S)");
+    conf = gtk_check_button_new_with_mnemonic(_("_Ask before overwriting with Save (Ctrl+S)"));
     gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(conf), prefs.confirm_overwrite);
     gtk_table_attach(GTK_TABLE(t), conf, 0, 2, 4, 5, GTK_FILL, 0, 0, 0);
 
@@ -345,7 +346,7 @@ dialog_shortcuts(Viewer *v, GArray *rows)
         gtk_list_store_set(ls, &it, 0, lab->str, 1, row->keys, -1);
         g_string_free(lab, TRUE);
     }
-    d = gtk_dialog_new_with_buttons("Atajos de teclado — LynxView", GTK_WINDOW(v->win),
+    d = gtk_dialog_new_with_buttons(_("Keyboard shortcuts — LynxView"), GTK_WINDOW(v->win),
                                     GTK_DIALOG_DESTROY_WITH_PARENT,
                                     GTK_STOCK_CLOSE, GTK_RESPONSE_CLOSE, NULL);
     tv = gtk_tree_view_new_with_model(GTK_TREE_MODEL(ls));
@@ -353,10 +354,10 @@ dialog_shortcuts(Viewer *v, GArray *rows)
     gtk_tree_view_set_rules_hint(GTK_TREE_VIEW(tv), TRUE);
     gtk_tree_view_set_search_column(GTK_TREE_VIEW(tv), 0);
     r = gtk_cell_renderer_text_new();
-    gtk_tree_view_insert_column_with_attributes(GTK_TREE_VIEW(tv), -1, "Función", r, "text", 0, NULL);
+    gtk_tree_view_insert_column_with_attributes(GTK_TREE_VIEW(tv), -1, _("Action"), r, "text", 0, NULL);
     r = gtk_cell_renderer_text_new();
     g_object_set(r, "weight", PANGO_WEIGHT_BOLD, NULL);
-    gtk_tree_view_insert_column_with_attributes(GTK_TREE_VIEW(tv), -1, "Atajo", r, "text", 1, NULL);
+    gtk_tree_view_insert_column_with_attributes(GTK_TREE_VIEW(tv), -1, _("Shortcut"), r, "text", 1, NULL);
     sw = gtk_scrolled_window_new(NULL, NULL);
     gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(sw), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
     gtk_scrolled_window_set_shadow_type(GTK_SCROLLED_WINDOW(sw), GTK_SHADOW_IN);
@@ -379,10 +380,10 @@ dialog_about(Viewer *v)
         "program-name", LYNX_NAME,
         "version", LYNX_VERSION,
         "logo-icon-name", "lynxview",
-        "comments", "Visor de imágenes liviano en GTK2.\n"
-                    "Una imagen por ventana, rápido y con todo a mano desde el teclado.",
+        "comments", _("Lightweight GTK2 image viewer.\n"
+                      "One image per window, fast, with everything at hand from the keyboard."),
         "copyright", "© 2026 Sculptor Astro Soft",
-        "license", "GNU GPL versión 3 o posterior",
+        "license", _("GNU GPL version 3 or later"),
         "website", LYNX_URL,
         "authors", authors,
         NULL);
@@ -474,7 +475,7 @@ dialog_effect(Viewer *v, const char *title, const char *hint, const FxParam *par
     f.sample = fx_sample(v, crop_preview, 420, 300);
 
     d = gtk_dialog_new_with_buttons(title, GTK_WINDOW(v->win), GTK_DIALOG_MODAL, NULL, NULL);
-    reset = gtk_dialog_add_button(GTK_DIALOG(d), "_Valores neutros", 1);
+    reset = gtk_dialog_add_button(GTK_DIALOG(d), _("_Neutral values"), 1);
     gtk_dialog_add_buttons(GTK_DIALOG(d), GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
                            GTK_STOCK_APPLY, GTK_RESPONSE_OK, NULL);
     gtk_dialog_set_default_response(GTK_DIALOG(d), GTK_RESPONSE_OK);
@@ -488,7 +489,7 @@ dialog_effect(Viewer *v, const char *title, const char *hint, const FxParam *par
     gtk_widget_set_size_request(f.img, 420, 300);
     gtk_container_add(GTK_CONTAINER(frame), f.img);
     gtk_box_pack_start(GTK_BOX(box), frame, TRUE, TRUE, 0);
-    f.compare = gtk_check_button_new_with_mnemonic("Ver el _original");
+    f.compare = gtk_check_button_new_with_mnemonic(_("Show the _original"));
     gtk_box_pack_start(GTK_BOX(box), f.compare, FALSE, FALSE, 0);
     if (hint) {
         GtkWidget *l = gtk_label_new(hint);
@@ -500,7 +501,7 @@ dialog_effect(Viewer *v, const char *title, const char *hint, const FxParam *par
     gtk_table_set_row_spacings(GTK_TABLE(t), 4);
     gtk_table_set_col_spacings(GTK_TABLE(t), 10);
     for (i = 0; i < np && i < 8; i++) {
-        GtkWidget *l = gtk_label_new_with_mnemonic(params[i].label), *sc;
+        GtkWidget *l = gtk_label_new_with_mnemonic(_(params[i].label)), *sc;
         f.adj[i] = GTK_ADJUSTMENT(gtk_adjustment_new(vals[i], params[i].min, params[i].max,
                                                      params[i].step, params[i].step * 10, 0));
         sc = gtk_hscale_new(f.adj[i]);

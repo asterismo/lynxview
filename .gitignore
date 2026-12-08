@@ -1,3 +1,6 @@
 lynxview
 src/*.o
 *.tar.gz
+locale/
+.installed-prefix
+slackbuild/deps/*/*.tar.gz

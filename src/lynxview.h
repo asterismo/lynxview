@@ -12,9 +12,16 @@
 
 #include <gtk/gtk.h>
 #include <gdk/gdkkeysyms.h>
+#include <libintl.h>
+
+/* Traducciones (gettext). Los textos del código están en inglés; el
+ * español y los demás idiomas están en po/. */
+#define GETTEXT_PACKAGE "lynxview"
+#define _(s)  gettext(s)
+#define N_(s) (s)
 
 #define LYNX_NAME    "LynxView"
-#define LYNX_VERSION "0.2.0"
+#define LYNX_VERSION "0.3.0"
 #define LYNX_URL     "https://github.com/asterismo/lynxview"
 
 #define N_ACTIONS_MAX 64

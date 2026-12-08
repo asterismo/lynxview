@@ -2,7 +2,8 @@
 
 # LynxView
 
-*Ojos de lince para tus imágenes.*
+*Ojos de lince para tus imágenes.* — *A fast, IrfanView-style image viewer
+for Linux, in C and GTK2.*
 
 Visor de imágenes liviano, escrito en C con GTK+ 2, en la línea de
 IrfanView: abre rápido, muestra **una sola imagen por ventana** y tiene a
@@ -14,13 +15,24 @@ imagen siguiente solo lee los nombres de los archivos. Si querés ver varias
 imágenes a la vez, abrís varias ventanas. Y si querés ver la carpeta, hay
 una barra lateral opcional (F9).
 
-Licencia: GNU GPL v3 o posterior (ver `COPYING`).
-
-Es de la misma familia que **PelicanMail** (correo) y **RhinoChat** (XMPP).
-
 <p align="center"><img src="data/screenshots/lynxview.png" alt="LynxView con la barra lateral y una selección" width="720"></p>
 
-## Qué hace (versión 0.2.0)
+## La familia Sculptor Astro Soft
+
+Tres programas chicos y rápidos en C con GTK+ 2, con el mismo aspecto, el
+mismo instalador y las mismas traducciones. Andan bien en máquinas viejas y
+en Slackware 15.0 de 32 bits.
+
+| | Programa | Para qué |
+|---|---|---|
+| <img src="https://raw.githubusercontent.com/asterismo/lynxview/main/data/icons/hicolor/48x48/apps/lynxview.png" width="32" alt=""> | [**LynxView**](https://github.com/asterismo/lynxview) | visor de imágenes al estilo IrfanView |
+| <img src="https://raw.githubusercontent.com/asterismo/rhinochat/main/data/icons/rhinochat-48.png" width="32" alt=""> | [**RhinoChat**](https://github.com/asterismo/rhinochat) | mensajería XMPP (Jabber) al estilo Pidgin |
+| <img src="https://raw.githubusercontent.com/asterismo/pelicanmail/main/data/icons/hicolor/48x48/apps/pelicanmail.png" width="32" alt=""> | [**PelicanMail**](https://github.com/asterismo/pelicanmail) | correo al estilo Sylpheed, con OpenPGP |
+
+Los tres se instalan igual (`./install.sh`), se desinstalan igual
+(`./uninstall.sh`) y traen SlackBuild.
+
+## Qué hace (versión 0.3.0)
 
 **Ver**
 - Abre JPEG, PNG, GIF (primer cuadro), BMP, TIFF, ICO, PNM, TGA, XPM y lo
@@ -115,6 +127,116 @@ Es de la misma familia que **PelicanMail** (correo) y **RhinoChat** (XMPP).
 - Si una imagen tiene cambios sin guardar, pregunta antes de cerrarla o de
   pasar a otra.
 
+## Dependencias
+
+**Slackware 15.0** (32 o 64 bits)
+
+| Paquete | Serie | Para qué |
+|---|---|---|
+| `gtk+2`, `glib2`, `gdk-pixbuf2` | l | interfaz y lectura de imágenes |
+| `gcc`, `make`, `pkg-config` | d | compilar |
+| `gettext-tools` | d | traducciones (opcional) |
+
+Todo viene en la instalación completa de Slackware 15.0. Los formatos
+que gdk-pixbuf lee con cargadores aparte (WebP, AVIF…) aparecen solos si
+están instalados.
+
+**Debian / Ubuntu**
+
+```sh
+sudo apt install build-essential pkg-config gettext libgtk2.0-dev
+```
+
+Para WebP y AVIF: `webp-pixbuf-loader` y `libavif-gdk-pixbuf`.
+
+## Instalar
+
+La forma fácil, desde la carpeta del código:
+
+```sh
+./install.sh                  # compila e instala en /usr/local
+./install.sh --deps           # además instala lo que falte (ver abajo)
+./install.sh --prefix /usr    # en otro lugar
+```
+
+`install.sh` detecta el sistema y revisa las dependencias. Si falta algo,
+dice qué instalar; con `--deps` lo instala solo: con `apt` en
+Debian/Ubuntu; en Slackware no hace falta, ya viene todo. Pide la contraseña de root (con `sudo` o
+`su`) solo para el paso de instalar.
+
+Queda en el menú, en *Gráficos* (y en *Abrir con* para todos los tipos de imagen), con su ícono en todos
+los tamaños.
+
+**A mano, con make**
+
+```sh
+make
+sudo make install             # PREFIX=/usr/local por defecto
+```
+
+**Paquete de Slackware (SlackBuild)**
+
+```sh
+./install.sh --package
+```
+
+Eso usa `slackbuild/build-all.sh`: arma el `.tgz` de
+LynxView con `slackbuild/lynxview.SlackBuild` y lo instala con `upgradepkg`.
+Los paquetes quedan en `/tmp`. El SlackBuild detecta solo si la máquina es
+i586/i686 (32 bits) o x86_64, y también sirve suelto, al estilo
+SlackBuilds.org, con `lynxview-0.3.0.tar.gz` en `slackbuild/`.
+
+## Desinstalar
+
+```sh
+./uninstall.sh                # quita lo que instaló install.sh o el paquete
+./uninstall.sh --purge        # además borra tu configuración (pregunta antes)
+```
+
+Si se instaló como paquete de Slackware, `uninstall.sh` usa `removepkg`
+(también se puede correr `removepkg lynxview` directamente). Si se instaló a
+mano: `sudo make uninstall`, con el mismo `PREFIX`.
+
+`--purge` borra `~/.config/lynxview`. Las miniaturas quedan en el caché
+compartido de freedesktop (`~/.cache/thumbnails`), que usan también otros
+programas, así que no se tocan.
+
+## Idiomas
+
+| Idioma | Código |
+|---|---|
+| Español | `es` |
+| English (idioma base del código) | `en` |
+| Português (Brasil) | `pt` |
+| Français | `fr` |
+| Italiano | `it` |
+| Deutsch | `de` |
+
+LynxView usa el idioma del sistema (`LANG`). Para probar otro sin cambiar
+nada:
+
+```sh
+LANGUAGE=fr lynxview
+```
+
+Si el idioma del sistema no está en la lista, aparece en inglés. Las
+traducciones están en `po/` y se compilan con `msgfmt` (paquete
+`gettext-tools` en Slackware, `gettext` en Debian/Ubuntu); sin él, el
+programa se compila igual, pero solo en inglés. Las correcciones son
+bienvenidas: se editan en `po/LANG.po` y se prueban con `make` y
+`./lynxview`, que encuentra solo las traducciones de la carpeta `locale/`.
+
+Para agregar un idioma:
+
+```sh
+msginit -i po/lynxview.pot -o po/nl.po -l nl_NL.UTF-8   # crear y traducir
+echo nl >> po/LINGUAS
+make
+```
+
+Después de cambiar textos en el código, `make pot` actualiza la plantilla
+y los `.po`.
+
 ## Atajos de teclado
 
 `F1` dentro del programa muestra la lista completa. Los principales:
@@ -143,35 +265,7 @@ Es de la misma familia que **PelicanMail** (correo) y **RhinoChat** (XMPP).
 Con el mouse: arrastrar con el botón del medio o el derecho mueve la
 imagen ampliada; clic derecho sin mover abre un menú con lo más usado.
 
-## Dependencias
-
-| Paquete | Versión mínima | Slackware 15 |
-|---|---|---|
-| GTK+ 2 | 2.24 | `gtk+2` (serie l) |
-| GLib/GIO | 2.58 | `glib2` (serie l) |
-| gdk-pixbuf | 2.36 | `gdk-pixbuf2` (serie l) |
-
-Todo viene en la instalación completa de Slackware 15.0, de 32 o 64 bits.
-Para comprobarlas:
-
-```sh
-pkg-config --modversion gtk+-2.0 gio-2.0
-```
-
-## Compilar y probar
-
-```sh
-make
-./lynxview foto.jpg
-```
-
-Instalar: `make install` (prefijo `/usr/local`; se cambia con `PREFIX=/usr`).
-Instala también el lanzador `.desktop`, con LynxView en *Abrir con* para
-todos los tipos de imagen, y el ícono en todos los tamaños.
-Para desinstalar: `make uninstall`.
-
-Para hacer un paquete de Slackware: `make dist`, copiar el `.tar.gz` a
-`slackbuild/` y correr `./lynxview.SlackBuild` como root.
+## Preferencias
 
 Las preferencias quedan en `~/.config/lynxview/lynxview.conf`: calidad JPEG
 (92 por defecto), color de fondo, qué hace la rueda del mouse (zoom o
@@ -179,20 +273,20 @@ anterior/siguiente), si se amplían las imágenes chicas, si se pregunta
 antes de sobrescribir, la última proporción elegida, y la barra lateral
 (si está a la vista, su ancho, miniaturas y orden).
 
-### Ícono
-
-Es pixel art de 16×16, como el de RhinoChat, agrandado sin suavizar para
-los demás tamaños. El dibujo está como texto en `data/icons/make_icons.py`
-(cada letra es un color); para retocarlo, se edita ahí y se corre
-`make icons`. Solo usa la biblioteca estándar de Python.
-
-### Formato al guardar
+## Formato al guardar
 
 Guardar en JPEG vuelve a comprimir la imagen. Si no hiciste cambios,
 `Ctrl+S` no hace nada, para no perder calidad de gusto. Los datos EXIF
 (cámara, fecha) no se conservan al guardar; la orientación ya queda
 aplicada en los píxeles. GIF, WebP, SVG y otros formatos que gdk-pixbuf
 lee pero no escribe se guardan con *Guardar como*.
+
+## Ícono
+
+Es pixel art de 16×16, como el de RhinoChat, agrandado sin suavizar para
+los demás tamaños. El dibujo está como texto en `data/icons/make_icons.py`
+(cada letra es un color); para retocarlo, se edita ahí y se corre
+`make icons`. Solo usa la biblioteca estándar de Python.
 
 ## Plan
 
@@ -210,7 +304,9 @@ lee pero no escribe se guardan con *Guardar como*.
 ```
 data/           ícono pixel art (PNG de 16 a 256 px, SVG y el script que
                 los genera), lanzador .desktop, captura de pantalla
-slackbuild/     SlackBuild para hacer el paquete .tgz
+po/             traducciones (plantilla .pot y un .po por idioma)
+slackbuild/     SlackBuild y build-all.sh para el paquete .tgz
+install.sh      instalador; uninstall.sh lo deshace
 src/main.c      arranque, argumentos: una ventana por imagen
 src/viewer.c    ventana, menús, barra de herramientas, atajos, abrir,
                 guardar, deshacer, navegación por la carpeta
@@ -227,3 +323,7 @@ src/dialogs.c   cambiar tamaño, efectos con vista previa, información,
                 preferencias, atajos
 src/prefs.c     preferencias
 ```
+
+## Licencia
+
+Código: GNU GPL v3 o posterior (ver `COPYING`). © Sculptor Astro Soft.
