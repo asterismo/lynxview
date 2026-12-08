@@ -108,6 +108,8 @@ igual.
 - Rotar a la izquierda y a la derecha (`L`, `R`), voltear (`H`, `V`).
 - Cambiar tamaño (`Ctrl+R`) en píxeles o porcentaje, con o sin mantener la
   proporción, y método rápido, bilineal o de alta calidad.
+Todo esto está en el menú **Ajustes**:
+
 - **Corrección automática de color** (`Mayús+U`): estira cada canal por
   separado con un 0,5 % de recorte, saca dominantes de color.
 - **Niveles automáticos** (`Mayús+L`): la misma curva en los tres canales;
@@ -120,9 +122,16 @@ igual.
   ajusta a partir de eso. Toma el promedio de 7×7 píxeles para no
   depender del ruido. Si hay una selección, usa el promedio de la
   selección.
-- **Brillo, contraste, gamma y saturación** (`Mayús+G`): un diálogo con
-  deslizadores y vista previa de la imagen entera.
-- **Enfocar** (`Mayús+S`, valores suaves) y **enfocar con ajustes**
+- **Brillo y contraste** (`Mayús+C`), **gamma** (`Ctrl+Mayús+G`) y
+  **saturación** (`Ctrl+Mayús+U`), cada uno con su diálogo, y los cuatro
+  juntos en **brillo, contraste, gamma y saturación** (`Mayús+G`, también
+  en la barra). Deslizadores con vista previa de la imagen entera.
+- **Niveles (estirar)** (`Ctrl+L`): punto negro, punto blanco y gamma.
+  Arranca con los valores de los niveles automáticos, para retocarlos.
+- **Enfocar** (`Mayús+S` o el botón de la barra): un enfoque suave y
+  típico (máscara de enfoque al 50 %, radio 0,8 px), sin diálogo; si no
+  alcanza se repite, y cada vez se deshace por separado. **Enfocar con
+  ajustes**
   (`Ctrl+Alt+S`): máscara de enfoque con cantidad, radio y umbral; la
   vista previa es un recorte al 100 % del centro de la selección o de lo
   que estás viendo.
@@ -279,6 +288,8 @@ y los `.po`.
 | `F5` | Recargar del disco | `Ctrl+N` | Nueva ventana |
 | `Mayús+W` | Balance de blancos automático | `W` | Balance de blancos con un clic |
 | `Mayús+G` | Brillo, contraste, gamma, saturación | `Mayús+S` / `Ctrl+Alt+S` | Enfocar / con ajustes |
+| `Mayús+C` | Brillo y contraste | `Ctrl+L` | Niveles (estirar) |
+| `Ctrl+Mayús+G` | Gamma | `Ctrl+Mayús+U` | Saturación |
 | `Mayús+B` / `Ctrl+Alt+B` | Suavizar / con ajustes | `Ctrl+Mayús+I` | Negativo |
 | `F9` | Barra lateral | `T` | Miniaturas en la barra |
 | `Ctrl+Alt+H` | Barra de herramientas compacta | | |

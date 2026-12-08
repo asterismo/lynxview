@@ -87,6 +87,10 @@ static void act_sharpen_dlg(Viewer *v);
 static void act_blur(Viewer *v);
 static void act_blur_dlg(Viewer *v);
 static void act_adjust(Viewer *v);
+static void act_bc(Viewer *v);
+static void act_gamma(Viewer *v);
+static void act_saturation(Viewer *v);
+static void act_levels(Viewer *v);
 static void sync_ratio(Viewer *v);
 static void act_thumbs(Viewer *v);
 static void act_sort(Viewer *v);
@@ -129,6 +133,10 @@ static const Action actions[] = {
     { "wb_auto",    N_("Auto _White Balance"), LYNX_STOCK_WB_AUTO, GDK_KEY_w, S, 0, 0, 0, 0, N_IMG, act_wb_auto },
     { "wb_pick",    N_("White Balance with a Cl_ick"), LYNX_STOCK_WB_PICK, GDK_KEY_w, 0, 0, 0, 0, 0, N_IMG, act_wb_pick },
     { "adjust",     N_("_Brightness, Contrast, Gamma and Saturation…"), LYNX_STOCK_ADJUST, GDK_KEY_g, S, 0, 0, 0, 0, N_IMG, act_adjust },
+    { "bc",         N_("Brightness and C_ontrast…"), NULL, GDK_KEY_c, S, 0, 0, 0, 0, N_IMG, act_bc },
+    { "gamma",      N_("_Gamma…"), NULL, GDK_KEY_g, C | S, 0, 0, 0, 0, N_IMG, act_gamma },
+    { "saturation", N_("_Saturation…"), NULL, GDK_KEY_u, C | S, 0, 0, 0, 0, N_IMG, act_saturation },
+    { "levels",     N_("Le_vels (Stretch)…"), NULL, GDK_KEY_l, C, 0, 0, 0, 0, N_IMG, act_levels },
     { "sharpen",    N_("S_harpen"), LYNX_STOCK_SHARPEN, GDK_KEY_s, S, 0, 0, 0, 0, N_IMG, act_sharpen },
     { "sharpen_dlg",N_("Sharpen with Se_ttings…"), NULL, GDK_KEY_s, C | GDK_MOD1_MASK, 0, 0, 0, 0, N_IMG, act_sharpen_dlg },
     { "blur",       N_("Bl_ur"), LYNX_STOCK_BLUR, GDK_KEY_b, S, 0, 0, 0, 0, N_IMG, act_blur },
@@ -162,9 +170,10 @@ static const char *menu_file[]  = { "open", "new_window", "-", "save", "save_as"
 static const char *menu_edit[]  = { "undo", "redo", "-", "copy", "paste", "-", "select_all",
                                     "deselect", "ratio", "ratio_next", "crop", "-", "prefs", NULL };
 static const char *menu_image[] = { "rot_l", "rot_r", "flip_h", "flip_v", "-", "resize", "-",
-                                    "autocolor", "autolevels", "wb_auto", "wb_pick", "adjust", "-",
-                                    "sharpen", "sharpen_dlg", "blur", "blur_dlg", "-",
                                     "gray", "negative", NULL };
+static const char *menu_adjust[] = { "autocolor", "autolevels", "wb_auto", "wb_pick", "-",
+                                     "bc", "gamma", "saturation", "levels", "adjust", "-",
+                                     "sharpen", "sharpen_dlg", "blur", "blur_dlg", NULL };
 static const char *menu_view[]  = { "zoom_in", "zoom_out", "zoom_100", "zoom_fit", "-",
                                     "fullscreen", "toolbar_compact", "-", "sidebar", "thumbs", "sort_name", "-",
                                     "prev", "next", "prev10", "next10", "first", "last", NULL };
@@ -1702,12 +1711,83 @@ static GdkPixbuf *fx_adjust(GdkPixbuf *p, const double *a)
 static double sharpen_vals[3] = { 60, 1.0, 2 };   /* cantidad %, radio, umbral */
 static double blur_vals[1]    = { 1.5 };
 static double adjust_vals[4]  = { 0, 0, 1.0, 0 };
+static double bc_vals[2], gamma_vals[1], sat_vals[1], levels_vals[3];
+
+static GdkPixbuf *fx_bc(GdkPixbuf *p, const double *a)  { return op_adjust(p, (int)a[0], (int)a[1], 1.0, 0); }
+static GdkPixbuf *fx_gamma(GdkPixbuf *p, const double *a) { return op_adjust(p, 0, 0, a[0], 0); }
+static GdkPixbuf *fx_sat(GdkPixbuf *p, const double *a)   { return op_adjust(p, 0, 0, 1.0, (int)a[0]); }
+static GdkPixbuf *fx_levels(GdkPixbuf *p, const double *a)
+{
+    return op_levels(p, (int)a[0], (int)a[1], a[2]);
+}
+
+/* un diálogo de un ajuste con vista previa de toda la imagen */
+static void
+run_adjust(Viewer *v, const char *title, const char *hint, const FxParam *ps, int np,
+           double *vals, FxFn fn, const char *done)
+{
+    if (!dialog_effect(v, title, hint, ps, np, vals, fn, FALSE))
+        return;
+    busy(v, TRUE);
+    apply(v, fn(v->pix, vals), FALSE, done);
+    busy(v, FALSE);
+}
+
+static void
+act_bc(Viewer *v)
+{
+    static const FxParam ps[] = {
+        { N_("_Brightness:"), -100, 100, 1, 0 },
+        { N_("_Contrast:"), -100, 100, 1, 0 },
+    };
+    bc_vals[0] = bc_vals[1] = 0;
+    run_adjust(v, _("Brightness and Contrast"), NULL, ps, 2, bc_vals, fx_bc,
+               _("Brightness and contrast applied"));
+}
+
+static void
+act_gamma(Viewer *v)
+{
+    static const FxParam ps[] = { { N_("_Gamma:"), 0.1, 5, 0.01, 2 } };
+    gamma_vals[0] = 1.0;
+    run_adjust(v, _("Gamma"), _("Above 1 lightens the midtones, below 1 darkens them."),
+               ps, 1, gamma_vals, fx_gamma, _("Gamma applied"));
+}
+
+static void
+act_saturation(Viewer *v)
+{
+    static const FxParam ps[] = { { N_("_Saturation:"), -100, 100, 1, 0 } };
+    sat_vals[0] = 0;
+    run_adjust(v, _("Saturation"), _("-100 leaves the image in gray."), ps, 1, sat_vals,
+               fx_sat, _("Saturation applied"));
+}
+
+static void
+act_levels(Viewer *v)
+{
+    static const FxParam ps[] = {
+        { N_("_Black point:"), 0, 254, 1, 0 },
+        { N_("_White point:"), 1, 255, 1, 0 },
+        { N_("_Gamma:"), 0.1, 5, 0.01, 2 },
+    };
+    int lo, hi;
+    op_auto_level_limits(v->pix, &lo, &hi);     /* arranca con lo automático */
+    levels_vals[0] = lo;
+    levels_vals[1] = hi;
+    levels_vals[2] = 1.0;
+    run_adjust(v, _("Levels"),
+               _("Stretches the tones: the black point becomes black and the white point "
+                 "white. It starts with the automatic values."),
+               ps, 3, levels_vals, fx_levels, _("Levels applied"));
+}
 
 static void
 act_sharpen(Viewer *v)
 {
     busy(v, TRUE);
-    apply(v, op_unsharp(v->pix, 0.6, 1.0, 2), FALSE, _("Sharpened  (Ctrl+Alt+S to adjust)"));
+    /* enfoque suave y típico, para mejorar un poco; se puede repetir */
+    apply(v, op_unsharp(v->pix, 0.5, 0.8, 2), FALSE, _("Sharpened  (Ctrl+Alt+S to adjust)"));
     busy(v, FALSE);
 }
 
@@ -2119,7 +2199,7 @@ build_menubar(Viewer *v)
 {
     static const struct { const char *title; const char **ids; } menus[] = {
         { N_("_File"), menu_file }, { N_("_Edit"), menu_edit }, { N_("_Image"), menu_image },
-        { N_("_View"), menu_view }, { N_("_Help"), menu_help },
+        { N_("A_djust"), menu_adjust }, { N_("_View"), menu_view }, { N_("_Help"), menu_help },
     };
     GtkWidget *bar = gtk_menu_bar_new();
     guint      k;
