@@ -942,3 +942,75 @@ msgstr ""
 #: src/viewer.c
 msgid "Save the changes to this image"
 msgstr ""
+
+#: src/viewer.c
+msgid "A_djust"
+msgstr ""
+
+#: src/viewer.c
+msgid "Brightness and C_ontrast…"
+msgstr ""
+
+#: src/viewer.c
+msgid "_Gamma…"
+msgstr ""
+
+#: src/viewer.c
+msgid "_Saturation…"
+msgstr ""
+
+#: src/viewer.c
+msgid "Le_vels (Stretch)…"
+msgstr ""
+
+#: src/viewer.c
+msgid "Brightness and Contrast"
+msgstr ""
+
+#: src/viewer.c
+msgid "Brightness and contrast applied"
+msgstr ""
+
+#: src/viewer.c
+msgid "Gamma"
+msgstr ""
+
+#: src/viewer.c
+msgid "Above 1 lightens the midtones, below 1 darkens them."
+msgstr ""
+
+#: src/viewer.c
+msgid "Gamma applied"
+msgstr ""
+
+#: src/viewer.c
+msgid "Saturation"
+msgstr ""
+
+#: src/viewer.c
+msgid "-100 leaves the image in gray."
+msgstr ""
+
+#: src/viewer.c
+msgid "Saturation applied"
+msgstr ""
+
+#: src/viewer.c
+msgid "_Black point:"
+msgstr ""
+
+#: src/viewer.c
+msgid "_White point:"
+msgstr ""
+
+#: src/viewer.c
+msgid "Levels"
+msgstr ""
+
+#: src/viewer.c
+msgid "Stretches the tones: the black point becomes black and the white point white. It starts with the automatic values."
+msgstr ""
+
+#: src/viewer.c
+msgid "Levels applied"
+msgstr ""

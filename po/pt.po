@@ -728,3 +728,75 @@ msgstr "Salvar _tudo"
 #: src/viewer.c
 msgid "Save the changes to this image"
 msgstr "Salvar as alterações desta imagem"
+
+#: src/viewer.c
+msgid "A_djust"
+msgstr "A_justes"
+
+#: src/viewer.c
+msgid "Brightness and C_ontrast…"
+msgstr "Brilho e c_ontraste…"
+
+#: src/viewer.c
+msgid "_Gamma…"
+msgstr "_Gama…"
+
+#: src/viewer.c
+msgid "_Saturation…"
+msgstr "Satu_ração…"
+
+#: src/viewer.c
+msgid "Le_vels (Stretch)…"
+msgstr "Ní_veis (esticar)…"
+
+#: src/viewer.c
+msgid "Brightness and Contrast"
+msgstr "Brilho e contraste"
+
+#: src/viewer.c
+msgid "Brightness and contrast applied"
+msgstr "Brilho e contraste aplicados"
+
+#: src/viewer.c
+msgid "Gamma"
+msgstr "Gama"
+
+#: src/viewer.c
+msgid "Above 1 lightens the midtones, below 1 darkens them."
+msgstr "Acima de 1 clareia os meios-tons; abaixo de 1 os escurece."
+
+#: src/viewer.c
+msgid "Gamma applied"
+msgstr "Gama aplicada"
+
+#: src/viewer.c
+msgid "Saturation"
+msgstr "Saturação"
+
+#: src/viewer.c
+msgid "-100 leaves the image in gray."
+msgstr "-100 deixa a imagem em cinza."
+
+#: src/viewer.c
+msgid "Saturation applied"
+msgstr "Saturação aplicada"
+
+#: src/viewer.c
+msgid "_Black point:"
+msgstr "Ponto _preto:"
+
+#: src/viewer.c
+msgid "_White point:"
+msgstr "Ponto _branco:"
+
+#: src/viewer.c
+msgid "Levels"
+msgstr "Níveis"
+
+#: src/viewer.c
+msgid "Stretches the tones: the black point becomes black and the white point white. It starts with the automatic values."
+msgstr "Estica os tons: o ponto preto vira preto e o ponto branco vira branco. Começa com os valores automáticos."
+
+#: src/viewer.c
+msgid "Levels applied"
+msgstr "Níveis aplicados"

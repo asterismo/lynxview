@@ -164,6 +164,8 @@ GdkPixbuf *op_crop(GdkPixbuf *p, int x, int y, int w, int h);
 GdkPixbuf *op_resize(GdkPixbuf *p, int w, int h, GdkInterpType interp);
 GdkPixbuf *op_auto_color(GdkPixbuf *p);
 GdkPixbuf *op_auto_levels(GdkPixbuf *p);
+void       op_auto_level_limits(GdkPixbuf *p, int *lo, int *hi);
+GdkPixbuf *op_levels(GdkPixbuf *p, int black, int white, double gamma);
 GdkPixbuf *op_grayscale(GdkPixbuf *p);
 GdkPixbuf *op_negative(GdkPixbuf *p);
 GdkPixbuf *op_auto_white_balance(GdkPixbuf *p);

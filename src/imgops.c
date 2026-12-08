@@ -129,6 +129,49 @@ op_auto_color(GdkPixbuf *p)
     return apply_luts(p, lut);
 }
 
+/* Puntos negro y blanco que usarían los niveles automáticos */
+void
+op_auto_level_limits(GdkPixbuf *p, int *lo, int *hi)
+{
+    guint        hist[256];
+    int          w = gdk_pixbuf_get_width(p), h = gdk_pixbuf_get_height(p);
+    int          n = gdk_pixbuf_get_n_channels(p), rs = gdk_pixbuf_get_rowstride(p);
+    const guchar *px = gdk_pixbuf_get_pixels(p);
+    int          x, y;
+
+    memset(hist, 0, sizeof hist);
+    for (y = 0; y < h; y++) {
+        const guchar *q = px + (gsize)y * rs;
+        for (x = 0; x < w; x++, q += n) {
+            hist[MIN(q[0], MIN(q[1], q[2]))]++;
+            hist[MAX(q[0], MAX(q[1], q[2]))]++;
+        }
+    }
+    channel_limits(hist, (guint64)w * h * 2, lo, hi);
+}
+
+/* Niveles a mano: lleva black a 0 y white a 255 (estira el histograma) y
+ * aplica la gamma a los tonos medios; la misma curva en los tres canales */
+GdkPixbuf *
+op_levels(GdkPixbuf *p, int black, int white, double gamma)
+{
+    guchar lut[3][256];
+    int    i;
+
+    black = CLAMP(black, 0, 254);
+    white = CLAMP(white, black + 1, 255);
+    if (gamma < 0.05)
+        gamma = 0.05;
+    for (i = 0; i < 256; i++) {
+        double t = (double)(i - black) / (white - black);
+        t = CLAMP(t, 0.0, 1.0);
+        lut[0][i] = (guchar)(pow(t, 1.0 / gamma) * 255.0 + 0.5);
+    }
+    memcpy(lut[1], lut[0], 256);
+    memcpy(lut[2], lut[0], 256);
+    return apply_luts(p, lut);
+}
+
 /* Niveles automáticos: la misma curva en los tres canales, a partir del
  * brillo; mejora el contraste sin cambiar los colores. */
 GdkPixbuf *
