@@ -596,9 +596,6 @@ msgstr "Waagrecht verschieben"
 msgid "Shift+wheel"
 msgstr "Umschalt+Mausrad"
 
-msgid "Fullscreen"
-msgstr "Vollbild"
-
 msgid "Double click"
 msgstr "Doppelklick"
 
@@ -666,3 +663,7 @@ msgstr "Vergrößertes Bild verschieben"
 #: src/viewer.c
 msgid "Ctrl+arrows"
 msgstr "Strg+Pfeiltasten"
+
+#: src/viewer.c
+msgid "Fit to the window"
+msgstr "An Fenster anpassen"

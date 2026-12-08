@@ -1407,6 +1407,12 @@ act_zoom_fit(Viewer *v)
 }
 
 void
+viewer_zoom_fit(Viewer *v)
+{
+    act_zoom_fit(v);
+}
+
+void
 viewer_toggle_fullscreen(Viewer *v)
 {
     v->fullscreen = !v->fullscreen;
@@ -1511,7 +1517,7 @@ viewer_shortcut_rows(void)
         { N_("Scroll the image"), N_("Drag with the middle or right button") },
         { N_("Zoom in or out where the pointer is"), N_("Mouse wheel") },
         { N_("Scroll horizontally"), N_("Shift+wheel") },
-        { N_("Fullscreen"), N_("Double click") },
+        { N_("Fit to the window"), N_("Double click") },
         { N_("Menu with the most used actions"), N_("Right click") },
     };
     GArray *rows = g_array_new(FALSE, FALSE, sizeof(ShortcutRow));

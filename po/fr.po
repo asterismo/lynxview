@@ -596,9 +596,6 @@ msgstr "Défiler horizontalement"
 msgid "Shift+wheel"
 msgstr "Maj+molette"
 
-msgid "Fullscreen"
-msgstr "Plein écran"
-
 msgid "Double click"
 msgstr "Double-clic"
 
@@ -666,3 +663,7 @@ msgstr "Faire défiler l'image agrandie"
 #: src/viewer.c
 msgid "Ctrl+arrows"
 msgstr "Ctrl+flèches"
+
+#: src/viewer.c
+msgid "Fit to the window"
+msgstr "Adapter à la fenêtre"

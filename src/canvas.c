@@ -726,7 +726,7 @@ on_press(GtkWidget *w, GdkEventButton *ev, Viewer *v)
     if (ev->type == GDK_2BUTTON_PRESS) {
         if (ev->button == 1 && !inside_sel(v, ev->x, ev->y)) {
             v->drag = DRAG_NONE;
-            viewer_toggle_fullscreen(v);
+            viewer_zoom_fit(v);
         }
         return TRUE;
     }

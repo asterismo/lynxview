@@ -798,10 +798,6 @@ msgid "Shift+wheel"
 msgstr ""
 
 #: src/viewer.c:1476
-msgid "Fullscreen"
-msgstr ""
-
-#: src/viewer.c:1476
 msgid "Double click"
 msgstr ""
 
@@ -880,4 +876,8 @@ msgstr ""
 
 #: src/viewer.c
 msgid "Ctrl+arrows"
+msgstr ""
+
+#: src/viewer.c
+msgid "Fit to the window"
 msgstr ""

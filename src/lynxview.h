@@ -230,6 +230,7 @@ void     viewer_update_selection(Viewer *v);
 void     viewer_message(Viewer *v, const char *fmt, ...) G_GNUC_PRINTF(2, 3);
 void     viewer_popup(Viewer *v, GdkEventButton *ev);
 void     viewer_toggle_fullscreen(Viewer *v);
+void     viewer_zoom_fit(Viewer *v);
 void     viewer_redraw_all(void);
 gboolean viewer_is_modified(Viewer *v);
 gboolean viewer_save(Viewer *v);   /* TRUE si quedó guardada */

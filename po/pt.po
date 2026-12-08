@@ -596,9 +596,6 @@ msgstr "Rolar na horizontal"
 msgid "Shift+wheel"
 msgstr "Shift+roda"
 
-msgid "Fullscreen"
-msgstr "Tela cheia"
-
 msgid "Double click"
 msgstr "Clique duplo"
 
@@ -666,3 +663,7 @@ msgstr "Rolar a imagem ampliada"
 #: src/viewer.c
 msgid "Ctrl+arrows"
 msgstr "Ctrl+setas"
+
+#: src/viewer.c
+msgid "Fit to the window"
+msgstr "Ajustar à janela"

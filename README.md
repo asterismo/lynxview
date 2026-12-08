@@ -46,12 +46,12 @@ igual.
 - Al abrir, la ventana toma el tamaño de la imagen (hasta el 92 % de la
   pantalla) y las imágenes grandes se ajustan sin ampliar las chicas.
 - **Zoom** con la rueda (centrado en el puntero), con `+`/`-`, `1` para
-  100 % y `F` para ajustar. Desde 200 % se ven los píxeles tal cual, sin
+  100 % y `F` o doble clic para ajustar a la ventana. Desde 200 % se ven los píxeles tal cual, sin
   suavizar: sirve para revisar el enfoque.
 - La barra de estado muestra nombre y posición en la carpeta (3/120),
   tamaño, formato, peso, zoom, la selección, y **coordenadas y valor RGB
   del píxel bajo el puntero**.
-- **Pantalla completa** con Enter, F11 o doble clic.
+- **Pantalla completa** con Enter o F11.
 - Transparencias sobre damero.
 - Imagen anterior y siguiente de la carpeta con **↑ y ↓** (también con
   Espacio y Retroceso, y con ← y → si la imagen entra en la ventana).
@@ -271,7 +271,8 @@ y los `.po`.
 | `Esc` | Quitar selección, salir de pantalla completa o cerrar | `Ctrl+Q` | Salir |
 
 Con el mouse: la rueda acerca y aleja (centrado en el puntero) y
-`Mayús`+rueda desplaza a los lados; arrastrar con el botón del medio o el
+`Mayús`+rueda desplaza a los lados; doble clic ajusta la imagen a la
+ventana; arrastrar con el botón del medio o el
 derecho mueve la imagen ampliada; clic derecho sin mover abre un menú con lo más usado.
 
 ## Preferencias

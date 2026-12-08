@@ -596,9 +596,6 @@ msgstr "Desplazar en horizontal"
 msgid "Shift+wheel"
 msgstr "Mayús+rueda"
 
-msgid "Fullscreen"
-msgstr "Pantalla completa"
-
 msgid "Double click"
 msgstr "Doble clic"
 
@@ -666,3 +663,7 @@ msgstr "Desplazar la imagen ampliada"
 #: src/viewer.c
 msgid "Ctrl+arrows"
 msgstr "Ctrl+flechas"
+
+#: src/viewer.c
+msgid "Fit to the window"
+msgstr "Ajustar a la ventana"

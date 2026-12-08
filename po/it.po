@@ -596,9 +596,6 @@ msgstr "Scorrere in orizzontale"
 msgid "Shift+wheel"
 msgstr "Maiusc+rotella"
 
-msgid "Fullscreen"
-msgstr "Schermo intero"
-
 msgid "Double click"
 msgstr "Doppio clic"
 
@@ -666,3 +663,7 @@ msgstr "Scorrere l'immagine ingrandita"
 #: src/viewer.c
 msgid "Ctrl+arrows"
 msgstr "Ctrl+frecce"
+
+#: src/viewer.c
+msgid "Fit to the window"
+msgstr "Adatta alla finestra"
