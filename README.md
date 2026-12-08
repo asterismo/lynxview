@@ -33,14 +33,16 @@ una barra lateral opcional (F9).
   del píxel bajo el puntero**.
 - **Pantalla completa** con Enter, F11 o doble clic.
 - Transparencias sobre damero.
-- Imagen anterior y siguiente de la carpeta con Espacio y Retroceso
-  (también con las flechas y Re Pág/Av Pág). La siguiente se **precarga en
-  un hilo**, así el salto es instantáneo.
+- Imagen anterior y siguiente de la carpeta con **↑ y ↓** (también con
+  Espacio y Retroceso, y con ← y → si la imagen entra en la ventana).
+  **Re Pág y Av Pág saltan de a 10** y se detienen en la primera o la
+  última. La siguiente se **precarga en un hilo**, así el salto es
+  instantáneo. Con la imagen ampliada, `Ctrl+flechas` la desplazan.
 
 **Barra lateral (F9, apagada por defecto)**
 - Lista compacta con todas las imágenes de la carpeta: nombre y fecha en
   una línea (hoy muestra la hora, este año el día y el mes). Clic en una
-  fila para abrirla; con la barra a la vista, ↑ y ↓ recorren la lista.
+  fila para abrirla; ↑ y ↓ recorren la lista, Re Pág y Av Pág de a 10.
 - Ordenada por **las más recientes arriba**, o por nombre (`Mayús+O` o el
   desplegable de arriba). Anterior y siguiente siguen el mismo orden.
 - **Miniaturas opcionales** (`T`): cada fila pasa a mostrar la miniatura
@@ -231,7 +233,8 @@ y los `.po`.
 | `O`, `Ctrl+O` | Abrir | `L` / `R` | Rotar izquierda / derecha |
 | `Ctrl+S` | Guardar (sobrescribe) | `H` / `V` | Voltear horizontal / vertical |
 | `Ctrl+Mayús+S`, `S` | Guardar como | `Ctrl+Y` | Recortar a la selección |
-| `Espacio` / `Retroceso` | Siguiente / anterior | `Ctrl+R` | Cambiar tamaño |
+| `↓` / `↑`, `Espacio` / `Retroceso` | Siguiente / anterior | `Ctrl+R` | Cambiar tamaño |
+| `Av Pág` / `Re Pág` | 10 adelante / 10 atrás | `Ctrl+flechas` | Desplazar la imagen ampliada |
 | `Inicio` / `Fin` | Primera / última | `Mayús+U` | Corrección automática de color |
 | `+` / `-` | Acercar / alejar | `Mayús+L` | Niveles automáticos |
 | `1` | Tamaño real | `Ctrl+G` | Escala de grises |
@@ -247,14 +250,14 @@ y los `.po`.
 | `Mayús+O` | Orden: recientes / nombre | `Ctrl+P` | Preferencias |
 | `Esc` | Quitar selección, salir de pantalla completa o cerrar | `Ctrl+Q` | Salir |
 
-Con el mouse: arrastrar con el botón del medio o el derecho mueve la
-imagen ampliada; clic derecho sin mover abre un menú con lo más usado.
+Con el mouse: la rueda acerca y aleja (centrado en el puntero) y
+`Mayús`+rueda desplaza a los lados; arrastrar con el botón del medio o el
+derecho mueve la imagen ampliada; clic derecho sin mover abre un menú con lo más usado.
 
 ## Preferencias
 
 Las preferencias quedan en `~/.config/lynxview/lynxview.conf`: calidad JPEG
-(92 por defecto), color de fondo, qué hace la rueda del mouse (zoom o
-anterior/siguiente), si se amplían las imágenes chicas, si se pregunta
+(92 por defecto), color de fondo, si se amplían las imágenes chicas, si se pregunta
 antes de sobrescribir, la última proporción elegida, y la barra lateral
 (si está a la vista, su ancho, miniaturas y orden).
 

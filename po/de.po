@@ -129,15 +129,6 @@ msgstr "LynxView-Einstellungen"
 msgid "_JPEG quality when saving:"
 msgstr "_JPEG-Qualität beim Speichern:"
 
-msgid "Zoom in and out"
-msgstr "Vergrößern und verkleinern"
-
-msgid "Previous and next image"
-msgstr "Vorheriges und nächstes Bild"
-
-msgid "Mouse _wheel:"
-msgstr "_Mausrad:"
-
 msgid "_Background color:"
 msgstr "_Hintergrundfarbe:"
 
@@ -560,15 +551,6 @@ msgstr "Vorschaubilder aus"
 msgid "Thumbnails on"
 msgstr "Vorschaubilder an"
 
-msgid "Scroll the zoomed image / previous and next"
-msgstr "Vergrößertes Bild verschieben / vorheriges und nächstes"
-
-msgid "Arrows"
-msgstr "Pfeiltasten"
-
-msgid "Go through the list (with the sidebar shown)"
-msgstr "Durch die Liste gehen (bei sichtbarer Seitenleiste)"
-
 msgid "Move the selection 1 pixel at a time"
 msgstr "Auswahl pixelweise verschieben"
 
@@ -656,3 +638,31 @@ msgstr "Seitenverhältnis der Auswahl: das des Bildes, quadratisch, 4:3, 3:2, 16
 #: src/dialogs.c
 msgid "License: GNU GPL version 3 or later"
 msgstr "Lizenz: GNU GPL Version 3 oder neuer"
+
+#: src/viewer.c
+msgid "_Back 10 Images"
+msgstr "10 Bilder _zurück"
+
+#: src/viewer.c
+msgid "_Forward 10 Images"
+msgstr "10 Bilder _vor"
+
+#: src/viewer.c
+msgid "This is the first one in the folder"
+msgstr "Das ist das erste im Ordner"
+
+#: src/viewer.c
+msgid "This is the last one in the folder"
+msgstr "Das ist das letzte im Ordner"
+
+#: src/viewer.c
+msgid "Scroll the zoomed image sideways / previous and next"
+msgstr "Vergrößertes Bild seitlich verschieben / vorheriges und nächstes"
+
+#: src/viewer.c
+msgid "Scroll the zoomed image"
+msgstr "Vergrößertes Bild verschieben"
+
+#: src/viewer.c
+msgid "Ctrl+arrows"
+msgstr "Strg+Pfeiltasten"

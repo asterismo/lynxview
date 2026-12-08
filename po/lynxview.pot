@@ -173,18 +173,6 @@ msgstr ""
 msgid "_JPEG quality when saving:"
 msgstr ""
 
-#: src/dialogs.c:294
-msgid "Zoom in and out"
-msgstr ""
-
-#: src/dialogs.c:295
-msgid "Previous and next image"
-msgstr ""
-
-#: src/dialogs.c:297
-msgid "Mouse _wheel:"
-msgstr ""
-
 #: src/dialogs.c:302
 msgid "_Background color:"
 msgstr ""
@@ -749,18 +737,6 @@ msgstr ""
 msgid "Thumbnails on"
 msgstr ""
 
-#: src/viewer.c:1466
-msgid "Scroll the zoomed image / previous and next"
-msgstr ""
-
-#: src/viewer.c:1466
-msgid "Arrows"
-msgstr ""
-
-#: src/viewer.c:1467
-msgid "Go through the list (with the sidebar shown)"
-msgstr ""
-
 #: src/viewer.c:1468
 msgid "Move the selection 1 pixel at a time"
 msgstr ""
@@ -876,4 +852,32 @@ msgstr ""
 
 #: src/dialogs.c
 msgid "License: GNU GPL version 3 or later"
+msgstr ""
+
+#: src/viewer.c
+msgid "_Back 10 Images"
+msgstr ""
+
+#: src/viewer.c
+msgid "_Forward 10 Images"
+msgstr ""
+
+#: src/viewer.c
+msgid "This is the first one in the folder"
+msgstr ""
+
+#: src/viewer.c
+msgid "This is the last one in the folder"
+msgstr ""
+
+#: src/viewer.c
+msgid "Scroll the zoomed image sideways / previous and next"
+msgstr ""
+
+#: src/viewer.c
+msgid "Scroll the zoomed image"
+msgstr ""
+
+#: src/viewer.c
+msgid "Ctrl+arrows"
 msgstr ""

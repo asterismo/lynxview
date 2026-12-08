@@ -862,10 +862,6 @@ on_scroll(GtkWidget *w, GdkEventScroll *ev, Viewer *v)
     if (!v->pix)
         return TRUE;
     dir = (ev->direction == GDK_SCROLL_UP || ev->direction == GDK_SCROLL_LEFT) ? 1 : -1;
-    if (prefs.wheel == WHEEL_NAV && !(ev->state & GDK_CONTROL_MASK)) {
-        viewer_nav_wheel(v, -dir);
-        return TRUE;
-    }
     if (ev->state & GDK_SHIFT_MASK) {           /* Mayús+rueda: desplazar */
         canvas_scroll_by(v, -dir * 60, 0);
         return TRUE;

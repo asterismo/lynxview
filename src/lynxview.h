@@ -22,6 +22,7 @@
 
 #define LYNX_NAME    "LynxView"
 #define LYNX_VERSION "0.3.0"
+#define LYNX_PAGE_STEP 10      /* imágenes que salta Re Pág / Av Pág */
 #define LYNX_URL     "https://github.com/asterismo/lynxview"
 
 #define N_ACTIONS_MAX 64
@@ -34,7 +35,6 @@
 
 typedef enum { ZM_AUTO, ZM_FIT, ZM_MANUAL } ZoomMode;
 enum { DRAG_NONE, DRAG_NEW, DRAG_MOVE, DRAG_RESIZE, DRAG_PAN };
-enum { WHEEL_ZOOM, WHEEL_NAV };
 
 typedef struct {
     GdkPixbuf *pix;
@@ -111,7 +111,6 @@ typedef struct {
     int      jpeg_quality;
     gboolean confirm_overwrite;
     gboolean enlarge;     /* ampliar imágenes chicas al ajustar */
-    int      wheel;       /* WHEEL_ZOOM o WHEEL_NAV */
     GdkColor bg;
     gboolean ratio_on;
     int      ratio_idx;
@@ -231,7 +230,6 @@ void     viewer_update_selection(Viewer *v);
 void     viewer_message(Viewer *v, const char *fmt, ...) G_GNUC_PRINTF(2, 3);
 void     viewer_popup(Viewer *v, GdkEventButton *ev);
 void     viewer_toggle_fullscreen(Viewer *v);
-void     viewer_nav_wheel(Viewer *v, int dir);
 void     viewer_redraw_all(void);
 gboolean viewer_is_modified(Viewer *v);
 gboolean viewer_save(Viewer *v);   /* TRUE si quedó guardada */

@@ -67,6 +67,8 @@ static void act_zoom_fit(Viewer *v);
 static void act_fullscreen(Viewer *v);
 static void act_prev(Viewer *v);
 static void act_next(Viewer *v);
+static void act_prev10(Viewer *v);
+static void act_next10(Viewer *v);
 static void act_first(Viewer *v);
 static void act_last(Viewer *v);
 static void act_shortcuts(Viewer *v);
@@ -135,8 +137,10 @@ static const Action actions[] = {
     { "thumbs",     N_("_Thumbnails in the Sidebar"), NULL, GDK_KEY_t, 0, 0, 0, 0, 0, N_NONE, act_thumbs },
     { "sort_name",  N_("Sort by _Name (otherwise newest first)"), NULL, GDK_KEY_o, S, 0, 0, 0, 0, N_NONE, act_sort },
     { "fullscreen", N_("_Fullscreen"),       GTK_STOCK_FULLSCREEN, GDK_KEY_Return, 0, GDK_KEY_F11, 0, GDK_KEY_KP_Enter, 0, N_NONE, act_fullscreen },
-    { "prev",       N_("_Previous Image"),         GTK_STOCK_GO_BACK,  GDK_KEY_BackSpace, 0, GDK_KEY_Page_Up, 0, 0, 0, N_FILE, act_prev },
-    { "next",       N_("_Next Image"),        GTK_STOCK_GO_FORWARD, GDK_KEY_space, 0, GDK_KEY_Page_Down, 0, 0, 0, N_FILE, act_next },
+    { "prev",       N_("_Previous Image"),         GTK_STOCK_GO_BACK,  GDK_KEY_BackSpace, 0, GDK_KEY_Up, 0, 0, 0, N_FILE, act_prev },
+    { "next",       N_("_Next Image"),        GTK_STOCK_GO_FORWARD, GDK_KEY_space, 0, GDK_KEY_Down, 0, 0, 0, N_FILE, act_next },
+    { "prev10",     N_("_Back 10 Images"),      NULL, GDK_KEY_Page_Up, 0, GDK_KEY_KP_Page_Up, 0, 0, 0, N_FILE, act_prev10 },
+    { "next10",     N_("_Forward 10 Images"),   NULL, GDK_KEY_Page_Down, 0, GDK_KEY_KP_Page_Down, 0, 0, 0, N_FILE, act_next10 },
     { "first",      N_("Fi_rst in Folder"),   GTK_STOCK_GOTO_FIRST, GDK_KEY_Home, 0, 0, 0, 0, 0, N_FILE, act_first },
     { "last",       N_("La_st in Folder"),    GTK_STOCK_GOTO_LAST, GDK_KEY_End, 0, 0, 0, 0, 0, N_FILE, act_last },
 
@@ -155,7 +159,7 @@ static const char *menu_image[] = { "rot_l", "rot_r", "flip_h", "flip_v", "-", "
                                     "gray", "negative", NULL };
 static const char *menu_view[]  = { "zoom_in", "zoom_out", "zoom_100", "zoom_fit", "-",
                                     "fullscreen", "-", "sidebar", "thumbs", "sort_name", "-",
-                                    "prev", "next", "first", "last", NULL };
+                                    "prev", "next", "prev10", "next10", "first", "last", NULL };
 static const char *menu_help[]  = { "shortcuts", "about", NULL };
 static const char *menu_popup[] = { "crop", "copy", "deselect", "-", "rot_l", "rot_r", "-",
                                     "save", "save_as", "-", "zoom_fit", "zoom_100",
@@ -750,12 +754,46 @@ nav(Viewer *v, int which)
     }
 }
 
-void
-viewer_nav_wheel(Viewer *v, int dir)
+/* salto de varias imágenes (Re Pág / Av Pág): sin dar la vuelta, se
+ * detiene en la primera o la última */
+static void
+nav_jump(Viewer *v, int n)
 {
-    nav(v, dir > 0 ? 1 : -1);
+    gboolean found;
+    int      pos, target, step, tries;
+    char    *p;
+
+    if (!v->path || !v->dir)
+        return;
+    dir_ensure(v);
+    if (v->nfiles == 0)
+        return;
+    pos = position_of(v, &found);
+    if (!found && n > 0)
+        pos--;                      /* el archivo ya no está: pos es el siguiente */
+    target = CLAMP(pos + n, 0, v->nfiles - 1);
+    if (found && target == pos) {
+        viewer_message(v, "%s", n > 0 ? _("This is the last one in the folder")
+                                      : _("This is the first one in the folder"));
+        return;
+    }
+    if (!dialog_ask_save(v))
+        return;
+    step = n > 0 ? 1 : -1;
+    v->nav_dir = step;
+    for (tries = 0; tries < v->nfiles && target >= 0 && target < v->nfiles; tries++) {
+        gboolean ok;
+        p = g_build_filename(v->dir, v->files[target].name, NULL);
+        ok = open_file(v, p, TRUE);
+        g_free(p);
+        if (ok)
+            break;
+        target += step;
+    }
 }
 
+static void act_prev10(Viewer *v) { nav_jump(v, -LYNX_PAGE_STEP); }
+static void act_next10(Viewer *v) { nav_jump(v, LYNX_PAGE_STEP); }
 static void act_prev(Viewer *v)  { nav(v, -1); }
 static void act_next(Viewer *v)  { nav(v, 1); }
 static void act_first(Viewer *v) { nav(v, -2); }
@@ -1463,8 +1501,8 @@ GArray *
 viewer_shortcut_rows(void)
 {
     static const char *extra[][2] = {
-        { N_("Scroll the zoomed image / previous and next"), N_("Arrows") },
-        { N_("Go through the list (with the sidebar shown)"), "↑  ↓" },
+        { N_("Scroll the zoomed image sideways / previous and next"), "←  →" },
+        { N_("Scroll the zoomed image"), N_("Ctrl+arrows") },
         { N_("Move the selection 1 pixel at a time"), N_("Shift+arrows") },
         { N_("Move the selection 10 pixels at a time"), N_("Ctrl+Shift+arrows") },
         { N_("Deselect · leave fullscreen · close"), "Esc" },
@@ -1567,15 +1605,19 @@ on_key(GtkWidget *w, GdkEventKey *ev, Viewer *v)
             canvas_nudge_selection(v, dx * step, dy * step);
             return TRUE;
         }
-        if (dx && canvas_overflows(v, TRUE)) {
+        if (dy && st == 0) {
+            /* arriba y abajo recorren la carpeta (y la lista lateral) */
+            run_action(v, action_index(dy > 0 ? "next" : "prev"));
+        } else if (st & GDK_CONTROL_MASK) {
+            /* Ctrl+flechas: mover la imagen ampliada */
+            if (dx && canvas_overflows(v, TRUE))
+                canvas_scroll_by(v, dx * 60, 0);
+            else if (dy && canvas_overflows(v, FALSE))
+                canvas_scroll_by(v, 0, dy * 60);
+        } else if (dx && canvas_overflows(v, TRUE)) {
             canvas_scroll_by(v, dx * 60, 0);
-        } else if (dy && canvas_overflows(v, FALSE)) {
-            canvas_scroll_by(v, 0, dy * 60);
         } else if (dx && st == 0) {
             run_action(v, action_index(dx > 0 ? "next" : "prev"));
-        } else if (dy && st == 0 && prefs.side_shown && !v->fullscreen) {
-            /* con la lista a la vista, arriba y abajo recorren la lista */
-            run_action(v, action_index(dy > 0 ? "next" : "prev"));
         }
         return TRUE;
     }

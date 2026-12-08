@@ -129,15 +129,6 @@ msgstr "Preferencias de LynxView"
 msgid "_JPEG quality when saving:"
 msgstr "Calidad al guardar _JPEG:"
 
-msgid "Zoom in and out"
-msgstr "Acercar y alejar"
-
-msgid "Previous and next image"
-msgstr "Imagen anterior y siguiente"
-
-msgid "Mouse _wheel:"
-msgstr "_Rueda del mouse:"
-
 msgid "_Background color:"
 msgstr "Color de _fondo:"
 
@@ -560,15 +551,6 @@ msgstr "Miniaturas desactivadas"
 msgid "Thumbnails on"
 msgstr "Miniaturas activadas"
 
-msgid "Scroll the zoomed image / previous and next"
-msgstr "Desplazar la imagen ampliada / anterior y siguiente"
-
-msgid "Arrows"
-msgstr "Flechas"
-
-msgid "Go through the list (with the sidebar shown)"
-msgstr "Recorrer la lista (con la barra lateral a la vista)"
-
 msgid "Move the selection 1 pixel at a time"
 msgstr "Mover la selección de a 1 píxel"
 
@@ -656,3 +638,31 @@ msgstr "Proporción de la selección: la de la propia imagen, cuadrada, 4:3, 3:2
 #: src/dialogs.c
 msgid "License: GNU GPL version 3 or later"
 msgstr "Licencia: GNU GPL versión 3 o posterior"
+
+#: src/viewer.c
+msgid "_Back 10 Images"
+msgstr "_Retroceder 10 imágenes"
+
+#: src/viewer.c
+msgid "_Forward 10 Images"
+msgstr "A_vanzar 10 imágenes"
+
+#: src/viewer.c
+msgid "This is the first one in the folder"
+msgstr "Es la primera de la carpeta"
+
+#: src/viewer.c
+msgid "This is the last one in the folder"
+msgstr "Es la última de la carpeta"
+
+#: src/viewer.c
+msgid "Scroll the zoomed image sideways / previous and next"
+msgstr "Desplazar la imagen ampliada a los lados / anterior y siguiente"
+
+#: src/viewer.c
+msgid "Scroll the zoomed image"
+msgstr "Desplazar la imagen ampliada"
+
+#: src/viewer.c
+msgid "Ctrl+arrows"
+msgstr "Ctrl+flechas"

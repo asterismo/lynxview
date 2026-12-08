@@ -273,13 +273,13 @@ dialog_info(Viewer *v)
 void
 dialog_prefs(Viewer *v)
 {
-    GtkWidget *d, *t, *q, *conf, *enl, *wheel, *bg, *l;
+    GtkWidget *d, *t, *q, *conf, *enl, *bg, *l;
 
     d = gtk_dialog_new_with_buttons(_("LynxView Preferences"), GTK_WINDOW(v->win),
                                     GTK_DIALOG_MODAL, GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
                                     GTK_STOCK_OK, GTK_RESPONSE_OK, NULL);
     gtk_dialog_set_default_response(GTK_DIALOG(d), GTK_RESPONSE_OK);
-    t = gtk_table_new(5, 2, FALSE);
+    t = gtk_table_new(4, 2, FALSE);
     gtk_table_set_row_spacings(GTK_TABLE(t), 8);
     gtk_table_set_col_spacings(GTK_TABLE(t), 12);
     gtk_container_set_border_width(GTK_CONTAINER(t), 12);
@@ -290,31 +290,22 @@ dialog_prefs(Viewer *v)
     gtk_label_set_mnemonic_widget(GTK_LABEL(l), q);
     gtk_table_attach(GTK_TABLE(t), q, 1, 2, 0, 1, GTK_FILL, 0, 0, 0);
 
-    wheel = gtk_combo_box_new_text();
-    gtk_combo_box_append_text(GTK_COMBO_BOX(wheel), _("Zoom in and out"));
-    gtk_combo_box_append_text(GTK_COMBO_BOX(wheel), _("Previous and next image"));
-    gtk_combo_box_set_active(GTK_COMBO_BOX(wheel), prefs.wheel);
-    l = row_label(t, _("Mouse _wheel:"), 1);
-    gtk_label_set_mnemonic_widget(GTK_LABEL(l), wheel);
-    gtk_table_attach(GTK_TABLE(t), wheel, 1, 2, 1, 2, GTK_FILL, 0, 0, 0);
-
     bg = gtk_color_button_new_with_color(&prefs.bg);
-    l = row_label(t, _("_Background color:"), 2);
+    l = row_label(t, _("_Background color:"), 1);
     gtk_label_set_mnemonic_widget(GTK_LABEL(l), bg);
-    gtk_table_attach(GTK_TABLE(t), bg, 1, 2, 2, 3, GTK_FILL, 0, 0, 0);
+    gtk_table_attach(GTK_TABLE(t), bg, 1, 2, 1, 2, GTK_FILL, 0, 0, 0);
 
     enl = gtk_check_button_new_with_mnemonic(_("_Enlarge small images to fill the window"));
     gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(enl), prefs.enlarge);
-    gtk_table_attach(GTK_TABLE(t), enl, 0, 2, 3, 4, GTK_FILL, 0, 0, 0);
+    gtk_table_attach(GTK_TABLE(t), enl, 0, 2, 2, 3, GTK_FILL, 0, 0, 0);
     conf = gtk_check_button_new_with_mnemonic(_("_Ask before overwriting with Save (Ctrl+S)"));
     gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(conf), prefs.confirm_overwrite);
-    gtk_table_attach(GTK_TABLE(t), conf, 0, 2, 4, 5, GTK_FILL, 0, 0, 0);
+    gtk_table_attach(GTK_TABLE(t), conf, 0, 2, 3, 4, GTK_FILL, 0, 0, 0);
 
     gtk_box_pack_start(GTK_BOX(gtk_dialog_get_content_area(GTK_DIALOG(d))), t, TRUE, TRUE, 0);
     gtk_widget_show_all(d);
     if (gtk_dialog_run(GTK_DIALOG(d)) == GTK_RESPONSE_OK) {
         prefs.jpeg_quality = gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(q));
-        prefs.wheel = gtk_combo_box_get_active(GTK_COMBO_BOX(wheel)) == 1 ? WHEEL_NAV : WHEEL_ZOOM;
         gtk_color_button_get_color(GTK_COLOR_BUTTON(bg), &prefs.bg);
         prefs.enlarge = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(enl));
         prefs.confirm_overwrite = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(conf));

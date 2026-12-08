@@ -46,7 +46,6 @@ prefs_load(void)
     prefs.jpeg_quality      = 92;
     prefs.confirm_overwrite = FALSE;
     prefs.enlarge           = FALSE;
-    prefs.wheel             = WHEEL_ZOOM;
     prefs.ratio_on          = FALSE;
     prefs.ratio_idx         = 0;
     prefs.side_shown        = FALSE;
@@ -59,7 +58,6 @@ prefs_load(void)
         prefs.jpeg_quality      = CLAMP(get_int(kf, "jpeg_quality", 92), 1, 100);
         prefs.confirm_overwrite = get_int(kf, "confirm_overwrite", 0) != 0;
         prefs.enlarge           = get_int(kf, "enlarge_small", 0) != 0;
-        prefs.wheel             = get_int(kf, "wheel", WHEEL_ZOOM) == WHEEL_NAV ? WHEEL_NAV : WHEEL_ZOOM;
         prefs.ratio_on          = get_int(kf, "ratio_fixed", 0) != 0;
         prefs.ratio_idx         = CLAMP(get_int(kf, "ratio", 0), 0, lynx_n_ratios - 1);
         prefs.side_shown        = get_int(kf, "sidebar", 0) != 0;
@@ -88,7 +86,6 @@ prefs_save(void)
     g_key_file_set_integer(kf, "lynxview", "jpeg_quality", prefs.jpeg_quality);
     g_key_file_set_integer(kf, "lynxview", "confirm_overwrite", prefs.confirm_overwrite);
     g_key_file_set_integer(kf, "lynxview", "enlarge_small", prefs.enlarge);
-    g_key_file_set_integer(kf, "lynxview", "wheel", prefs.wheel);
     g_key_file_set_integer(kf, "lynxview", "ratio_fixed", prefs.ratio_on);
     g_key_file_set_integer(kf, "lynxview", "ratio", prefs.ratio_idx);
     g_key_file_set_integer(kf, "lynxview", "sidebar", prefs.side_shown);
