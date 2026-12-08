@@ -33,11 +33,11 @@ msgstr ""
 
 #: src/tbstyle.c:225 src/viewer.c:154
 msgid "_Compact Toolbar"
-msgstr ""
+msgstr "Barra de ferramentas _compacta"
 
 #: src/tbstyle.c:229
 msgid "Only small icons in the toolbar, without the names"
-msgstr ""
+msgstr "Só ícones pequenos na barra, sem os nomes"
 
 #: src/viewer.c:104
 msgid "_Open…"
@@ -264,50 +264,44 @@ msgid "_About LynxView"
 msgstr "_Sobre o LynxView"
 
 #: src/viewer.c:195
-#, fuzzy
 msgid "Open"
-msgstr "_Abrir…"
+msgstr "Abrir"
 
 #: src/viewer.c:195
-#, fuzzy
 msgid "Save"
-msgstr "Salva: %s"
+msgstr "Salvar"
 
 #: src/viewer.c:195
-#, fuzzy
 msgid "Previous"
-msgstr "Imagem a_nterior"
+msgstr "Anterior"
 
 #: src/viewer.c:196
 msgid "Next"
-msgstr ""
+msgstr "Próxima"
 
 #: src/viewer.c:196
 msgid "Fit"
-msgstr ""
+msgstr "Ajustar"
 
 #: src/viewer.c:196
-#, fuzzy
 msgid "Full Screen"
-msgstr "_Tela cheia"
+msgstr "Tela cheia"
 
 #: src/viewer.c:197
 msgid "Crop"
-msgstr ""
+msgstr "Recortar"
 
 #: src/viewer.c:197
-#, fuzzy
 msgid "Brightness"
-msgstr "_Brilho:"
+msgstr "Brilho"
 
 #: src/viewer.c:197
-#, fuzzy
 msgid "Undo"
-msgstr "_Desfazer"
+msgstr "Desfazer"
 
 #: src/viewer.c:198
 msgid "Info"
-msgstr ""
+msgstr "Info"
 
 #: src/viewer.c:282
 msgid "Pasted from the clipboard"
@@ -622,11 +616,11 @@ msgstr "Níveis"
 
 #: src/viewer.c:1780
 msgid ""
-"Stretches the tones: the black point becomes black and the white point "
-"white. It starts with the automatic values."
+"Stretches the tones: the black point becomes black and the white point white."
+" It starts with the automatic values."
 msgstr ""
-"Estica os tons: o ponto preto vira preto e o ponto branco vira branco. "
-"Começa com os valores automáticos."
+"Estica os tons: o ponto preto vira preto e o ponto branco vira branco. Começa"
+" com os valores automáticos."
 
 #: src/viewer.c:1782
 msgid "Levels applied"

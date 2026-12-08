@@ -28,17 +28,16 @@ msgstr ""
 "Aufruf: %s [BILD ...]\n"
 "\n"
 "Öffnet jedes Bild in einem eigenen Fenster.\n"
-"Ohne Argumente öffnet sich ein leeres Fenster (O zum Öffnen, oder ein Bild "
-"hineinziehen).\n"
+"Ohne Argumente öffnet sich ein leeres Fenster (O zum Öffnen, oder ein Bild hineinziehen).\n"
 "F1 im Programm zeigt alle Tastenkürzel.\n"
 
 #: src/tbstyle.c:225 src/viewer.c:154
 msgid "_Compact Toolbar"
-msgstr ""
+msgstr "_Kompakte Werkzeugleiste"
 
 #: src/tbstyle.c:229
 msgid "Only small icons in the toolbar, without the names"
-msgstr ""
+msgstr "Nur kleine Symbole in der Leiste, ohne Namen"
 
 #: src/viewer.c:104
 msgid "_Open…"
@@ -265,50 +264,44 @@ msgid "_About LynxView"
 msgstr "_Über LynxView"
 
 #: src/viewer.c:195
-#, fuzzy
 msgid "Open"
-msgstr "Ö_ffnen…"
+msgstr "Öffnen"
 
 #: src/viewer.c:195
-#, fuzzy
 msgid "Save"
-msgstr "Gespeichert: %s"
+msgstr "Speichern"
 
 #: src/viewer.c:195
-#, fuzzy
 msgid "Previous"
-msgstr "_Vorheriges Bild"
+msgstr "Zurück"
 
 #: src/viewer.c:196
 msgid "Next"
-msgstr ""
+msgstr "Weiter"
 
 #: src/viewer.c:196
 msgid "Fit"
-msgstr ""
+msgstr "Einpassen"
 
 #: src/viewer.c:196
-#, fuzzy
 msgid "Full Screen"
-msgstr "_Vollbild"
+msgstr "Vollbild"
 
 #: src/viewer.c:197
 msgid "Crop"
-msgstr ""
+msgstr "Zuschneiden"
 
 #: src/viewer.c:197
-#, fuzzy
 msgid "Brightness"
-msgstr "_Helligkeit:"
+msgstr "Helligkeit"
 
 #: src/viewer.c:197
-#, fuzzy
 msgid "Undo"
-msgstr "_Rückgängig"
+msgstr "Rückgängig"
 
 #: src/viewer.c:198
 msgid "Info"
-msgstr ""
+msgstr "Info"
 
 #: src/viewer.c:282
 msgid "Pasted from the clipboard"
@@ -428,8 +421,8 @@ msgstr "Die Originaldatei wird durch das geänderte Bild ersetzt."
 #, c-format
 msgid "%s: that format cannot be written (open it and use Save As)\n"
 msgstr ""
-"%s: dieses Format kann nicht geschrieben werden (öffnen und „Speichern "
-"unter“ verwenden)\n"
+"%s: dieses Format kann nicht geschrieben werden (öffnen und „Speichern unter“"
+" verwenden)\n"
 
 #: src/viewer.c:1205
 msgid "Some images could not be saved"
@@ -625,8 +618,8 @@ msgstr "Tonwerte"
 
 #: src/viewer.c:1780
 msgid ""
-"Stretches the tones: the black point becomes black and the white point "
-"white. It starts with the automatic values."
+"Stretches the tones: the black point becomes black and the white point white."
+" It starts with the automatic values."
 msgstr ""
 "Streckt die Tonwerte: Der Schwarzpunkt wird schwarz, der Weißpunkt weiß. "
 "Beginnt mit den automatischen Werten."

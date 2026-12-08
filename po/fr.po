@@ -28,17 +28,16 @@ msgstr ""
 "Usage : %s [IMAGE ...]\n"
 "\n"
 "Ouvre chaque image dans sa propre fenêtre.\n"
-"Sans argument, ouvre une fenêtre vide (O pour ouvrir, ou glissez une "
-"image).\n"
+"Sans argument, ouvre une fenêtre vide (O pour ouvrir, ou glissez une image).\n"
 "F1 dans le programme affiche tous les raccourcis clavier.\n"
 
 #: src/tbstyle.c:225 src/viewer.c:154
 msgid "_Compact Toolbar"
-msgstr ""
+msgstr "Barre d'outils _compacte"
 
 #: src/tbstyle.c:229
 msgid "Only small icons in the toolbar, without the names"
-msgstr ""
+msgstr "Seulement de petites icônes dans la barre, sans les noms"
 
 #: src/viewer.c:104
 msgid "_Open…"
@@ -265,50 +264,44 @@ msgid "_About LynxView"
 msgstr "À _propos de LynxView"
 
 #: src/viewer.c:195
-#, fuzzy
 msgid "Open"
-msgstr "_Ouvrir…"
+msgstr "Ouvrir"
 
 #: src/viewer.c:195
-#, fuzzy
 msgid "Save"
-msgstr "Enregistrée : %s"
+msgstr "Enregistrer"
 
 #: src/viewer.c:195
-#, fuzzy
 msgid "Previous"
-msgstr "Image _précédente"
+msgstr "Précédente"
 
 #: src/viewer.c:196
 msgid "Next"
-msgstr ""
+msgstr "Suivante"
 
 #: src/viewer.c:196
 msgid "Fit"
-msgstr ""
+msgstr "Ajuster"
 
 #: src/viewer.c:196
-#, fuzzy
 msgid "Full Screen"
-msgstr "_Plein écran"
+msgstr "Plein écran"
 
 #: src/viewer.c:197
 msgid "Crop"
-msgstr ""
+msgstr "Rogner"
 
 #: src/viewer.c:197
-#, fuzzy
 msgid "Brightness"
-msgstr "_Luminosité :"
+msgstr "Luminosité"
 
 #: src/viewer.c:197
-#, fuzzy
 msgid "Undo"
-msgstr "_Annuler"
+msgstr "Annuler"
 
 #: src/viewer.c:198
 msgid "Info"
-msgstr ""
+msgstr "Infos"
 
 #: src/viewer.c:282
 msgid "Pasted from the clipboard"
@@ -626,8 +619,8 @@ msgstr "Niveaux"
 
 #: src/viewer.c:1780
 msgid ""
-"Stretches the tones: the black point becomes black and the white point "
-"white. It starts with the automatic values."
+"Stretches the tones: the black point becomes black and the white point white."
+" It starts with the automatic values."
 msgstr ""
 "Étire les tons : le point noir devient noir et le point blanc devient blanc. "
 "Commence avec les valeurs automatiques."

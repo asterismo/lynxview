@@ -28,17 +28,16 @@ msgstr ""
 "Uso: %s [IMMAGINE ...]\n"
 "\n"
 "Apre ogni immagine nella sua finestra.\n"
-"Senza argomenti apre una finestra vuota (O per aprire, o trascina "
-"un'immagine).\n"
+"Senza argomenti apre una finestra vuota (O per aprire, o trascina un'immagine).\n"
 "F1 nel programma mostra tutte le scorciatoie da tastiera.\n"
 
 #: src/tbstyle.c:225 src/viewer.c:154
 msgid "_Compact Toolbar"
-msgstr ""
+msgstr "Barra degli strumenti _compatta"
 
 #: src/tbstyle.c:229
 msgid "Only small icons in the toolbar, without the names"
-msgstr ""
+msgstr "Solo icone piccole nella barra, senza i nomi"
 
 #: src/viewer.c:104
 msgid "_Open…"
@@ -265,50 +264,44 @@ msgid "_About LynxView"
 msgstr "_Informazioni su LynxView"
 
 #: src/viewer.c:195
-#, fuzzy
 msgid "Open"
-msgstr "_Apri…"
+msgstr "Apri"
 
 #: src/viewer.c:195
-#, fuzzy
 msgid "Save"
-msgstr "Salvata: %s"
+msgstr "Salva"
 
 #: src/viewer.c:195
-#, fuzzy
 msgid "Previous"
-msgstr "Immagine _precedente"
+msgstr "Precedente"
 
 #: src/viewer.c:196
 msgid "Next"
-msgstr ""
+msgstr "Successiva"
 
 #: src/viewer.c:196
 msgid "Fit"
-msgstr ""
+msgstr "Adatta"
 
 #: src/viewer.c:196
-#, fuzzy
 msgid "Full Screen"
-msgstr "_Schermo intero"
+msgstr "Schermo intero"
 
 #: src/viewer.c:197
 msgid "Crop"
-msgstr ""
+msgstr "Ritaglia"
 
 #: src/viewer.c:197
-#, fuzzy
 msgid "Brightness"
-msgstr "_Luminosità:"
+msgstr "Luminosità"
 
 #: src/viewer.c:197
-#, fuzzy
 msgid "Undo"
-msgstr "_Annulla"
+msgstr "Annulla"
 
 #: src/viewer.c:198
 msgid "Info"
-msgstr ""
+msgstr "Info"
 
 #: src/viewer.c:282
 msgid "Pasted from the clipboard"
@@ -624,8 +617,8 @@ msgstr "Livelli"
 
 #: src/viewer.c:1780
 msgid ""
-"Stretches the tones: the black point becomes black and the white point "
-"white. It starts with the automatic values."
+"Stretches the tones: the black point becomes black and the white point white."
+" It starts with the automatic values."
 msgstr ""
 "Estende i toni: il punto nero diventa nero e il punto bianco bianco. Parte "
 "dai valori automatici."
