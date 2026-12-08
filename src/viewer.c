@@ -188,14 +188,16 @@ static const char *toolbar_items[] = { "open", "save", "save_as", "save_all", "-
                                        "adjust", "sharpen", "-",
                                        "undo", "redo", "-", "info", NULL };
 
-/* En la barra normal, el nombre abajo va solo en los botones principales,
- * y corto; los demás quedan con el ícono (el nombre, en el globito). Si no,
- * con más de treinta botones la barra no entra en la ventana. */
+/* La barra normal lleva solo los botones principales, con un nombre corto
+ * abajo; la compacta (Ctrl+Alt+H) lleva todos, solo con el ícono. Con más
+ * de treinta botones con nombre, la barra no entraría en la ventana. */
 static const struct { const char *id, *label; } toolbar_named[] = {
-    { "open", N_("Open") }, { "save", N_("Save") }, { "prev", N_("Previous") },
-    { "next", N_("Next") }, { "zoom_fit", N_("Fit") }, { "fullscreen", N_("Full Screen") },
-    { "crop", N_("Crop") }, { "adjust", N_("Brightness") }, { "undo", N_("Undo") },
-    { "info", N_("Info") },
+    { "open", N_("Open") }, { "save", N_("Save") },
+    { "prev", N_("Previous") }, { "next", N_("Next") },
+    { "zoom_fit", N_("Fit") }, { "zoom_100", N_("100 %") }, { "fullscreen", N_("Full Screen") },
+    { "rot_l", N_("Rotate Left") }, { "rot_r", N_("Rotate Right") },
+    { "crop", N_("Crop") }, { "resize", N_("Resize") }, { "adjust", N_("Brightness") },
+    { "undo", N_("Undo") }, { "info", N_("Info") },
 };
 
 static int
@@ -2261,18 +2263,27 @@ build_toolbar(Viewer *v)
     GtkWidget *tb = gtk_toolbar_new();
     int        k;
 
+    gboolean   named_in_group = FALSE;   /* el grupo desde el último separador */
+
     for (k = 0; toolbar_items[k]; k++) {
         GtkToolItem  *it;
         const Action *a;
         char         *lab, *keys, *tip;
         int           i;
+        guint         n;
 
         if (g_str_equal(toolbar_items[k], "-")) {
-            gtk_toolbar_insert(GTK_TOOLBAR(tb), gtk_separator_tool_item_new(), -1);
+            it = gtk_separator_tool_item_new();
+            if (!named_in_group)   /* separa botones que la normal no muestra */
+                tbstyle_compact_only(it);
+            named_in_group = FALSE;
+            gtk_toolbar_insert(GTK_TOOLBAR(tb), it, -1);
             continue;
         }
         if (g_str_equal(toolbar_items[k], "RATIO")) {
-            gtk_toolbar_insert(GTK_TOOLBAR(tb), ratio_tool_item(v), -1);
+            it = ratio_tool_item(v);
+            tbstyle_compact_only(it);   /* en la normal, en Editar → Proporción */
+            gtk_toolbar_insert(GTK_TOOLBAR(tb), it, -1);
             continue;
         }
         i = action_index(toolbar_items[k]);
@@ -2283,17 +2294,14 @@ build_toolbar(Viewer *v)
         tip = g_strdup_printf("%s  (%s)", lab, keys);
         gtk_tool_button_set_label(GTK_TOOL_BUTTON(it), lab);
         gtk_widget_set_tooltip_text(GTK_WIDGET(it), tip);
-        {
-            guint n;
-            for (n = 0; n < G_N_ELEMENTS(toolbar_named); n++)
-                if (g_str_equal(toolbar_named[n].id, a->id))
-                    break;
-            if (n < G_N_ELEMENTS(toolbar_named)) {
-                gtk_tool_button_set_label(GTK_TOOL_BUTTON(it), _(toolbar_named[n].label));
-                gtk_tool_item_set_homogeneous(it, FALSE);
-            }
-            else
-                tbstyle_icon_only(it);
+        for (n = 0; n < G_N_ELEMENTS(toolbar_named); n++)
+            if (g_str_equal(toolbar_named[n].id, a->id))
+                break;
+        if (n < G_N_ELEMENTS(toolbar_named)) {
+            gtk_tool_button_set_label(GTK_TOOL_BUTTON(it), _(toolbar_named[n].label));
+            named_in_group = TRUE;
+        } else {
+            tbstyle_compact_only(it);
         }
         gtk_widget_set_can_focus(gtk_bin_get_child(GTK_BIN(it)), FALSE);
         g_object_set_data(G_OBJECT(it), "lynx-action", GINT_TO_POINTER(i));
