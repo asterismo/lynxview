@@ -24,7 +24,9 @@ mismo instalador y las mismas traducciones. Andan bien en máquinas viejas y
 en Slackware 15.0 de 32 bits. Los logos son del mismo juego, en estilo
 GNUstep / WindowMaker: cada animal, de perfil, con su objeto. En la barra
 de tareas y en el dock, el ícono muestra lo que hace cada programa, con el
-animalito chico.
+animalito chico. La barra de herramientas
+(RhinoChat no tiene, como Pidgin) se ve igual en todos: normal, con los íconos y el nombre abajo, o compacta,
+solo con íconos chicos (*Ver → Barra de herramientas compacta*, *Ctrl+Alt+H*).
 
 | | Programa | Para qué |
 |---|---|---|
@@ -290,6 +292,7 @@ y los `.po`.
 | `Ctrl+Mayús+G` | Gamma | `Ctrl+Mayús+U` | Saturación |
 | `Mayús+B` / `Ctrl+Alt+B` | Suavizar / con ajustes | `Ctrl+Mayús+I` | Negativo |
 | `F9` | Barra lateral | `T` | Miniaturas en la barra |
+| `Ctrl+Alt+H` | Barra de herramientas compacta | | |
 | `Mayús+O` | Orden: recientes / nombre | `Ctrl+P` | Preferencias |
 | `Esc` | Quitar selección, salir de pantalla completa o cerrar | `Ctrl+Q` | Salir |
 

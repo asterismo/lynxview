@@ -10,6 +10,7 @@
 #include <string.h>
 #include <glib/gstdio.h>
 #include "lynxview.h"
+#include "tbstyle.h"
 
 #define UNDO_MAX_BYTES ((gsize)320 * 1024 * 1024)
 
@@ -33,6 +34,7 @@ static char    *last_dir;
 
 /* ---------- declaraciones de las acciones ---------- */
 static void act_open(Viewer *v);
+static void act_toolbar_compact(Viewer *v);
 static void act_new_window(Viewer *v);
 static void act_save(Viewer *v);
 static void act_save_as(Viewer *v);
@@ -149,6 +151,7 @@ static const Action actions[] = {
     { "sidebar",    N_("Folder _Sidebar"), GTK_STOCK_INDEX, GDK_KEY_F9, 0, 0, 0, 0, 0, N_NONE, act_sidebar },
     { "thumbs",     N_("_Thumbnails in the Sidebar"), NULL, GDK_KEY_t, 0, 0, 0, 0, 0, N_NONE, act_thumbs },
     { "sort_name",  N_("Sort by _Name (otherwise newest first)"), NULL, GDK_KEY_o, S, 0, 0, 0, 0, N_NONE, act_sort },
+    { "toolbar_compact", N_("_Compact Toolbar"), NULL, TBSTYLE_KEY, TBSTYLE_MODS, 0, 0, 0, 0, N_NONE, act_toolbar_compact },
     { "fullscreen", N_("_Fullscreen"),       GTK_STOCK_FULLSCREEN, GDK_KEY_Return, 0, GDK_KEY_F11, 0, GDK_KEY_KP_Enter, 0, N_NONE, act_fullscreen },
     { "prev",       N_("_Previous Image"),         GTK_STOCK_GO_BACK,  GDK_KEY_BackSpace, 0, GDK_KEY_Up, 0, 0, 0, N_FILE, act_prev },
     { "next",       N_("_Next Image"),        GTK_STOCK_GO_FORWARD, GDK_KEY_space, 0, GDK_KEY_Down, 0, 0, 0, N_FILE, act_next },
@@ -172,7 +175,7 @@ static const char *menu_adjust[] = { "autocolor", "autolevels", "wb_auto", "wb_p
                                      "bc", "gamma", "saturation", "levels", "adjust", "-",
                                      "sharpen", "sharpen_dlg", "blur", "blur_dlg", NULL };
 static const char *menu_view[]  = { "zoom_in", "zoom_out", "zoom_100", "zoom_fit", "-",
-                                    "fullscreen", "-", "sidebar", "thumbs", "sort_name", "-",
+                                    "fullscreen", "toolbar_compact", "-", "sidebar", "thumbs", "sort_name", "-",
                                     "prev", "next", "prev10", "next10", "first", "last", NULL };
 static const char *menu_help[]  = { "shortcuts", "about", NULL };
 static const char *menu_popup[] = { "crop", "copy", "deselect", "-", "rot_l", "rot_r", "-",
@@ -184,6 +187,16 @@ static const char *toolbar_items[] = { "open", "save", "save_as", "save_all", "-
                                        "RATIO", "crop", "-", "resize", "autocolor", "autolevels", "wb_auto",
                                        "adjust", "sharpen", "-",
                                        "undo", "redo", "-", "info", NULL };
+
+/* En la barra normal, el nombre abajo va solo en los botones principales,
+ * y corto; los demás quedan con el ícono (el nombre, en el globito). Si no,
+ * con más de treinta botones la barra no entra en la ventana. */
+static const struct { const char *id, *label; } toolbar_named[] = {
+    { "open", N_("Open") }, { "save", N_("Save") }, { "prev", N_("Previous") },
+    { "next", N_("Next") }, { "zoom_fit", N_("Fit") }, { "fullscreen", N_("Full Screen") },
+    { "crop", N_("Crop") }, { "adjust", N_("Brightness") }, { "undo", N_("Undo") },
+    { "info", N_("Info") },
+};
 
 static int
 action_index(const char *id)
@@ -2143,7 +2156,11 @@ fill_menu(Viewer *v, GtkWidget *menu, const char **ids, gboolean popup)
         }
         i = action_index(ids[k]);
         a = &actions[i];
-        if (g_str_equal(a->id, "ratio") && !popup) {
+        if (g_str_equal(a->id, "toolbar_compact") && !popup) {
+            /* la maneja tbstyle.c, igual en toda la familia */
+            item = gtk_check_menu_item_new_with_mnemonic(_(a->label));
+            tbstyle_watch(item);
+        } else if (g_str_equal(a->id, "ratio") && !popup) {
             item = gtk_check_menu_item_new_with_mnemonic(_(a->label));
             v->mi_ratio = item;
             g_signal_connect(item, "toggled", G_CALLBACK(on_ratio_menu), v);
@@ -2244,8 +2261,6 @@ build_toolbar(Viewer *v)
     GtkWidget *tb = gtk_toolbar_new();
     int        k;
 
-    gtk_toolbar_set_style(GTK_TOOLBAR(tb), GTK_TOOLBAR_ICONS);
-    gtk_toolbar_set_icon_size(GTK_TOOLBAR(tb), GTK_ICON_SIZE_LARGE_TOOLBAR);
     for (k = 0; toolbar_items[k]; k++) {
         GtkToolItem  *it;
         const Action *a;
@@ -2268,6 +2283,18 @@ build_toolbar(Viewer *v)
         tip = g_strdup_printf("%s  (%s)", lab, keys);
         gtk_tool_button_set_label(GTK_TOOL_BUTTON(it), lab);
         gtk_widget_set_tooltip_text(GTK_WIDGET(it), tip);
+        {
+            guint n;
+            for (n = 0; n < G_N_ELEMENTS(toolbar_named); n++)
+                if (g_str_equal(toolbar_named[n].id, a->id))
+                    break;
+            if (n < G_N_ELEMENTS(toolbar_named)) {
+                gtk_tool_button_set_label(GTK_TOOL_BUTTON(it), _(toolbar_named[n].label));
+                gtk_tool_item_set_homogeneous(it, FALSE);
+            }
+            else
+                tbstyle_icon_only(it);
+        }
         gtk_widget_set_can_focus(gtk_bin_get_child(GTK_BIN(it)), FALSE);
         g_object_set_data(G_OBJECT(it), "lynx-action", GINT_TO_POINTER(i));
         g_signal_connect(it, "clicked", G_CALLBACK(on_item), v);
@@ -2277,7 +2304,14 @@ build_toolbar(Viewer *v)
         g_free(keys);
         g_free(lab);
     }
+    tbstyle_add(tb);   /* normal o compacta (Ctrl+Alt+H) */
     return tb;
+}
+
+static void
+act_toolbar_compact(Viewer *v)
+{
+    tbstyle_set(!tbstyle_compact());
 }
 
 static GtkWidget *

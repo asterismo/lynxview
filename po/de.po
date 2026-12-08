@@ -5,6 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: lynxview\n"
+"Report-Msgid-Bugs-To: https://github.com/asterismo/lynxview/issues\n"
+"POT-Creation-Date: 2026-12-08 11:29-0300\n"
 "PO-Revision-Date: 2026-12-07 20:00-0300\n"
 "Last-Translator: Santiago Roland Alvarez (@asterismo)\n"
 "Language-Team: German\n"
@@ -14,789 +16,1073 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "<b>LynxView</b>\n\nOpen an image with <b>O</b> or drag it here\n<small>F1: keyboard shortcuts</small>"
-msgstr "<b>LynxView</b>\n\nÖffnen Sie ein Bild mit <b>O</b> oder ziehen Sie es hierher\n<small>F1: Tastenkürzel</small>"
-
-msgid "the pasted image"
-msgstr "das eingefügte Bild"
-
+#: src/main.c:24
 #, c-format
-msgid "Save the changes to “%s”?"
-msgstr "Änderungen an „%s“ speichern?"
+msgid ""
+"Usage: %s [IMAGE ...]\n"
+"\n"
+"Opens each image in its own window.\n"
+"Without arguments it opens an empty window (O to open, or drag an image).\n"
+"F1 inside the program shows every keyboard shortcut.\n"
+msgstr ""
+"Aufruf: %s [BILD ...]\n"
+"\n"
+"Öffnet jedes Bild in einem eigenen Fenster.\n"
+"Ohne Argumente öffnet sich ein leeres Fenster (O zum Öffnen, oder ein Bild "
+"hineinziehen).\n"
+"F1 im Programm zeigt alle Tastenkürzel.\n"
 
-msgid "If you don't save them, they will be lost."
-msgstr "Wenn Sie sie nicht speichern, gehen sie verloren."
+#: src/tbstyle.c:225 src/viewer.c:154
+msgid "_Compact Toolbar"
+msgstr ""
 
-msgid "_Discard"
-msgstr "_Verwerfen"
+#: src/tbstyle.c:229
+msgid "Only small icons in the toolbar, without the names"
+msgstr ""
 
-msgid "Resize"
-msgstr "Größe ändern"
-
-#, c-format
-msgid "Current size: <b>%d × %d</b> px"
-msgstr "Aktuelle Größe: <b>%d × %d</b> px"
-
-msgid "_Width (px):"
-msgstr "_Breite (px):"
-
-msgid "_Height (px):"
-msgstr "_Höhe (px):"
-
-msgid "_Percentage:"
-msgstr "_Prozent:"
-
-msgid "_Keep the aspect ratio"
-msgstr "Seitenverhältnis _beibehalten"
-
-msgid "Fast (nearest neighbor)"
-msgstr "Schnell (nächster Nachbar)"
-
-msgid "Bilinear"
-msgstr "Bilinear"
-
-msgid "High quality"
-msgstr "Hohe Qualität"
-
-msgid "_Method:"
-msgstr "_Methode:"
-
-msgid "Image information"
-msgstr "Bildinformationen"
-
-msgid "File"
-msgstr "Datei"
-
-msgid "Folder"
-msgstr "Ordner"
-
-msgid "Source"
-msgstr "Quelle"
-
-msgid "Clipboard (not saved)"
-msgstr "Zwischenablage (nicht gespeichert)"
-
-msgid "Format"
-msgstr "Format"
-
-#, c-format
-msgid "%d × %d pixels  (%.2f megapixels)"
-msgstr "%d × %d Pixel  (%.2f Megapixel)"
-
-msgid "Dimensions"
-msgstr "Abmessungen"
-
-#, c-format
-msgid "%d bits per channel, %s"
-msgstr "%d Bit pro Kanal, %s"
-
-msgid "RGB with transparency"
-msgstr "RGB mit Transparenz"
-
-msgid "Color"
-msgstr "Farbe"
-
-msgid "ICC profile"
-msgstr "ICC-Profil"
-
-msgid "Yes (kept when saving as JPEG, PNG or TIFF)"
-msgstr "Ja (bleibt beim Speichern als JPEG, PNG oder TIFF erhalten)"
-
-msgid "No"
-msgstr "Nein"
-
-msgid "Size on disk"
-msgstr "Größe auf dem Datenträger"
-
-msgid "Modified"
-msgstr "Geändert"
-
-msgid "Zoom"
-msgstr "Zoom"
-
-msgid "Unsaved changes"
-msgstr "Ungespeicherte Änderungen"
-
-msgid "Yes"
-msgstr "Ja"
-
-msgid "Selection"
-msgstr "Auswahl"
-
-msgid "LynxView Preferences"
-msgstr "LynxView-Einstellungen"
-
-msgid "_JPEG quality when saving:"
-msgstr "_JPEG-Qualität beim Speichern:"
-
-msgid "_Background color:"
-msgstr "_Hintergrundfarbe:"
-
-msgid "_Enlarge small images to fill the window"
-msgstr "Kleine Bilder _vergrößern, um das Fenster zu füllen"
-
-msgid "_Ask before overwriting with Save (Ctrl+S)"
-msgstr "Vor dem Überschreiben mit Speichern (Strg+S) _fragen"
-
-msgid "Keyboard shortcuts — LynxView"
-msgstr "Tastenkürzel — LynxView"
-
-msgid "Action"
-msgstr "Aktion"
-
-msgid "Shortcut"
-msgstr "Tastenkürzel"
-
-msgid "Lightweight GTK2 image viewer.\nOne image per window, fast, with everything at hand from the keyboard."
-msgstr "Schlanker Bildbetrachter mit GTK2.\nEin Bild pro Fenster, schnell, alles bequem über die Tastatur."
-
-msgid "GNU GPL version 3 or later"
-msgstr "GNU GPL Version 3 oder höher"
-
-msgid "_Neutral values"
-msgstr "_Neutrale Werte"
-
-msgid "Show the _original"
-msgstr "_Original anzeigen"
-
-#, c-format
-msgid "Cannot write to %s: %s"
-msgstr "Schreiben nach %s nicht möglich: %s"
-
-#, c-format
-msgid "Could not replace %s: %s"
-msgstr "%s konnte nicht ersetzt werden: %s"
-
-#, c-format
-msgid "Usage: %s [IMAGE ...]\n\nOpens each image in its own window.\nWithout arguments it opens an empty window (O to open, or drag an image).\nF1 inside the program shows every keyboard shortcut.\n"
-msgstr "Aufruf: %s [BILD ...]\n\nÖffnet jedes Bild in einem eigenen Fenster.\nOhne Argumente öffnet sich ein leeres Fenster (O zum Öffnen, oder ein Bild hineinziehen).\nF1 im Programm zeigt alle Tastenkürzel.\n"
-
-msgid "Image"
-msgstr "Bild"
-
-msgid "No folder"
-msgstr "Kein Ordner"
-
-msgid "Recent"
-msgstr "Neueste"
-
-msgid "Name"
-msgstr "Name"
-
-msgid "Order of the list and of previous/next (Shift+O)"
-msgstr "Reihenfolge der Liste und von vorheriges/nächstes (Umschalt+O)"
-
+#: src/viewer.c:104
 msgid "_Open…"
 msgstr "Ö_ffnen…"
 
+#: src/viewer.c:105
 msgid "_New Window"
 msgstr "_Neues Fenster"
 
+#: src/viewer.c:106
 msgid "_Save (overwrites)"
 msgstr "_Speichern (überschreibt)"
 
+#: src/viewer.c:107
 msgid "Save _As…"
 msgstr "Speichern _unter…"
 
+#: src/viewer.c:108
+msgid "Save A_ll Modified"
+msgstr "_Alle geänderten speichern"
+
+#: src/viewer.c:109
 msgid "_Reload from Disk"
 msgstr "Von Datenträger _neu laden"
 
+#: src/viewer.c:110
 msgid "_Information"
 msgstr "_Informationen"
 
+#: src/viewer.c:111
 msgid "Move to _Trash"
 msgstr "In den _Papierkorb verschieben"
 
+#: src/viewer.c:112
 msgid "_Close Window"
 msgstr "Fenster _schließen"
 
+#: src/viewer.c:113
 msgid "_Quit (all windows)"
 msgstr "_Beenden (alle Fenster)"
 
+#: src/viewer.c:115
 msgid "_Undo"
 msgstr "_Rückgängig"
 
+#: src/viewer.c:116
 msgid "_Redo"
 msgstr "_Wiederholen"
 
+#: src/viewer.c:117
 msgid "_Copy"
 msgstr "_Kopieren"
 
+#: src/viewer.c:118
 msgid "_Paste"
 msgstr "_Einfügen"
 
+#: src/viewer.c:119
 msgid "Select _All"
 msgstr "_Alles auswählen"
 
+#: src/viewer.c:120
 msgid "_Deselect"
 msgstr "Auswahl _aufheben"
 
+#: src/viewer.c:121
 msgid "_Fixed Aspect Ratio"
 msgstr "_Festes Seitenverhältnis"
 
+#: src/viewer.c:122
 msgid "Next Aspect _Ratio"
 msgstr "Nächstes Seiten_verhältnis"
 
+#: src/viewer.c:123
 msgid "Cro_p to Selection"
 msgstr "Auf Auswahl _zuschneiden"
 
+#: src/viewer.c:124
 msgid "Pr_eferences…"
 msgstr "_Einstellungen…"
 
+#: src/viewer.c:126
 msgid "Rotate _Left"
 msgstr "Nach _links drehen"
 
+#: src/viewer.c:127
 msgid "Rotate _Right"
 msgstr "Nach _rechts drehen"
 
+#: src/viewer.c:128
 msgid "Flip _Horizontally"
 msgstr "_Horizontal spiegeln"
 
+#: src/viewer.c:129
 msgid "Flip _Vertically"
 msgstr "_Vertikal spiegeln"
 
+#: src/viewer.c:130
 msgid "Re_size…"
 msgstr "_Größe ändern…"
 
+#: src/viewer.c:131
 msgid "Auto _Color Correction"
 msgstr "Automatische _Farbkorrektur"
 
+#: src/viewer.c:132
 msgid "Auto _Levels (keeps the colors)"
 msgstr "Automatische _Tonwerte (Farben bleiben)"
 
+#: src/viewer.c:133
 msgid "Auto _White Balance"
 msgstr "Automatischer _Weißabgleich"
 
+#: src/viewer.c:134
 msgid "White Balance with a Cl_ick"
 msgstr "Weißabgleich per _Klick"
 
+#: src/viewer.c:135
 msgid "_Brightness, Contrast, Gamma and Saturation…"
 msgstr "_Helligkeit, Kontrast, Gamma und Sättigung…"
 
+#: src/viewer.c:136
+msgid "Brightness and C_ontrast…"
+msgstr "Helligkeit und _Kontrast…"
+
+#: src/viewer.c:137
+msgid "_Gamma…"
+msgstr "_Gamma…"
+
+#: src/viewer.c:138
+msgid "_Saturation…"
+msgstr "Sä_ttigung…"
+
+#: src/viewer.c:139
+msgid "Le_vels (Stretch)…"
+msgstr "Ton_werte (strecken)…"
+
+#: src/viewer.c:140
 msgid "S_harpen"
 msgstr "_Schärfen"
 
+#: src/viewer.c:141
 msgid "Sharpen with Se_ttings…"
 msgstr "Schärfen mit Ein_stellungen…"
 
+#: src/viewer.c:142
 msgid "Bl_ur"
 msgstr "_Weichzeichnen"
 
+#: src/viewer.c:143
 msgid "Blur with Setti_ngs…"
 msgstr "Weichzeichnen mit Einstell_ungen…"
 
+#: src/viewer.c:144
 msgid "_Grayscale"
 msgstr "_Graustufen"
 
+#: src/viewer.c:145
 msgid "Ne_gative"
 msgstr "Ne_gativ"
 
+#: src/viewer.c:147
 msgid "Zoom _In"
 msgstr "_Vergrößern"
 
+#: src/viewer.c:148
 msgid "Zoom _Out"
 msgstr "Ver_kleinern"
 
+#: src/viewer.c:149
 msgid "_Actual Size (100 %)"
 msgstr "_Originalgröße (100 %)"
 
+#: src/viewer.c:150
 msgid "_Fit to Window"
 msgstr "An Fenster _anpassen"
 
+#: src/viewer.c:151
 msgid "Folder _Sidebar"
 msgstr "Ordner-_Seitenleiste"
 
+#: src/viewer.c:152
 msgid "_Thumbnails in the Sidebar"
 msgstr "_Vorschaubilder in der Seitenleiste"
 
+#: src/viewer.c:153
 msgid "Sort by _Name (otherwise newest first)"
 msgstr "Nach _Name sortieren (sonst neueste zuerst)"
 
+#: src/viewer.c:155
 msgid "_Fullscreen"
 msgstr "_Vollbild"
 
+#: src/viewer.c:156
 msgid "_Previous Image"
 msgstr "_Vorheriges Bild"
 
+#: src/viewer.c:157
 msgid "_Next Image"
 msgstr "_Nächstes Bild"
 
+#: src/viewer.c:158
+msgid "_Back 10 Images"
+msgstr "10 Bilder _zurück"
+
+#: src/viewer.c:159
+msgid "_Forward 10 Images"
+msgstr "10 Bilder _vor"
+
+#: src/viewer.c:160
 msgid "Fi_rst in Folder"
 msgstr "_Erstes im Ordner"
 
+#: src/viewer.c:161
 msgid "La_st in Folder"
 msgstr "_Letztes im Ordner"
 
+#: src/viewer.c:163
 msgid "_Keyboard Shortcuts"
 msgstr "_Tastenkürzel"
 
+#: src/viewer.c:164
 msgid "_About LynxView"
 msgstr "_Über LynxView"
 
+#: src/viewer.c:195
+#, fuzzy
+msgid "Open"
+msgstr "Ö_ffnen…"
+
+#: src/viewer.c:195
+#, fuzzy
+msgid "Save"
+msgstr "Gespeichert: %s"
+
+#: src/viewer.c:195
+#, fuzzy
+msgid "Previous"
+msgstr "_Vorheriges Bild"
+
+#: src/viewer.c:196
+msgid "Next"
+msgstr ""
+
+#: src/viewer.c:196
+msgid "Fit"
+msgstr ""
+
+#: src/viewer.c:196
+#, fuzzy
+msgid "Full Screen"
+msgstr "_Vollbild"
+
+#: src/viewer.c:197
+msgid "Crop"
+msgstr ""
+
+#: src/viewer.c:197
+#, fuzzy
+msgid "Brightness"
+msgstr "_Helligkeit:"
+
+#: src/viewer.c:197
+#, fuzzy
+msgid "Undo"
+msgstr "_Rückgängig"
+
+#: src/viewer.c:198
+msgid "Info"
+msgstr ""
+
+#: src/viewer.c:282
 msgid "Pasted from the clipboard"
 msgstr "Aus der Zwischenablage eingefügt"
 
+#: src/viewer.c:357
 msgid "Order: newest first"
 msgstr "Reihenfolge: neueste zuerst"
 
+#: src/viewer.c:357
 msgid "Order: by name"
 msgstr "Reihenfolge: nach Name"
 
+#: src/viewer.c:381
 msgid "No image"
 msgstr "Kein Bild"
 
+#: src/viewer.c:402
 msgid "   modified"
 msgstr "   geändert"
 
+#: src/viewer.c:409
 msgid " (fitted)"
 msgstr " (angepasst)"
 
+#: src/viewer.c:435
 #, c-format
 msgid "Sel. %d × %d  at %d, %d  (%s)"
 msgstr "Ausw. %d × %d  bei %d, %d  (%s)"
 
+#: src/viewer.c:766
 #, c-format
 msgid "Could not open %s"
 msgstr "%s konnte nicht geöffnet werden"
 
+#: src/viewer.c:768
 #, c-format
 msgid "Could not open “%s”"
 msgstr "„%s“ konnte nicht geöffnet werden"
 
+#: src/viewer.c:870
 msgid "Back to the first one in the folder"
 msgstr "Zurück zum ersten im Ordner"
 
+#: src/viewer.c:873
 msgid "Back to the last one in the folder"
 msgstr "Zurück zum letzten im Ordner"
 
+#: src/viewer.c:910
+msgid "This is the last one in the folder"
+msgstr "Das ist das letzte im Ordner"
+
+#: src/viewer.c:911
+msgid "This is the first one in the folder"
+msgstr "Das ist das erste im Ordner"
+
+#: src/viewer.c:956
 msgid "Images"
 msgstr "Bilder"
 
+#: src/viewer.c:960
 msgid "All files"
 msgstr "Alle Dateien"
 
+#: src/viewer.c:968
 msgid "Open Image"
 msgstr "Bild öffnen"
 
+#: src/viewer.c:1019 src/viewer.c:1281
 msgid "Could not save the image"
 msgstr "Das Bild konnte nicht gespeichert werden"
 
+#: src/viewer.c:1043 src/viewer.c:1279
 #, c-format
 msgid "Saved: %s"
 msgstr "Gespeichert: %s"
 
+#: src/viewer.c:1051
 msgid "Save Image As"
 msgstr "Bild speichern unter"
 
+#: src/viewer.c:1068
 msgid "The format comes from the extension: .jpg, .png, .bmp, .tif, .ico…"
 msgstr "Das Format ergibt sich aus der Endung: .jpg, .png, .bmp, .tif, .ico…"
 
+#: src/viewer.c:1085
 msgid "I can't save with that extension"
 msgstr "Mit dieser Endung kann ich nicht speichern"
 
+#: src/viewer.c:1086
 msgid "Use .jpg, .png, .bmp, .tif or .ico."
 msgstr "Verwenden Sie .jpg, .png, .bmp, .tif oder .ico."
 
+#: src/viewer.c:1117
 #, c-format
 msgid "%s cannot be written: choose another format"
 msgstr "%s kann nicht geschrieben werden: wählen Sie ein anderes Format"
 
+#: src/viewer.c:1118
 msgid "That format"
 msgstr "Dieses Format"
 
+#: src/viewer.c:1123 src/viewer.c:1224
 msgid "There are no changes to save"
 msgstr "Keine Änderungen zu speichern"
 
+#: src/viewer.c:1128 src/viewer.c:1263
 #, c-format
 msgid "Overwrite “%s”?"
 msgstr "„%s“ überschreiben?"
 
+#: src/viewer.c:1129 src/viewer.c:1264
 msgid "The original file is replaced by the modified image."
 msgstr "Die Originaldatei wird durch das geänderte Bild ersetzt."
 
-msgid "Discard the changes and reload?"
-msgstr "Änderungen verwerfen und neu laden?"
-
-msgid "The image is read again from disk."
-msgstr "Das Bild wird erneut vom Datenträger gelesen."
-
-#, c-format
-msgid "Move “%s” to the trash?"
-msgstr "„%s“ in den Papierkorb verschieben?"
-
-msgid "It can be restored from the desktop trash."
-msgstr "Es kann aus dem Papierkorb des Desktops wiederhergestellt werden."
-
-msgid "Could not move it to the trash"
-msgstr "Konnte nicht in den Papierkorb verschoben werden"
-
-#, c-format
-msgid "%s was moved to the trash"
-msgstr "%s wurde in den Papierkorb verschoben"
-
-msgid "Undone"
-msgstr "Rückgängig gemacht"
-
-msgid "Redone"
-msgstr "Wiederholt"
-
-#, c-format
-msgid "Selection %d × %d copied to the clipboard"
-msgstr "Auswahl %d × %d in die Zwischenablage kopiert"
-
-#, c-format
-msgid "Image %d × %d copied to the clipboard"
-msgstr "Bild %d × %d in die Zwischenablage kopiert"
-
-msgid "The clipboard has no image"
-msgstr "Die Zwischenablage enthält kein Bild"
-
-msgid "Pasted from the clipboard: Ctrl+S to save it"
-msgstr "Aus der Zwischenablage eingefügt: Strg+S zum Speichern"
-
-#, c-format
-msgid "Fixed aspect ratio: %s"
-msgstr "Festes Seitenverhältnis: %s"
-
-msgid "Free selection"
-msgstr "Freie Auswahl"
-
-#, c-format
-msgid "Cropped to %d × %d  ·  Ctrl+S saves over the original"
-msgstr "Zugeschnitten auf %d × %d  ·  Strg+S speichert über das Original"
-
-#, c-format
-msgid "New size: %d × %d"
-msgstr "Neue Größe: %d × %d"
-
-msgid "Auto white balance"
-msgstr "Automatischer Weißabgleich"
-
-#, c-format
-msgid "White balance from RGB %.0f, %.0f, %.0f"
-msgstr "Weißabgleich nach RGB %.0f, %.0f, %.0f"
-
-msgid "Click on something that should be white or gray  (Esc cancels)"
-msgstr "Klicken Sie auf etwas, das weiß oder grau sein sollte  (Esc bricht ab)"
-
-msgid "Sharpened  (Ctrl+Alt+S to adjust)"
-msgstr "Geschärft  (Strg+Alt+S zum Einstellen)"
-
-msgid "_Amount (%):"
-msgstr "_Stärke (%):"
-
-msgid "_Radius (px):"
-msgstr "_Radius (px):"
-
-msgid "_Threshold:"
-msgstr "_Schwellenwert:"
-
-msgid "Sharpen"
-msgstr "Schärfen"
-
-msgid "Unsharp mask. The preview is a crop at 100 %."
-msgstr "Unscharf maskieren. Die Vorschau ist ein Ausschnitt in 100 %."
-
-msgid "Sharpened"
-msgstr "Geschärft"
-
-msgid "Blurred  (Ctrl+Alt+B to adjust)"
-msgstr "Weichgezeichnet  (Strg+Alt+B zum Einstellen)"
-
-msgid "Blur"
-msgstr "Weichzeichnen"
-
-msgid "Gaussian blur. The preview is a crop at 100 %."
-msgstr "Gaußscher Weichzeichner. Die Vorschau ist ein Ausschnitt in 100 %."
-
-msgid "Blurred"
-msgstr "Weichgezeichnet"
-
-msgid "_Brightness:"
-msgstr "_Helligkeit:"
-
-msgid "_Contrast:"
-msgstr "_Kontrast:"
-
-msgid "_Gamma:"
-msgstr "_Gamma:"
-
-msgid "_Saturation:"
-msgstr "_Sättigung:"
-
-msgid "Brightness, Contrast, Gamma and Saturation"
-msgstr "Helligkeit, Kontrast, Gamma und Sättigung"
-
-msgid "Color adjustments applied"
-msgstr "Farbanpassungen angewendet"
-
-msgid "Auto color correction"
-msgstr "Automatische Farbkorrektur"
-
-msgid "Auto levels"
-msgstr "Automatische Tonwerte"
-
-msgid "Grayscale"
-msgstr "Graustufen"
-
-msgid "Negative"
-msgstr "Negativ"
-
-msgid "Thumbnails on: they show in the sidebar (F9)"
-msgstr "Vorschaubilder an: sie erscheinen in der Seitenleiste (F9)"
-
-msgid "Thumbnails off"
-msgstr "Vorschaubilder aus"
-
-msgid "Thumbnails on"
-msgstr "Vorschaubilder an"
-
-msgid "Move the selection 1 pixel at a time"
-msgstr "Auswahl pixelweise verschieben"
-
-msgid "Shift+arrows"
-msgstr "Umschalt+Pfeiltasten"
-
-msgid "Move the selection 10 pixels at a time"
-msgstr "Auswahl in 10-Pixel-Schritten verschieben"
-
-msgid "Ctrl+Shift+arrows"
-msgstr "Strg+Umschalt+Pfeiltasten"
-
-msgid "Deselect · leave fullscreen · close"
-msgstr "Auswahl aufheben · Vollbild verlassen · schließen"
-
-msgid "Select a rectangle"
-msgstr "Rechteck auswählen"
-
-msgid "Drag with the left button"
-msgstr "Mit der linken Taste ziehen"
-
-msgid "Move or stretch the selection"
-msgstr "Auswahl verschieben oder aufziehen"
-
-msgid "Drag inside, or from the handles and edges"
-msgstr "Innen ziehen oder an Griffen und Rändern"
-
-msgid "Scroll the image"
-msgstr "Bild verschieben"
-
-msgid "Drag with the middle or right button"
-msgstr "Mit der mittleren oder rechten Taste ziehen"
-
-msgid "Zoom in or out where the pointer is"
-msgstr "Am Mauszeiger vergrößern oder verkleinern"
-
-msgid "Mouse wheel"
-msgstr "Mausrad"
-
-msgid "Scroll horizontally"
-msgstr "Waagrecht verschieben"
-
-msgid "Shift+wheel"
-msgstr "Umschalt+Mausrad"
-
-msgid "Double click"
-msgstr "Doppelklick"
-
-msgid "Menu with the most used actions"
-msgstr "Menü mit den häufigsten Aktionen"
-
-msgid "Right click"
-msgstr "Rechtsklick"
-
-msgid "White balance cancelled"
-msgstr "Weißabgleich abgebrochen"
-
-msgid "_File"
-msgstr "_Datei"
-
-msgid "_Edit"
-msgstr "_Bearbeiten"
-
-msgid "_Image"
-msgstr "B_ild"
-
-msgid "_View"
-msgstr "_Ansicht"
-
-msgid "_Help"
-msgstr "_Hilfe"
-
-msgid "Aspect ratio"
-msgstr "Seitenverhältnis"
-
-msgid "Force the aspect ratio of the selection (P). Shift+P goes to the next one"
-msgstr "Seitenverhältnis der Auswahl erzwingen (P). Umschalt+P wechselt zum nächsten"
-
-msgid "Aspect ratio of the selection: the image's own, square, 4:3, 3:2, 16:9…"
-msgstr "Seitenverhältnis der Auswahl: das des Bildes, quadratisch, 4:3, 3:2, 16:9…"
-
-#: src/dialogs.c
-msgid "License: GNU GPL version 3 or later"
-msgstr "Lizenz: GNU GPL Version 3 oder neuer"
-
-#: src/viewer.c
-msgid "_Back 10 Images"
-msgstr "10 Bilder _zurück"
-
-#: src/viewer.c
-msgid "_Forward 10 Images"
-msgstr "10 Bilder _vor"
-
-#: src/viewer.c
-msgid "This is the first one in the folder"
-msgstr "Das ist das erste im Ordner"
-
-#: src/viewer.c
-msgid "This is the last one in the folder"
-msgstr "Das ist das letzte im Ordner"
-
-#: src/viewer.c
-msgid "Scroll the zoomed image sideways / previous and next"
-msgstr "Vergrößertes Bild seitlich verschieben / vorheriges und nächstes"
-
-#: src/viewer.c
-msgid "Scroll the zoomed image"
-msgstr "Vergrößertes Bild verschieben"
-
-#: src/viewer.c
-msgid "Ctrl+arrows"
-msgstr "Strg+Pfeiltasten"
-
-#: src/viewer.c
-msgid "Fit to the window"
-msgstr "An Fenster anpassen"
-
-#: src/viewer.c
-msgid "Save A_ll Modified"
-msgstr "_Alle geänderten speichern"
-
-#: src/viewer.c
+#: src/viewer.c:1149 src/viewer.c:1195
 #, c-format
 msgid "%s: that format cannot be written (open it and use Save As)\n"
-msgstr "%s: dieses Format kann nicht geschrieben werden (öffnen und „Speichern unter“ verwenden)\n"
+msgstr ""
+"%s: dieses Format kann nicht geschrieben werden (öffnen und „Speichern "
+"unter“ verwenden)\n"
 
-#: src/viewer.c
+#: src/viewer.c:1205
 msgid "Some images could not be saved"
 msgstr "Einige Bilder konnten nicht gespeichert werden"
 
-#: src/viewer.c
+#: src/viewer.c:1207
 #, c-format
 msgid "%u image saved"
 msgid_plural "%u images saved"
 msgstr[0] "%u Bild gespeichert"
 msgstr[1] "%u Bilder gespeichert"
 
-#: src/viewer.c
+#: src/viewer.c:1228
 #, c-format
 msgid "Overwrite %u modified image?"
 msgid_plural "Overwrite %u modified images?"
 msgstr[0] "%u geändertes Bild überschreiben?"
 msgstr[1] "%u geänderte Bilder überschreiben?"
 
-#: src/viewer.c
+#: src/viewer.c:1231
 msgid "The original files are replaced by the modified images."
 msgstr "Die Originaldateien werden durch die geänderten Bilder ersetzt."
 
-#: src/viewer.c
+#: src/viewer.c:1322
 #, c-format
 msgid "…and %u more\n"
 msgid_plural "…and %u more\n"
 msgstr[0] "…und %u weiteres\n"
 msgstr[1] "…und %u weitere\n"
 
-#: src/viewer.c
+#: src/viewer.c:1325
 msgid "If you don't save them, the changes will be lost."
 msgstr "Wenn Sie sie nicht speichern, gehen die Änderungen verloren."
 
-#: src/viewer.c
+#: src/viewer.c:1330
 #, c-format
 msgid "Save the changes to %u image?"
 msgid_plural "Save the changes to %u images?"
 msgstr[0] "Änderungen an %u Bild speichern?"
 msgstr[1] "Änderungen an %u Bildern speichern?"
 
-#: src/viewer.c
+#: src/viewer.c:1333
 msgid "_Discard All"
 msgstr "Alle _verwerfen"
 
-#: src/viewer.c
+#: src/viewer.c:1335
 msgid "Save A_ll"
 msgstr "_Alle speichern"
 
-#: src/viewer.c
-msgid "Save the changes to this image"
-msgstr "Änderungen an diesem Bild speichern"
+#: src/viewer.c:1391
+msgid "Discard the changes and reload?"
+msgstr "Änderungen verwerfen und neu laden?"
 
-#: src/viewer.c
-msgid "A_djust"
-msgstr "_Korrekturen"
+#: src/viewer.c:1392
+msgid "The image is read again from disk."
+msgstr "Das Bild wird erneut vom Datenträger gelesen."
 
-#: src/viewer.c
-msgid "Brightness and C_ontrast…"
-msgstr "Helligkeit und _Kontrast…"
+#: src/viewer.c:1409
+#, c-format
+msgid "Move “%s” to the trash?"
+msgstr "„%s“ in den Papierkorb verschieben?"
 
-#: src/viewer.c
-msgid "_Gamma…"
-msgstr "_Gamma…"
+#: src/viewer.c:1410
+msgid "It can be restored from the desktop trash."
+msgstr "Es kann aus dem Papierkorb des Desktops wiederhergestellt werden."
 
-#: src/viewer.c
-msgid "_Saturation…"
-msgstr "Sä_ttigung…"
+#: src/viewer.c:1419
+msgid "Could not move it to the trash"
+msgstr "Konnte nicht in den Papierkorb verschoben werden"
 
-#: src/viewer.c
-msgid "Le_vels (Stretch)…"
-msgstr "Ton_werte (strecken)…"
+#: src/viewer.c:1450
+#, c-format
+msgid "%s was moved to the trash"
+msgstr "%s wurde in den Papierkorb verschoben"
 
-#: src/viewer.c
+#: src/viewer.c:1495
+msgid "Undone"
+msgstr "Rückgängig gemacht"
+
+#: src/viewer.c:1509
+msgid "Redone"
+msgstr "Wiederholt"
+
+#: src/viewer.c:1519
+#, c-format
+msgid "Selection %d × %d copied to the clipboard"
+msgstr "Auswahl %d × %d in die Zwischenablage kopiert"
+
+#: src/viewer.c:1520
+#, c-format
+msgid "Image %d × %d copied to the clipboard"
+msgstr "Bild %d × %d in die Zwischenablage kopiert"
+
+#: src/viewer.c:1532
+msgid "The clipboard has no image"
+msgstr "Die Zwischenablage enthält kein Bild"
+
+#: src/viewer.c:1537
+msgid "Pasted from the clipboard: Ctrl+S to save it"
+msgstr "Aus der Zwischenablage eingefügt: Strg+S zum Speichern"
+
+#: src/viewer.c:1578
+#, c-format
+msgid "Fixed aspect ratio: %s"
+msgstr "Festes Seitenverhältnis: %s"
+
+#: src/viewer.c:1580
+msgid "Free selection"
+msgstr "Freie Auswahl"
+
+#: src/viewer.c:1632
+#, c-format
+msgid "Cropped to %d × %d  ·  Ctrl+S saves over the original"
+msgstr "Zugeschnitten auf %d × %d  ·  Strg+S speichert über das Original"
+
+#: src/viewer.c:1657
+#, c-format
+msgid "New size: %d × %d"
+msgstr "Neue Größe: %d × %d"
+
+#: src/viewer.c:1670
+msgid "Auto white balance"
+msgstr "Automatischer Weißabgleich"
+
+#: src/viewer.c:1678
+#, c-format
+msgid "White balance from RGB %.0f, %.0f, %.0f"
+msgstr "Weißabgleich nach RGB %.0f, %.0f, %.0f"
+
+#: src/viewer.c:1693
+msgid "Click on something that should be white or gray  (Esc cancels)"
+msgstr "Klicken Sie auf etwas, das weiß oder grau sein sollte  (Esc bricht ab)"
+
+#: src/viewer.c:1740 src/viewer.c:1834
+msgid "_Brightness:"
+msgstr "_Helligkeit:"
+
+#: src/viewer.c:1741 src/viewer.c:1835
+msgid "_Contrast:"
+msgstr "_Kontrast:"
+
+#: src/viewer.c:1744
 msgid "Brightness and Contrast"
 msgstr "Helligkeit und Kontrast"
 
-#: src/viewer.c
+#: src/viewer.c:1745
 msgid "Brightness and contrast applied"
 msgstr "Helligkeit und Kontrast angewendet"
 
-#: src/viewer.c
+#: src/viewer.c:1751 src/viewer.c:1772 src/viewer.c:1836
+msgid "_Gamma:"
+msgstr "_Gamma:"
+
+#: src/viewer.c:1753
 msgid "Gamma"
 msgstr "Gamma"
 
-#: src/viewer.c
+#: src/viewer.c:1753
 msgid "Above 1 lightens the midtones, below 1 darkens them."
 msgstr "Über 1 hellt die Mitteltöne auf, unter 1 dunkelt sie ab."
 
-#: src/viewer.c
+#: src/viewer.c:1754
 msgid "Gamma applied"
 msgstr "Gamma angewendet"
 
-#: src/viewer.c
+#: src/viewer.c:1760 src/viewer.c:1837
+msgid "_Saturation:"
+msgstr "_Sättigung:"
+
+#: src/viewer.c:1762
 msgid "Saturation"
 msgstr "Sättigung"
 
-#: src/viewer.c
+#: src/viewer.c:1762
 msgid "-100 leaves the image in gray."
 msgstr "-100 macht das Bild grau."
 
-#: src/viewer.c
+#: src/viewer.c:1763
 msgid "Saturation applied"
 msgstr "Sättigung angewendet"
 
-#: src/viewer.c
+#: src/viewer.c:1770
 msgid "_Black point:"
 msgstr "_Schwarzpunkt:"
 
-#: src/viewer.c
+#: src/viewer.c:1771
 msgid "_White point:"
 msgstr "_Weißpunkt:"
 
-#: src/viewer.c
+#: src/viewer.c:1779
 msgid "Levels"
 msgstr "Tonwerte"
 
-#: src/viewer.c
-msgid "Stretches the tones: the black point becomes black and the white point white. It starts with the automatic values."
-msgstr "Streckt die Tonwerte: Der Schwarzpunkt wird schwarz, der Weißpunkt weiß. Beginnt mit den automatischen Werten."
+#: src/viewer.c:1780
+msgid ""
+"Stretches the tones: the black point becomes black and the white point "
+"white. It starts with the automatic values."
+msgstr ""
+"Streckt die Tonwerte: Der Schwarzpunkt wird schwarz, der Weißpunkt weiß. "
+"Beginnt mit den automatischen Werten."
 
-#: src/viewer.c
+#: src/viewer.c:1782
 msgid "Levels applied"
 msgstr "Tonwerte angewendet"
+
+#: src/viewer.c:1790
+msgid "Sharpened  (Ctrl+Alt+S to adjust)"
+msgstr "Geschärft  (Strg+Alt+S zum Einstellen)"
+
+#: src/viewer.c:1798
+msgid "_Amount (%):"
+msgstr "_Stärke (%):"
+
+#: src/viewer.c:1799 src/viewer.c:1821
+msgid "_Radius (px):"
+msgstr "_Radius (px):"
+
+#: src/viewer.c:1800
+msgid "_Threshold:"
+msgstr "_Schwellenwert:"
+
+#: src/viewer.c:1802
+msgid "Sharpen"
+msgstr "Schärfen"
+
+#: src/viewer.c:1802
+msgid "Unsharp mask. The preview is a crop at 100 %."
+msgstr "Unscharf maskieren. Die Vorschau ist ein Ausschnitt in 100 %."
+
+#: src/viewer.c:1806
+msgid "Sharpened"
+msgstr "Geschärft"
+
+#: src/viewer.c:1814
+msgid "Blurred  (Ctrl+Alt+B to adjust)"
+msgstr "Weichgezeichnet  (Strg+Alt+B zum Einstellen)"
+
+#: src/viewer.c:1822
+msgid "Blur"
+msgstr "Weichzeichnen"
+
+#: src/viewer.c:1822
+msgid "Gaussian blur. The preview is a crop at 100 %."
+msgstr "Gaußscher Weichzeichner. Die Vorschau ist ein Ausschnitt in 100 %."
+
+#: src/viewer.c:1826
+msgid "Blurred"
+msgstr "Weichgezeichnet"
+
+#: src/viewer.c:1841
+msgid "Brightness, Contrast, Gamma and Saturation"
+msgstr "Helligkeit, Kontrast, Gamma und Sättigung"
+
+#: src/viewer.c:1845
+msgid "Color adjustments applied"
+msgstr "Farbanpassungen angewendet"
+
+#: src/viewer.c:1849
+msgid "Auto color correction"
+msgstr "Automatische Farbkorrektur"
+
+#: src/viewer.c:1850
+msgid "Auto levels"
+msgstr "Automatische Tonwerte"
+
+#: src/viewer.c:1851
+msgid "Grayscale"
+msgstr "Graustufen"
+
+#: src/viewer.c:1852
+msgid "Negative"
+msgstr "Negativ"
+
+#: src/viewer.c:1933
+msgid "Thumbnails on: they show in the sidebar (F9)"
+msgstr "Vorschaubilder an: sie erscheinen in der Seitenleiste (F9)"
+
+#: src/viewer.c:1934 src/viewer.c:1936
+msgid "Thumbnails off"
+msgstr "Vorschaubilder aus"
+
+#: src/viewer.c:1936
+msgid "Thumbnails on"
+msgstr "Vorschaubilder an"
+
+#: src/viewer.c:1969
+msgid "Scroll the zoomed image sideways / previous and next"
+msgstr "Vergrößertes Bild seitlich verschieben / vorheriges und nächstes"
+
+#: src/viewer.c:1970
+msgid "Scroll the zoomed image"
+msgstr "Vergrößertes Bild verschieben"
+
+#: src/viewer.c:1970
+msgid "Ctrl+arrows"
+msgstr "Strg+Pfeiltasten"
+
+#: src/viewer.c:1971
+msgid "Move the selection 1 pixel at a time"
+msgstr "Auswahl pixelweise verschieben"
+
+#: src/viewer.c:1971
+msgid "Shift+arrows"
+msgstr "Umschalt+Pfeiltasten"
+
+#: src/viewer.c:1972
+msgid "Move the selection 10 pixels at a time"
+msgstr "Auswahl in 10-Pixel-Schritten verschieben"
+
+#: src/viewer.c:1972
+msgid "Ctrl+Shift+arrows"
+msgstr "Strg+Umschalt+Pfeiltasten"
+
+#: src/viewer.c:1973
+msgid "Deselect · leave fullscreen · close"
+msgstr "Auswahl aufheben · Vollbild verlassen · schließen"
+
+#: src/viewer.c:1974
+msgid "Select a rectangle"
+msgstr "Rechteck auswählen"
+
+#: src/viewer.c:1974
+msgid "Drag with the left button"
+msgstr "Mit der linken Taste ziehen"
+
+#: src/viewer.c:1975
+msgid "Move or stretch the selection"
+msgstr "Auswahl verschieben oder aufziehen"
+
+#: src/viewer.c:1975
+msgid "Drag inside, or from the handles and edges"
+msgstr "Innen ziehen oder an Griffen und Rändern"
+
+#: src/viewer.c:1976
+msgid "Scroll the image"
+msgstr "Bild verschieben"
+
+#: src/viewer.c:1976
+msgid "Drag with the middle or right button"
+msgstr "Mit der mittleren oder rechten Taste ziehen"
+
+#: src/viewer.c:1977
+msgid "Zoom in or out where the pointer is"
+msgstr "Am Mauszeiger vergrößern oder verkleinern"
+
+#: src/viewer.c:1977
+msgid "Mouse wheel"
+msgstr "Mausrad"
+
+#: src/viewer.c:1978
+msgid "Scroll horizontally"
+msgstr "Waagrecht verschieben"
+
+#: src/viewer.c:1978
+msgid "Shift+wheel"
+msgstr "Umschalt+Mausrad"
+
+#: src/viewer.c:1979
+msgid "Fit to the window"
+msgstr "An Fenster anpassen"
+
+#: src/viewer.c:1979
+msgid "Double click"
+msgstr "Doppelklick"
+
+#: src/viewer.c:1980
+msgid "Menu with the most used actions"
+msgstr "Menü mit den häufigsten Aktionen"
+
+#: src/viewer.c:1980
+msgid "Right click"
+msgstr "Rechtsklick"
+
+#: src/viewer.c:2038
+msgid "White balance cancelled"
+msgstr "Weißabgleich abgebrochen"
+
+#: src/viewer.c:2201
+msgid "_File"
+msgstr "_Datei"
+
+#: src/viewer.c:2201
+msgid "_Edit"
+msgstr "_Bearbeiten"
+
+#: src/viewer.c:2201
+msgid "_Image"
+msgstr "B_ild"
+
+#: src/viewer.c:2202
+msgid "A_djust"
+msgstr "_Korrekturen"
+
+#: src/viewer.c:2202
+msgid "_View"
+msgstr "_Ansicht"
+
+#: src/viewer.c:2202
+msgid "_Help"
+msgstr "_Hilfe"
+
+#: src/viewer.c:2234
+msgid "Aspect ratio"
+msgstr "Seitenverhältnis"
+
+#: src/viewer.c:2236
+msgid ""
+"Force the aspect ratio of the selection (P). Shift+P goes to the next one"
+msgstr ""
+"Seitenverhältnis der Auswahl erzwingen (P). Umschalt+P wechselt zum nächsten"
+
+#: src/viewer.c:2241
+msgid "Aspect ratio of the selection: the image's own, square, 4:3, 3:2, 16:9…"
+msgstr ""
+"Seitenverhältnis der Auswahl: das des Bildes, quadratisch, 4:3, 3:2, 16:9…"
+
+#: src/canvas.c:353
+msgid ""
+"<b>LynxView</b>\n"
+"\n"
+"Open an image with <b>O</b> or drag it here\n"
+"<small>F1: keyboard shortcuts</small>"
+msgstr ""
+"<b>LynxView</b>\n"
+"\n"
+"Öffnen Sie ein Bild mit <b>O</b> oder ziehen Sie es hierher\n"
+"<small>F1: Tastenkürzel</small>"
+
+#: src/fileio.c:212
+#, c-format
+msgid "Cannot write to %s: %s"
+msgstr "Schreiben nach %s nicht möglich: %s"
+
+#: src/fileio.c:230
+#, c-format
+msgid "Could not replace %s: %s"
+msgstr "%s konnte nicht ersetzt werden: %s"
+
+#: src/prefs.c:12
+msgid "Image"
+msgstr "Bild"
+
+#: src/dialogs.c:48
+msgid "the pasted image"
+msgstr "das eingefügte Bild"
+
+#: src/dialogs.c:50
+#, c-format
+msgid "Save the changes to “%s”?"
+msgstr "Änderungen an „%s“ speichern?"
+
+#: src/dialogs.c:52
+msgid "If you don't save them, they will be lost."
+msgstr "Wenn Sie sie nicht speichern, gehen sie verloren."
+
+#: src/dialogs.c:53
+msgid "_Discard"
+msgstr "_Verwerfen"
+
+#: src/dialogs.c:122
+msgid "Resize"
+msgstr "Größe ändern"
+
+#: src/dialogs.c:132
+#, c-format
+msgid "Current size: <b>%d × %d</b> px"
+msgstr "Aktuelle Größe: <b>%d × %d</b> px"
+
+#: src/dialogs.c:149
+msgid "_Width (px):"
+msgstr "_Breite (px):"
+
+#: src/dialogs.c:150
+msgid "_Height (px):"
+msgstr "_Höhe (px):"
+
+#: src/dialogs.c:151
+msgid "_Percentage:"
+msgstr "_Prozent:"
+
+#: src/dialogs.c:155
+msgid "_Keep the aspect ratio"
+msgstr "Seitenverhältnis _beibehalten"
+
+#: src/dialogs.c:159
+msgid "Fast (nearest neighbor)"
+msgstr "Schnell (nächster Nachbar)"
+
+#: src/dialogs.c:160
+msgid "Bilinear"
+msgstr "Bilinear"
+
+#: src/dialogs.c:161
+msgid "High quality"
+msgstr "Hohe Qualität"
+
+#: src/dialogs.c:163
+msgid "_Method:"
+msgstr "_Methode:"
+
+#: src/dialogs.c:213
+msgid "Image information"
+msgstr "Bildinformationen"
+
+#: src/dialogs.c:225
+msgid "File"
+msgstr "Datei"
+
+#: src/dialogs.c:226
+msgid "Folder"
+msgstr "Ordner"
+
+#: src/dialogs.c:231
+msgid "Source"
+msgstr "Quelle"
+
+#: src/dialogs.c:231
+msgid "Clipboard (not saved)"
+msgstr "Zwischenablage (nicht gespeichert)"
+
+#: src/dialogs.c:234
+msgid "Format"
+msgstr "Format"
+
+#: src/dialogs.c:236
+#, c-format
+msgid "%d × %d pixels  (%.2f megapixels)"
+msgstr "%d × %d Pixel  (%.2f Megapixel)"
+
+#: src/dialogs.c:237
+msgid "Dimensions"
+msgstr "Abmessungen"
+
+#: src/dialogs.c:239
+#, c-format
+msgid "%d bits per channel, %s"
+msgstr "%d Bit pro Kanal, %s"
+
+#: src/dialogs.c:240
+msgid "RGB with transparency"
+msgstr "RGB mit Transparenz"
+
+#: src/dialogs.c:241
+msgid "Color"
+msgstr "Farbe"
+
+#: src/dialogs.c:243
+msgid "ICC profile"
+msgstr "ICC-Profil"
+
+#: src/dialogs.c:244
+msgid "Yes (kept when saving as JPEG, PNG or TIFF)"
+msgstr "Ja (bleibt beim Speichern als JPEG, PNG oder TIFF erhalten)"
+
+#: src/dialogs.c:244 src/dialogs.c:258
+msgid "No"
+msgstr "Nein"
+
+#: src/dialogs.c:249
+msgid "Size on disk"
+msgstr "Größe auf dem Datenträger"
+
+#: src/dialogs.c:250
+msgid "Modified"
+msgstr "Geändert"
+
+#: src/dialogs.c:256
+msgid "Zoom"
+msgstr "Zoom"
+
+#: src/dialogs.c:258
+msgid "Unsaved changes"
+msgstr "Ungespeicherte Änderungen"
+
+#: src/dialogs.c:258
+msgid "Yes"
+msgstr "Ja"
+
+#: src/dialogs.c:261
+msgid "Selection"
+msgstr "Auswahl"
+
+#: src/dialogs.c:278
+msgid "LynxView Preferences"
+msgstr "LynxView-Einstellungen"
+
+#: src/dialogs.c:289
+msgid "_JPEG quality when saving:"
+msgstr "_JPEG-Qualität beim Speichern:"
+
+#: src/dialogs.c:294
+msgid "_Background color:"
+msgstr "_Hintergrundfarbe:"
+
+#: src/dialogs.c:298
+msgid "_Enlarge small images to fill the window"
+msgstr "Kleine Bilder _vergrößern, um das Fenster zu füllen"
+
+#: src/dialogs.c:301
+msgid "_Ask before overwriting with Save (Ctrl+S)"
+msgstr "Vor dem Überschreiben mit Speichern (Strg+S) _fragen"
+
+#: src/dialogs.c:340
+msgid "Keyboard shortcuts — LynxView"
+msgstr "Tastenkürzel — LynxView"
+
+#: src/dialogs.c:348
+msgid "Action"
+msgstr "Aktion"
+
+#: src/dialogs.c:351
+msgid "Shortcut"
+msgstr "Tastenkürzel"
+
+#: src/dialogs.c:372
+msgid "License: GNU GPL version 3 or later"
+msgstr "Lizenz: GNU GPL Version 3 oder neuer"
+
+#: src/dialogs.c:380
+msgid ""
+"Lightweight GTK2 image viewer.\n"
+"One image per window, fast, with everything at hand from the keyboard."
+msgstr ""
+"Schlanker Bildbetrachter mit GTK2.\n"
+"Ein Bild pro Fenster, schnell, alles bequem über die Tastatur."
+
+#: src/dialogs.c:477
+msgid "_Neutral values"
+msgstr "_Neutrale Werte"
+
+#: src/dialogs.c:491
+msgid "Show the _original"
+msgstr "_Original anzeigen"
+
+#: src/sidebar.c:124
+msgid "No folder"
+msgstr "Kein Ordner"
+
+#: src/sidebar.c:321
+msgid "Save the changes to this image"
+msgstr "Änderungen an diesem Bild speichern"
+
+#: src/sidebar.c:454
+msgid "Recent"
+msgstr "Neueste"
+
+#: src/sidebar.c:455
+msgid "Name"
+msgstr "Name"
+
+#: src/sidebar.c:459
+msgid "Order of the list and of previous/next (Shift+O)"
+msgstr "Reihenfolge der Liste und von vorheriges/nächstes (Umschalt+O)"
+
+#~ msgid "GNU GPL version 3 or later"
+#~ msgstr "GNU GPL Version 3 oder höher"

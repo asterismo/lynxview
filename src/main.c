@@ -9,6 +9,7 @@
  */
 #include <locale.h>
 #include "lynxview.h"
+#include "tbstyle.h"
 
 #ifndef DATADIR
 #define DATADIR "/usr/local/share"
@@ -41,6 +42,7 @@ main(int argc, char **argv)
     bind_textdomain_codeset(GETTEXT_PACKAGE, "UTF-8");
     textdomain(GETTEXT_PACKAGE);
     gtk_init(&argc, &argv);
+    tbstyle_init("lynxview");   /* barra normal o compacta */
     g_set_application_name(LYNX_NAME);
     g_set_prgname("lynxview");
 
