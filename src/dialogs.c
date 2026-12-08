@@ -1,7 +1,7 @@
 /* dialogs.c - cambiar tamaño, información, preferencias, atajos,
  * acerca de, y las preguntas de siempre
  *
- * Copyright (C) 2026 Sculptor Astro Soft
+ * Copyright (C) 2026 Santiago Roland Alvarez (@asterismo)
  * Licencia: GNU GPL v3 o posterior. Ver COPYING.
  */
 #include <math.h>
@@ -375,18 +375,21 @@ dialog_shortcuts(Viewer *v, GArray *rows)
 void
 dialog_about(Viewer *v)
 {
-    const char *authors[] = { "Sculptor Astro Soft", NULL };
+    /* toda la información en el recuadro principal, igual en los cinco
+     * programas: sin botones de créditos ni de licencia */
+    char *info = g_strdup_printf("%s\n%s", _("Developed by Santiago Roland Alvarez (@asterismo)"),
+                                 _("License: GNU GPL version 3 or later"));
     gtk_show_about_dialog(GTK_WINDOW(v->win),
         "program-name", LYNX_NAME,
         "version", LYNX_VERSION,
         "logo-icon-name", "lynxview",
         "comments", _("Lightweight GTK2 image viewer.\n"
                       "One image per window, fast, with everything at hand from the keyboard."),
-        "copyright", "© 2026 Sculptor Astro Soft",
-        "license", _("GNU GPL version 3 or later"),
-        "website", LYNX_URL,
-        "authors", authors,
+        "copyright", info,
+        "website", "https://github.com/asterismo",
+        "website-label", "github.com/asterismo",
         NULL);
+    g_free(info);
 }
 
 /* ---------- efecto con vista previa ---------- */

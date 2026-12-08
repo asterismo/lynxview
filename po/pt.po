@@ -655,3 +655,11 @@ msgstr "Proporção da seleção: a da própria imagem, quadrada, 4:3, 3:2, 16:9
 
 msgid "The Sculptor Astro Soft _Family…"
 msgstr "A _família Sculptor Astro Soft…"
+
+#: src/dialogs.c
+msgid "Developed by Santiago Roland Alvarez (@asterismo)"
+msgstr "Desenvolvido por Santiago Roland Alvarez (@asterismo)"
+
+#: src/dialogs.c
+msgid "License: GNU GPL version 3 or later"
+msgstr "Licença: GNU GPL versão 3 ou posterior"

@@ -23,10 +23,9 @@ ALL_CFLAGS = $(CFLAGS) -std=gnu99 -Wall -Wextra -Wno-unused-parameter \
 ALL_LIBS = $(shell pkg-config --libs $(PKGS)) -lm $(LDLIBS)
 
 SRC = src/main.c src/viewer.c src/canvas.c src/imgops.c src/fileio.c \
-      src/icons.c src/prefs.c src/dialogs.c src/thumbs.c src/sidebar.c \
-      src/family.c
+      src/icons.c src/prefs.c src/dialogs.c src/thumbs.c src/sidebar.c
 OBJ = $(SRC:.c=.o)
-HDR = src/lynxview.h src/family.h
+HDR = src/lynxview.h
 
 ICON_SIZES = 16 22 24 32 48 64 128 256
 LINGUAS   := $(shell cat po/LINGUAS 2>/dev/null)

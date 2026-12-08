@@ -5,7 +5,7 @@
  * mismo que Thunar, Nautilus o GIMP: lo que ya generaron ellos se reusa
  * sin abrir la imagen, y lo que genera LynxView les sirve a ellos.
  *
- * Copyright (C) 2026 Sculptor Astro Soft
+ * Copyright (C) 2026 Santiago Roland Alvarez (@asterismo)
  * Licencia: GNU GPL v3 o posterior. Ver COPYING.
  */
 #include <string.h>
