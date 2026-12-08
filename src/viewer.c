@@ -10,6 +10,7 @@
 #include <string.h>
 #include <glib/gstdio.h>
 #include "lynxview.h"
+#include "family.h"
 
 #define UNDO_MAX_BYTES ((gsize)320 * 1024 * 1024)
 
@@ -71,6 +72,7 @@ static void act_first(Viewer *v);
 static void act_last(Viewer *v);
 static void act_shortcuts(Viewer *v);
 static void act_about(Viewer *v);
+static void act_family(Viewer *v);
 static void act_sidebar(Viewer *v);
 static void act_wb_auto(Viewer *v);
 static void act_wb_pick(Viewer *v);
@@ -141,6 +143,7 @@ static const Action actions[] = {
     { "last",       N_("La_st in Folder"),    GTK_STOCK_GOTO_LAST, GDK_KEY_End, 0, 0, 0, 0, 0, N_FILE, act_last },
 
     { "shortcuts",  N_("_Keyboard Shortcuts"),       GTK_STOCK_HELP,     GDK_KEY_F1, 0, 0, 0, 0, 0, N_NONE, act_shortcuts },
+    { "family",     N_("The Sculptor Astro Soft _Family…"), GTK_STOCK_HOME, GDK_KEY_F1, C, 0, 0, 0, 0, N_NONE, act_family },
     { "about",      N_("_About LynxView"),       GTK_STOCK_ABOUT,    GDK_KEY_F1, S, 0, 0, 0, 0, N_NONE, act_about },
 };
 #define N_ACTIONS ((int)G_N_ELEMENTS(actions))
@@ -156,7 +159,7 @@ static const char *menu_image[] = { "rot_l", "rot_r", "flip_h", "flip_v", "-", "
 static const char *menu_view[]  = { "zoom_in", "zoom_out", "zoom_100", "zoom_fit", "-",
                                     "fullscreen", "-", "sidebar", "thumbs", "sort_name", "-",
                                     "prev", "next", "first", "last", NULL };
-static const char *menu_help[]  = { "shortcuts", "about", NULL };
+static const char *menu_help[]  = { "shortcuts", "family", "about", NULL };
 static const char *menu_popup[] = { "crop", "copy", "deselect", "-", "rot_l", "rot_r", "-",
                                     "save", "save_as", "-", "zoom_fit", "zoom_100",
                                     "fullscreen", "-", "info", "open", NULL };
@@ -1502,6 +1505,7 @@ act_shortcuts(Viewer *v)
 }
 
 static void act_about(Viewer *v) { dialog_about(v); }
+static void act_family(Viewer *v) { family_show(GTK_WINDOW(v->win), "lynxview"); }
 
 /* ---------- teclado ---------- */
 
