@@ -1,12 +1,12 @@
 # Spanish translations for lynxview.
-# Copyright (C) 2026 Sculptor Astro Soft
+# Copyright (C) 2026 Santiago Roland Alvarez (@asterismo)
 # This file is distributed under the same license as lynxview.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: lynxview\n"
 "PO-Revision-Date: 2026-12-07 20:00-0300\n"
-"Last-Translator: Sculptor Astro Soft\n"
+"Last-Translator: Santiago Roland Alvarez (@asterismo)\n"
 "Language-Team: Spanish\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -653,5 +653,10 @@ msgstr "Forzar la proporción de la selección (P). Mayús+P pasa a la siguiente
 msgid "Aspect ratio of the selection: the image's own, square, 4:3, 3:2, 16:9…"
 msgstr "Proporción de la selección: la de la propia imagen, cuadrada, 4:3, 3:2, 16:9…"
 
-msgid "The Sculptor Astro Soft _Family…"
-msgstr "La _familia Sculptor Astro Soft…"
+#: src/dialogs.c
+msgid "Developed by Santiago Roland Alvarez (@asterismo)"
+msgstr "Desarrollado por Santiago Roland Alvarez (@asterismo)"
+
+#: src/dialogs.c
+msgid "License: GNU GPL version 3 or later"
+msgstr "Licencia: GNU GPL versión 3 o posterior"

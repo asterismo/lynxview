@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR Sculptor Astro Soft
+# Copyright (C) YEAR Santiago Roland Alvarez (@asterismo)
 # This file is distributed under the same license as the lynxview package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
@@ -872,4 +872,12 @@ msgstr ""
 
 #: src/viewer.c:1730
 msgid "Aspect ratio of the selection: the image's own, square, 4:3, 3:2, 16:9…"
+msgstr ""
+
+#: src/dialogs.c
+msgid "Developed by Santiago Roland Alvarez (@asterismo)"
+msgstr ""
+
+#: src/dialogs.c
+msgid "License: GNU GPL version 3 or later"
 msgstr ""

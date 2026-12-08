@@ -1,5 +1,5 @@
 #!/bin/sh
-# install.sh - compila e instala LynxView (Sculptor Astro Soft)
+# install.sh - compila e instala LynxView (Santiago Roland Alvarez (@asterismo))
 #
 #   ./install.sh                  compila e instala en /usr/local
 #   ./install.sh --prefix /usr    instala en otro lugar
