@@ -379,6 +379,17 @@ src/dialogs.c   cambiar tamaño, efectos con vista previa, información,
 src/prefs.c     preferencias
 ```
 
+## Apoyá el proyecto
+
+Este programa y los demás de la familia son software libre, hechos en
+Uruguay en mis ratos libres. Si te sirven y querés ayudar a que la manada
+siga creciendo, podés hacer una donación por PayPal:
+
+<p align="center"><a href="https://www.paypal.com/donate/?hosted_button_id=79X56QG5C8SQ6"><img src="https://img.shields.io/badge/Donar_con-PayPal-00457C?style=for-the-badge" alt="Donar con PayPal"></a></p>
+
+También ayuda mucho avisar de errores, proponer mejoras o sumar una
+traducción. ¡Gracias!
+
 ## Licencia
 
 Código: GNU GPL v3 o posterior (ver `COPYING`). Copyright © 2026 Santiago Roland Alvarez (@asterismo).
